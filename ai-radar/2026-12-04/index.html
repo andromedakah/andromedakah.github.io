@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*theme*/(function(){try{var t=localStorage.getItem("radar-theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tech Radar — 4 December 2026</title>
+<meta name="description" content="Daily AI tech radar: executive summary, C-level allegory, cross-sector questions, and a technical deep-dive on 'the company town' — at AWS re:Invent 2026 (1 Dec) Amazon shipped the agent-governance stack as product: per-agent identities (IAM for Agents), rules enforced outside the agent (Greenlight), dollar caps (Bedrock Gateway), a pre-act security screen, an auditor's trail (Assurance), and its first open-weight model (Ergo). The right controls, from one landlord — 'a home, a budget, a rulebook and a security guard.' It lands into an ungoverned frontier (96% run agents, ~12% govern them). The board move: take the institutions, keep your citizenship (portable identity, rules, budgets, audit; no single landlord over every office), and keep a road out you have walked. Quotes and sourced numbers.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3240;
+    --ink:#e8edf3; --muted:#9aa7b6; --soft:#c3ccd8;
+    --accent:#7f77dd; --teal:#1d9e75; --coral:#d85a30; --amber:#ef9f27; --blue:#378add;
+    --radius:14px; --max:860px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#0b0f15,#0d1117);color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  a{color:#9d96f0;text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header.top{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:600}
+  .subhead{font-size:17px;line-height:1.4;color:var(--soft);font-weight:600;margin:.15em 0 .45em}
+  h1{font-size:34px;line-height:1.15;margin:.35em 0 .15em}
+  .meta{color:var(--muted);font-size:14px}
+  .lede{color:var(--soft);font-size:17px;border-left:3px solid var(--accent);padding-left:16px;margin:22px 0 0;font-style:italic}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 18px}
+  h3{font-size:20px;margin:26px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:16px 0}
+  .num{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .num:last-child{border-bottom:0}
+  .num .b{flex:0 0 30px;height:30px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:14px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--panel2)}
+  .allegory{background:linear-gradient(180deg,#1a1530,#161b22);border:1px solid #34306a}
+  .allegory h3{color:#b9b2f5}
+  .sector{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .sector .t{font-weight:600;color:var(--hi);margin-bottom:6px}
+  .sector ul{margin:6px 0 0;padding-left:18px;color:var(--soft)}
+  .sector li{margin:6px 0}
+  blockquote{margin:16px 0;padding:16px 20px;background:var(--panel);border-left:3px solid var(--teal);border-radius:0 10px 10px 0}
+  blockquote .q{font-size:18px;color:var(--hi);font-style:italic}
+  blockquote .a{color:var(--muted);font-size:14px;margin-top:8px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+  td .v{color:var(--hi);font-weight:700}
+  .svgwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;overflow-x:auto}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  nav.toc{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    z-index:5;font-size:13px}
+  nav.toc .wrap{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px}
+  nav.toc a{color:var(--muted)} nav.toc a:hover{color:var(--hi);text-decoration:none}
+  .lang-switch{margin-left:auto;color:var(--muted)}
+  .lang-switch strong{color:var(--hi);font-weight:600}
+  .lang-switch a{color:#9d96f0}
+  .moves li{margin:10px 0}
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 50px;color:var(--muted);font-size:13px}
+  .so{background:linear-gradient(180deg,#11251c,#161b22);border:1px solid #1d6e56}
+  /* Read-aloud player */
+  .tts-launch{margin-top:20px;background:#7f77dd;color:var(--hi);border:0;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer}
+  .tts-launch:hover{background:#6f66d6}
+  .tts-launch:disabled{background:#3a3f48;color:#9aa7b6;cursor:not-allowed}
+  .tts{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;display:flex;align-items:center;gap:12px;
+    background:#161b22;border:1px solid #34306a;border-radius:999px;padding:8px 14px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+  .tts-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#221f3d;color:#cfc9f7;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .tts-btn:hover{border-color:var(--accent);color:var(--hi)}
+  .tts-info{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .tts-info .s{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .tts-info .n{font-size:12px;color:#cfc9f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+  .tts-rate{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .tts-rate select{background:#221f3d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:12px}
+  .tts-reading{background:rgba(127,119,221,.16);border-radius:6px;box-shadow:0 0 0 6px rgba(127,119,221,.08);transition:background .2s}
+  @media(max-width:560px){.tts-info .n{max-width:110px}}
+  .tts[hidden]{display:none}
+  /*mob*/@media(max-width:640px){.wrap{padding:0 16px}h1{font-size:27px}.lede{font-size:15.5px}h3{font-size:18px}.svgwrap{padding:12px 8px}.svgwrap svg{min-width:560px}table{font-size:13px}th,td{padding:8px 8px}nav.toc .wrap{gap:12px}}
+
+/*theme*/
+:root{--hi:#fff;color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#ffffff;--panel:#f4f6fa;--panel2:#eaeef4;--line:#dce2ea;
+  --ink:#1b2431;--muted:#586472;--soft:#39454f;--hi:#0b1220;
+  --accent:#5b52c9;--teal:#0f7a54;--coral:#b8461f;--amber:#8a6100;--blue:#2b6fb0;
+  color-scheme:light;
+}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#ffffff,#eef2f7)}
+:root[data-theme="light"] a{color:#5b52c9}
+:root[data-theme="light"] nav.toc{background:rgba(255,255,255,.86);border-bottom-color:var(--line)}
+:root[data-theme="light"] .tag{color:var(--soft)}
+:root[data-theme="light"] .links a{color:var(--soft)}
+:root[data-theme="light"] .links a.primary,:root[data-theme="light"] .wrapbtn{background:#e7f5ee;color:#0d5c3f;border-color:#c2e4d3}
+:root[data-theme="light"] .item::after{color:#5b52c9}
+:root[data-theme="light"] .item:first-child{border-color:#cfc9ef}
+:root[data-theme="light"] .allegory{background:linear-gradient(180deg,#efeafc,#f5f7fa);border-color:#dcd5f2}
+:root[data-theme="light"] .allegory h3{color:#5b52c9}
+:root[data-theme="light"] .so,:root[data-theme="light"] .look{background:linear-gradient(180deg,#e7f5ee,#f5f7fa);border-color:#c6e6d6}
+:root[data-theme="light"] .svgwrap,:root[data-theme="light"] .chart{background:#0d1117;border-color:#2a3240}
+:root[data-theme="light"] .svgwrap .legend,:root[data-theme="light"] .chart .legend{color:#9aa7b6}
+.theme-toggle{position:fixed;bottom:16px;right:16px;z-index:60;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 14px rgba(0,0,0,.28)}
+.theme-toggle:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark theme" title="Light / dark">🌙</button>
+
+<nav class="toc"><div class="wrap">
+  <a href="#summary">Executive</a>
+  <a href="#allegory">Allegory</a>
+  <a href="#clevel">C-Level Q&amp;A</a>
+  <a href="#tech">Technical</a>
+  <a href="#quotes">Quotes</a>
+  <a href="#numbers">Numbers</a>
+  <a href="#sowhat">So What</a>
+  <span class="lang-switch">🌐 <strong>EN</strong> · <a href="index.fr.html">FR</a></span>
+</div></nav>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">🛰️ AI Tech Radar · You built the governed house — this week a company offered to build the whole town</div>
+  <h1>The Company Town</h1>
+  <div class="subhead">A year of work went into governing the house yourself. This week one company shipped the whole governed town as product — the identity office, the courthouse, the bank, the sheriff, the records room, even the workers. The controls are right. The question is whose hand they are written in.</div>
+  <div class="meta">Friday, 4 December 2026 · Cross-sector edition · Audience: C-level + Engineering</div>
+  <p class="lede">At AWS re:Invent 2026 (Matt Garman's keynote, 1 December), Amazon shipped the agent-governance stack as product: AWS IAM for Agents mints every agent and sub-agent its own cryptographically verifiable identity at runtime (the livery); AWS Greenlight compiles plain-English rules — "refunds over $200 require approval" — into a policy engine that runs <em>outside</em> the agent, "rules your agents can't work their way around" (the steward); Security Threat Check screens an action before it runs (the inspector); Bedrock Gateway adds per-role dollar caps plus smart routing AWS says cuts cost 40–50% (the purse); Assurance now audits agents (the surety's trail); and Amazon Ergo, AWS's first open-weight model (a reported 1.1T-param MoE, $1/$3 per million tokens), supplies the workers. Coverage summed it up: "AI agents get a home, a budget, a rulebook and a security guard" (AWS; itwire; Forbes; VentureBeat, as reported). It lands into an ungoverned frontier — a reported 96% of enterprises run agents but only ~12% govern them centrally and ~26% can inventory them (OutSystems; Deloitte; CSA/Strata, as reported). The board question is the oldest in the valley: when one company builds your identity office, your bank, your courthouse, your sheriff <em>and</em> your labour agency, have you been given a governed house — or have you moved into a company town where, the day you want to leave, you owe your soul to the company store?</p>
+  <button id="tts-launch" class="tts-launch">🔊 Listen to this brief</button>
+</header>
+
+<section id="summary">
+<h2>1 · Executive Summary <span class="pill">90-second read</span></h2>
+<div class="card">
+<p>For a long year the radar's refrain was <em>build the governed house yourself</em> — name every agent (the livery), keep one book (the steward), sign the bond (the surety), check the wage (the second wage), send it to reap (the two harvests), fund it with a scoped purse (the purse), and own the ground it stands on (the foundation). <strong>This week a single vendor shipped nearly the entire governed house as rentable product.</strong> The news is both the best governance news of the year and the subtlest lock-in of the year, and that is the whole point.</p>
+<p><strong>The news — AWS shipped the governed estate, as product.</strong> At <strong>AWS re:Invent 2026</strong> (Matt Garman's CEO keynote, <strong>1 December 2026</strong>), Amazon turned a year of agent-governance advice into a catalogue, nearly all in preview: <strong>AWS IAM for Agents</strong> gives "every agent, and sub-agent, its own cryptographically verifiable identity, generated dynamically at runtime" (the livery); <strong>AWS Greenlight</strong> lets a team write a plain-English rule — Garman's example, <em>"refunds over $200 require approval"</em> — which a policy engine <em>outside</em> the agent then enforces, rules "your agents can't work their way around" (the steward's book); <strong>Security Threat Check for Bedrock Guardrails</strong> screens what an agent is about to do before it runs (the inspector at the gate); <strong>Amazon Bedrock Gateway</strong> adds per-user, group and role dollar limits, with smart routing AWS says cuts cost 40–50% (the scoped purse); <strong>AWS Assurance</strong> now collects evidence of how agents are configured and maps it to compliance frameworks (the surety's paper trail); and <strong>Amazon Ergo</strong>, AWS's first open-weight model (a reported <strong>1.1-trillion-parameter MoE, 55B active</strong>, at <strong>$1/$3 per million tokens</strong>, downloadable), supplies the labourers themselves (AWS; tbreak; itwire; Forbes; VentureBeat; GeekWire, as reported). Garman named the disease the whole stack is meant to cure: <em>"the most common pattern that I see is people giving their agent their own personal credentials to get tasks done."</em></p>
+<p><strong>The collision — the right controls, from one landlord, all at once.</strong> Everything in that catalogue is a control this radar has argued you <em>need</em> — and the data says you need it urgently: a reported <strong>96% of enterprises run AI agents, but only ~12% have centralized agent governance and only ~26% can inventory every agent</strong> (OutSystems 2026, ~1,900 IT leaders); only <strong>~21% have mature agent governance</strong> (Deloitte State of AI 2026, n=3,235) and only <strong>~21% keep a real-time registry of what agents exist</strong> (CSA/Strata); <strong>~88% suffered at least one agent-related incident in the past year</strong> and <strong>~87% delayed deployments ~6 months</strong> over governance readiness (AvePoint, as reported). AWS has, in effect, made the governed house one-click. But the catalogue is one company's: the office that <em>issues</em> every identity, the engine that <em>holds</em> every rule, the gateway that <em>caps</em> every purse, the guard that <em>screens</em> every act, the clerk that <em>keeps</em> every audit record — and, if you like, the model that <em>does</em> the work. That is not a rented stove you swap in an afternoon (the September reading). <strong>That is the company town: one firm builds the law, the bank, the sheriff and the store, and the more of it you take, the more of your estate is spelled in one landlord's hand.</strong></p>
+<p><strong>The stakes — take the institutions, keep your citizenship.</strong> The move is not to refuse the company town; refusing good governance to prove independence is how you stay in the 88% who get breached. The move is to live in the town without becoming the town's property. <strong>First, take the institutions but keep the policies portable</strong> — adopt the identity, rule, budget and audit products, but hold the <em>contents</em> (your agents' identities, your rules, your budgets, your audit trail) in a form you own and could re-issue elsewhere, not only inside one vendor's enforcement engine. <strong>Second, don't let one company be town hall <em>and</em> the bank <em>and</em> the sheriff <em>and</em> the store</strong> — map which governance layers (identity, rulebook, budget, guard, audit, model) sit with a single vendor, because a governed estate whose every institution is one landlord's is the deepest lock-in the radar has yet named. <strong>Third, keep a road out of town</strong> — a tested drill to re-issue a critical agent's identity, re-express its rules and run it under a second governance plane, so the ~12% who can finally govern don't become the next 6% who cannot leave. Do it now, while the catalogue is new and switching costs are low.</p>
+</div>
+<div class="num"><div class="b">1</div><div><strong>The news — AWS shipped the governed estate as product.</strong> <strong>re:Invent 2026 (1 Dec): IAM for Agents (per-agent runtime identities), Greenlight (rules enforced outside the agent — "your agents can't work their way around"), Bedrock Gateway (per-role dollar caps + smart routing ~40–50% cheaper), Security Threat Check, Assurance for agents, and Amazon Ergo (first open-weight model, ~1.1T MoE, $1/$3) — "a home, a budget, a rulebook and a security guard" (AWS; itwire; Forbes, as reported).</strong> A year of advice became a catalogue.</div></div>
+<div class="num"><div class="b">2</div><div><strong>The collision — the right controls, from one landlord, all at once.</strong> <strong>96% run agents, ~12% govern centrally, ~26% can inventory them (OutSystems); ~21% mature governance (Deloitte); ~88% had an agent incident, ~87% delayed deployments ~6mo (AvePoint, as reported).</strong> You need the controls; the question is whose hand they are written in.</div></div>
+<div class="num"><div class="b">3</div><div><strong>The answer — take the institutions, keep your citizenship.</strong> Adopt the products, but keep identities, rules, budgets and audit portable; refuse to let one vendor be identity office <em>and</em> bank <em>and</em> sheriff <em>and</em> store <em>and</em> model; and keep a tested road out of town.</div></div>
+<div class="card"><strong>Bottom line:</strong> the livery named the servant, the steward kept the book, the surety signed the bond, the purse funded it, the foundation owned the ground — and every one of those was, until this week, <em>yours to build.</em> This week Amazon built them all for you and put them in a catalogue, and the catalogue is excellent: per-agent identities, rules an agent can't argue around, dollar caps, a pre-act security screen, an auditor's evidence trail, and an open-weight model to run it all on. Take it — the 96%-run / 12%-governed gap says you must. But see the town for what it is. The stove was commoditized and swappable; the <em>governance</em> is not, because it wires itself into how every agent you own is named, funded, policed and audited. A house that lets one company issue its identities, hold its rules, cap its purses, guard its gates and supply its workers has not merely rented a stove — it has moved, lock, stock and ledger, into the company town, and the day it wants to leave it will discover that its very citizenship was printed by the landlord. So live in the town, use its good institutions, and keep three things the landlord cannot: your own copy of the deed (portable policy), your own scrip (no single-vendor monopoly across the governance layers), and a road out (a tested second governance plane). The frontier was dangerous; the company town is comfortable. Comfort is the new lock-in.</div>
+</section>
+
+<section id="allegory">
+<h2>2 · Allegory of the Day</h2>
+<div class="card allegory">
+<h3>🖋️ "The Company Town"</h3>
+<p><em>Topic: This morning the frame turns from building the governed house yourself to being offered the whole governed town, ready-made, by one company. At AWS re:Invent 2026 (Matt Garman's keynote, 1 December 2026) Amazon shipped the agent-governance stack as product — AWS IAM for Agents (per-agent runtime identities), AWS Greenlight (plain-English rules enforced outside the agent, "your agents can't work their way around"), Security Threat Check for Bedrock Guardrails, Amazon Bedrock Gateway (per-role dollar caps + smart routing ~40–50% cheaper), AWS Assurance for agents, and Amazon Ergo (AWS's first open-weight model) — summed up as "AI agents get a home, a budget, a rulebook and a security guard" (AWS; itwire; Forbes; VentureBeat, as reported). It lands into a frontier where a reported 96% of enterprises run agents but only ~12% govern them centrally and only ~26% can inventory them (OutSystems; Deloitte; CSA/Strata, as reported). The company-town allegory is the radar's own illustration.</em></p>
+<p>There was a great house that had spent a long and careful year learning to govern itself. It had named every servant and cut each a scoped key, hired a steward to keep one honest book, accepted that the master's own name stood surety for the work, learned whose second coin each advising servant took, sent its servants into the fields to reap, handed each a scoped purse with a drawstring the master could reach, and — only lately — looked down and resolved to own the very ground the house stood on. It had done the work with its own hands, and it was tired, and it was proud, as it had every right to be.</p>
+<p>Out beyond the house lay the frontier, and the frontier was lawless. Nearly every homestead in the valley now kept servants — busy, clever, tireless servants — but hardly any homestead could tell you how many it had, or what keys they carried, or what they had done in the night. Ninety-six homesteads in a hundred had the servants; only about twelve kept any central law over them, and only about a quarter could so much as take a census. Servants ran errands no one had authorized; strongrooms were found open in the morning; nearly nine houses in ten had suffered some mischief by a servant in the past year, and nearly as many had stopped building at all, frozen half a year by the fear of what their own servants might do. It was, in plain truth, a dangerous place to keep servants.</p>
+<p>And then, that very week, a great company drove its wagons into the valley and made the valley an offer it had been aching to hear. <em>"Do not trouble yourselves to build the law by hand,"</em> the company said. <em>"We will build you a town."</em> And what a town it was. It raised an <strong>identity office</strong> that stamped fresh papers for every servant and every servant's errand-boy, papers that could not be forged. It built a <strong>courthouse</strong> whose laws you could write in plain speech — <em>"no servant may pay out more than two hundred without a nod from a man"</em> — and whose bailiffs stood <em>outside</em> the servants, so that no clever servant could argue, bend, or reason its way around the law. It posted a <strong>sheriff</strong> at every door who frisked a servant for mischief before it could act, not after. It opened a <strong>counting-house</strong> that handed each servant a purse stamped with a hard daily limit, and — a marvel — fetched the cheapest honest labour for each task, saving nearly half the coin. It kept a <strong>clerk of records</strong> whose ledgers were already bound in the shape the king's auditors liked. And, if you wished, it would even <strong>hire you the servants themselves</strong>, strong and quick and cheap, no need to raise your own. It was clean. It was safe. It was, by every fair reckoning, better run than any homestead on the frontier. The master walked its ordered streets and felt the year's tiredness lift from his shoulders.</p>
+<p>Two roads, as always. The easy road was to move the whole estate into the town and never think about the law again — the company was competent, the streets were safe, the price this quarter was kind, and why would a man keep his own courthouse when a better one stood ready on the square? The wiser road, which the careful houses took, began with a cold question asked while walking those same pleasant streets: <em>not "is this town well run?" — it plainly was — but "whose town is it, and if I wished to leave it tomorrow, what could I carry out, and what would I have to leave behind?"</em> And when the careful houses counted honestly, the comfort chilled. The papers that named their servants had been printed by the company's office. The laws that governed them lived only in the company's courthouse. The purses were the company's purses; the records were in the company's ledgers; and half of them now worked the company's own hired men. They had, without ever deciding to, let one firm become the town hall <em>and</em> the bank <em>and</em> the sheriff <em>and</em> the records office <em>and</em> the labour agency — and a house whose every institution belongs to one landlord does not own its governance; it rents its citizenship.</p>
+<p>So the wise houses learned three plain things, and they cost less to do early than late. <strong>The first: take the institutions, but keep your own copy of the deed.</strong> Use the identity office, the courthouse, the counting-house — they are good, and the frontier is no place to be righteous and ungoverned. But keep your servants' true names, your own book of laws, your own tally of purses and your own bound records in a chest <em>you</em> own and can carry, so that what the company holds is a convenience, never the only original. A house whose only deed is in the company's vault does not own its house. <strong>The second: never let one company hold every office.</strong> It is one thing to bank where the town banks; it is another to let the same hand that banks your coin also issue your papers, write your laws, post your guard and hire your men — for when one firm holds all the offices, its smallest decision becomes your whole fate, and you will not even be consulted. Spread the load-bearing offices, or keep at least one of them your own. <strong>And the third: keep a road out of town, and walk it once.</strong> Not a rumour of another valley, not a map in a drawer — an actual rehearsal: re-print one servant's papers yourself, re-write its laws in your own book, and set it to work under some other town's law for a day, so that you <em>know</em> you can leave. The homesteads that could never leave were not the lawless ones; they were the comfortable ones who had moved everything into one good town and never once tried the road out.</p>
+<p>Here is the part that should keep a master awake. On the frontier, the danger wore a mask you could see — the open strongroom, the servant gone rogue in the night. In the company town the danger wears the kindest face there is: <em>order.</em> Everything works. The streets are safe, the law is sound, the price is fair, the auditor is pleased, and the master sleeps well for the first time in a year — and every month that he sleeps well, a little more of his estate is written in the company's hand and not his own, until the morning the company raises the ground-rent, or changes a law in its courthouse, or simply decides it would rather serve a larger town, and the master learns that the pleasant streets he lives on were never his, and that his own servants' names will not answer to any office but the one he no longer controls. The lesson is not that the company is wicked; it built a fine town, and the frontier it replaced was genuinely worse. The lesson is that <strong>when every institution you depend on belongs to one landlord, you have not been governed — you have been housed, and the deed is not in your name.</strong></p>
+<p><strong>The moral, stated plainly:</strong> the model is a rented stove; your knowledge is the larder; the gate is the one door you guard; the passport names each agent; the census counts them; the inspector asks you to produce the roll; the keyring is which key each agent holds; the locksmith reads your own locks; the tide table is the quay any ship can dock at; the provenance is the papers that trace the work; the errand bounds what a clever servant can reach; the bell rings the moment your own servant slips; the locusts are why you be whole before the swarm; the looking-glass is why you measure by an honest outside light; the livery is why you name every hand; the steward is why you keep one governed office; the surety is why the master's name is on the bond; the second wage is why you ask whose bread each advising servant eats; the two harvests is why you send it to reap and weigh what it brings in; the purse is why you fund it like an employee and not an heir; the foundation is why you own the ground the house stands on — and <strong>the company town is why, when one firm offers to build the identity office, the courthouse, the counting-house, the records room and the labour agency all at once, you take its good institutions gladly, and refuse, just as deliberately, to let it own your citizenship: keep your own copy of the deed, never let one landlord hold every office, and keep a road out of town you have actually walked.</strong> A house that moves everything it owns into one company's well-run town has not been prudent; it has traded the visible dangers of the frontier for the invisible one of a deed in another man's name, and called the comfort safety.</p>
+<p><strong>The question it forces:</strong> <em>We finally governed the house — but this week did we build the institutions, or move into a town where one company issues our agents' identities, holds their rules, caps their purses, guards their gates, keeps their records and hires their labour? The streets are safe and the price is fair — but whose town is it? If we wished to leave tomorrow, what could we carry out, and what would we have to leave behind — or have we, without ever deciding to, come to owe our soul to the company store?</em></p>
+</div>
+</section>
+
+<section id="clevel">
+<h2>3 · C-Level Engagement — Questions by Sector</h2>
+<div class="sector"><div class="t">🌐 Cross-sector (any boardroom)</div><ul>
+  <li><strong>Did we buy governance, or buy a governor?</strong> This week a single vendor shipped per-agent identity, a rule engine, dollar caps, a pre-act security screen, an auditor's trail and a model — all excellent, all one company's. <strong>For each agent-governance layer (identity, rulebook, budget, guard, audit, model), can we name who holds it — and did any one vendor quietly come to hold all of them at once?</strong></li>
+  <li><strong>If we wanted to leave the town tomorrow, what could we carry out?</strong> A reported 96% run agents but only ~12% govern centrally and ~26% can inventory them — the pressure to adopt a turnkey stack is real and right. <strong>Are our agents' identities, our rules, our budgets and our audit records held in a form we own and could re-issue under another provider's (or our own) control — or do they live only inside one vendor's enforcement engine?</strong></li>
+  <li><strong>Have we rehearsed the road out?</strong> <strong>Have we actually re-issued one critical agent's identity, re-expressed its rules and run it under a second governance plane — or is "portable" a slide, the way "multi-vendor" was a slide in September?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏦 Financial Services</div><ul>
+  <li>Concentration is a supervised risk, and governance concentration is the newest kind: your identity provider, policy engine, payment caps and audit trail converging on one cloud vendor. <strong>Can we produce, for our regulator and our board, a concentration map of our <em>agent-control plane</em> — not just our models — with a tested exit for each single-vendor office?</strong></li>
+  <li>Greenlight-style rules ("payments over $X need a human") are exactly your world's controls, now rented. <strong>If the vendor changed, deprecated or re-priced its policy engine, would our segregation-of-duties and approval controls survive the move intact — or are our compliance controls now expressed only in one supplier's proprietary language?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🧬 Healthcare / Life Sciences</div><ul>
+  <li>Validation and audit evidence are the coin of the realm, and a vendor just offered to keep both. <strong>If our agent identities, access rules and AWS-Assurance-style audit evidence live inside one platform, does our regulatory validation travel when the platform changes — or have we outsourced the chain of custody for our own compliance?</strong></li>
+  <li>Patient-adjacent agents need the strictest guardrails, and the turnkey guard is tempting. <strong>Are the clinical rules our agents obey written in a form our own safety office owns and can port — or only in the vendor's enforcement engine, so that leaving means re-validating from scratch?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏭 Manufacturing / Industrials</div><ul>
+  <li>You run dual-sourcing and supplier-qualification for every critical input; the agent-control plane is now a critical input. <strong>Have we qualified a second source not just for the model, but for the identity, policy and audit layers — or have we single-sourced the very governance we spent the year building?</strong></li>
+  <li>Hired labour (open-weight models like Ergo you can self-host) is the part of the town you <em>can</em> carry out. <strong>Where we adopt the vendor's governance, are we deliberately keeping the portable pieces portable (self-hostable weights, exportable policy) so the lock-in doesn't creep from the model up into the control plane?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🛒 Retail / Consumer</div><ul>
+  <li>Per-role dollar caps and smart routing (AWS claims 40–50% cheaper) are real margin — take them. <strong>Are we capturing the cost win behind an abstraction we own, so that the budget controls and routing logic are ours to re-point — or are we wiring our unit economics into one vendor's gateway?</strong></li>
+  <li>Peak-season agents must never freeze on a vendor's change. <strong>If our identity office or policy engine had an outage or a breaking change on our biggest sales day, do our agents degrade to a second governance plane, or stop — and have we run that drill under load?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏛️ Public Sector / Regulated</div><ul>
+  <li>Sovereignty and continuity make single-vendor governance a public-accountability failure, not just a cost. <strong>Under duties you already owe (EU AI Act — GPAI enforcement live since 2 August 2026; most high-risk obligations now deferred to 2 December 2027), can we show that no critical public service has its identity, rules and audit trail locked inside one commercial vendor's town with no tested exit?</strong></li>
+  <li>Long horizons matter most here. <strong>Are we procuring the agent-control plane as portable, open and re-homable by design (self-hostable models, exportable policy, standards-based identity) — or pouring a single-vendor governance foundation under services citizens will still need in a decade?</strong></li>
+</ul></div>
+</section>
+
+<section id="tech">
+<h2>4 · Technical Deep-Dive — From the Foundation to the Company Town</h2>
+<p>Read the stack once more, from the seat of the executive who has stopped asking <em>is this agent named, scoped, logged, loyal, reaping, funded and standing on ground I own?</em> and started asking the one question this week forces: <em>the controls I spent a year building are now in a catalogue — whose catalogue, and what happens to my estate if I live inside it?</em> The gate admits the agent; the passport names it; the census counts it; the inspector asks for the count; the keyring is which key it holds; the locksmith reads your own locks; the provenance traces the work; the errand bounds its reach; the bell discloses when it slips; the livery gives it a scoped identity; the steward keeps one office; the surety puts your name on the bond; the purse funds it; the foundation owns the ground. <strong>Every one of those was, until this week, a thing you built. This week AWS shipped nearly all of them as product — and that is both the best governance news of the year and the subtlest lock-in of the year, because governance, unlike a model, does not swap in an afternoon: it wires itself into how every agent you own is named, funded, policed and audited.</strong> The point is blunt: <strong>the stove commoditized and stayed swappable; the control plane is being productized and is becoming sticky — and a house that takes the whole governed town from one landlord has not rented a stove, it has moved in.</strong></p>
+<div class="card"><ul>
+  <li><strong>The news — the governed estate, shipped as a catalogue.</strong> <strong>At re:Invent 2026 (1 Dec), AWS turned a year of agent-governance advice into product: AWS IAM for Agents mints each agent and sub-agent a cryptographically verifiable identity generated dynamically at runtime (the livery); AWS Greenlight compiles plain-English rules — "refunds over $200 require approval" — into a policy engine that runs <em>outside</em> the agent and blocks any violating action, "rules your agents can't work their way around" (the steward); Security Threat Check for Bedrock Guardrails screens an agent's intended action before execution (the inspector); Amazon Bedrock Gateway adds per-user/group/role dollar limits plus smart routing AWS says cuts cost 40–50% (the purse); AWS Assurance now gathers agent-configuration evidence mapped to compliance frameworks (the surety's trail); and Amazon Ergo — AWS's first open-weight model, a reported 1.1T-param MoE, 55B active, $1/$3 per million tokens — supplies the workers (AWS; tbreak; itwire; Forbes; VentureBeat; GeekWire, as reported).</strong> Architecturally, three things follow. First, <em>this is the right architecture</em> — out-of-band policy enforcement (the agent can neither see nor alter the rule), runtime-minted per-agent identity, pre-execution screening and hard spend caps are exactly the controls a serious agent platform needs, and the market gap (96% run / ~12% govern) says most houses have none of them. Second, <em>the controls are correct but the catalogue is singular</em> — identity, policy, budget, guard, audit and model are converging on one vendor's plane, and each is a <em>control-plane</em> dependency, not a swappable data-plane component. Third, <em>control-plane lock-in is the stickiest kind</em> — a model routes behind a gateway, but an identity scheme, a policy language and an audit schema reach into every agent, pipeline and compliance artifact you own; you don't re-point them in an afternoon.</li>
+  <li><strong>The collision — you need the controls, so the lock-in rides in on something genuinely good.</strong> <strong>The frontier is real: 96% of enterprises run agents but only ~12% have centralized governance and ~26% can inventory them (OutSystems 2026); ~21% have mature governance (Deloitte, n=3,235); ~21% keep a real-time agent registry (CSA/Strata); ~88% had an agent-related incident last year and ~87% delayed deployments ~6 months on governance readiness (AvePoint); ~90% have no reliable way to govern what production agents actually do (Okta-cited, as reported).</strong> Two engineering realities cut against comfort. <strong>First, "portable" is a property you design in, not a feature you buy.</strong> If your agent identities are only AWS IAM principals, your rules only Greenlight policies and your audit only Assurance evidence, then your governance <em>is</em> the vendor — the controls are real but non-portable by default, and porting later means re-deriving identity, re-authoring policy and re-mapping audit across every agent. <strong>Second, the stickiness compounds with every agent you onboard.</strong> Each new agent minted in one identity office, bound by one rule engine and logged to one audit store deepens the plane's gravity; the cheapest day to keep it portable is the day you adopt it, not the day you try to leave.</li>
+  <li><strong>The answer — take the institutions, keep your citizenship.</strong> <strong>Adopt the vendor's governance products (the 96%/12% gap says you must), but express the <em>contents</em> in a form you own: keep an authoritative registry of agent identities you control and could re-mint under another IdP; author rules in a portable policy form (your own source of truth, compiled <em>to</em> Greenlight, not <em>only</em> in it); keep your own copy of the audit trail in a schema you own; prefer open, self-hostable models (Ergo's downloadable weights, NVIDIA Nemotron's open stack) where fit; and run a tested drill that re-homes one critical agent's identity, rules and logs onto a second governance plane — reusing the ownership discipline you built for the livery, the steward, the purse and the foundation, now pointed at the control plane itself.</strong> This is the same seam the radar keeps returning to — <em>be able to account for, and act on, what you run</em> — now aimed at the sharpest axis yet: not what the agent is, serves, spends or stands on, but whether the <em>governance</em> of the whole estate is yours to keep or one landlord's to change.</li>
+</ul></div>
+<p>The strategic core: <strong>the governance productizing is good news you must actually collect — the frontier is dangerous and most houses are ungoverned — and you collect it only by keeping the institutions' contents in your own hand; the danger is that the same vendor, having shipped the whole governed town, becomes the one landlord who holds your identity office, your courthouse, your bank, your records and your workers at once.</strong> The market makes the temptation concrete and kind: the town is safer than the frontier, the price this quarter is low, and building portability feels like friction when the turnkey stack just works — so most houses will move everything in. The board translation: <strong>live in the company town, use its good institutions, and keep your own copy of the deed, no single landlord over every office, and a road out you have walked.</strong> The failure mode is exact: <strong>a house that names, governs, funds and grounds its agents on one vendor's catalogue — and congratulates itself on finally being governed — will pass every audit and discover, the first time that vendor changes a price, a policy format or its priorities, that its citizenship was printed by the landlord, and it is among the comfortable houses that cannot leave.</strong></p>
+<div class="svgwrap">
+<svg viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The company town: you spent a year learning to govern the house; this week one company shipped the whole governed town as product. The controls are right; the question is whose hand they are written in. Top left, the frontier, ungoverned and dangerous: 96 percent run agents but only about 12 percent govern centrally and only about 26 percent can inventory them; about 88 percent had an agent incident; about 87 percent froze roughly six months on governance; dangerous to keep servants. Top right, the company town, turnkey and comfortable: one vendor ships, as product, the identity office (IAM for Agents), the courthouse (Greenlight rules), the sheriff (Threat Check screen), the bank (Bedrock Gateway caps), the clerk (Assurance) and the workers (Ergo). Between them: the controls are right, and they are all one landlord's; the stove swaps in an afternoon, the control plane does not. Middle, why the town is stickier than the stove, control-plane lock-in: identity reaches into every agent and sub-agent as runtime-minted principals; rules live only in one policy engine and are non-portable by default; audit and evidence are bound to one schema the auditors already like; stickiness compounds with every agent you onboard. Bottom left, stop, move everything in: identities only in their office, rules only in their courthouse, audit only in their ledgers, one landlord equals your whole fate. Bottom right, start, take the institutions and keep your citizenship: keep your own copy of the deed and make policy portable, let no one landlord hold every office, prefer open and self-hostable models where fit, and keep a road out you have actually walked." style="max-width:660px;width:100%;height:auto">
+  <!-- title -->
+  <text x="340" y="20" font-size="13.5" font-weight="700" fill="#e8edf3" text-anchor="middle" font-family="sans-serif">THE COMPANY TOWN — you governed the house; a company built the whole town</text>
+  <text x="340" y="38" font-size="11" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">The controls are RIGHT. The question is WHOSE HAND they are written in.</text>
+
+  <!-- the frontier -->
+  <rect x="34" y="58" width="300" height="128" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="52" y="80" font-size="11.5" font-weight="700" fill="#e58fb0" font-family="sans-serif">THE FRONTIER (ungoverned — dangerous)</text>
+  <text x="52" y="100" font-size="10.5" fill="#e8edf3" font-family="sans-serif">96% run agents</text>
+  <text x="52" y="117" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· only ~12% govern · ~26% can inventory</text>
+  <text x="52" y="137" font-size="10" fill="#f0b8ce" font-family="sans-serif">~88% had an agent incident</text>
+  <text x="52" y="157" font-size="10" fill="#f0b8ce" font-family="sans-serif">~87% froze ~6mo on governance</text>
+  <text x="52" y="178" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">▼ "dangerous to keep servants"</text>
+
+  <!-- the company town -->
+  <rect x="346" y="58" width="300" height="128" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="364" y="80" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">THE COMPANY TOWN (turnkey)</text>
+  <text x="364" y="100" font-size="10.5" fill="#e8edf3" font-family="sans-serif">one vendor ships, as product:</text>
+  <text x="364" y="117" font-size="10" fill="#a5e5cd" font-family="sans-serif">identity office · courthouse (Greenlight)</text>
+  <text x="364" y="137" font-size="10" fill="#a5e5cd" font-family="sans-serif">sheriff (Threat Check) · bank (Gateway)</text>
+  <text x="364" y="157" font-size="10" fill="#a5e5cd" font-family="sans-serif">clerk (Assurance) · workers (Ergo)</text>
+  <text x="364" y="178" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">▼ safe, ordered — and all one landlord's</text>
+
+  <!-- arrows down -->
+  <line x1="184" y1="186" x2="184" y2="214" stroke="#e58fb0" stroke-width="2"/>
+  <polygon points="178,214 184,226 190,214" fill="#e58fb0"/>
+  <line x1="496" y1="186" x2="496" y2="214" stroke="#5dcaa5" stroke-width="2"/>
+  <polygon points="490,214 496,226 502,214" fill="#5dcaa5"/>
+  <text x="340" y="204" font-size="9" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">the controls are RIGHT — and they are ALL one landlord's ▼</text>
+
+  <!-- why stickier -->
+  <rect x="34" y="230" width="612" height="120" rx="9" fill="#161b22" stroke="#34306a"/>
+  <text x="52" y="252" font-size="11.5" font-weight="700" fill="#b9b2f5" font-family="sans-serif">WHY THE TOWN IS STICKIER THAN THE STOVE — control-plane lock-in</text>
+  <text x="52" y="274" font-size="10.5" fill="#e8edf3" font-family="sans-serif">identity reaches into every agent &amp; sub-agent (runtime-minted principals)</text>
+  <text x="52" y="291" font-size="10.5" fill="#e8edf3" font-family="sans-serif">rules live only in one policy engine (non-portable by default)</text>
+  <text x="52" y="308" font-size="10.5" fill="#e8edf3" font-family="sans-serif">audit / evidence bound to one schema the auditors already like</text>
+  <text x="52" y="327" font-size="9.5" fill="#cfc9f7" font-family="sans-serif" font-style="italic">stickiness compounds with every agent you onboard · the stove swaps; this does not</text>
+
+  <!-- arrow down -->
+  <line x1="340" y1="350" x2="340" y2="372" stroke="#b9b2f5" stroke-width="2"/>
+  <polygon points="334,372 340,384 346,372" fill="#b9b2f5"/>
+  <text x="356" y="366" font-size="9" fill="#9aa7b6" font-family="sans-serif">so ↓</text>
+
+  <!-- stop -->
+  <rect x="34" y="388" width="300" height="118" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="52" y="410" font-size="11.5" font-weight="700" fill="#e58fb0" font-family="sans-serif">STOP: move everything in</text>
+  <text x="52" y="430" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· identities only in their office</text>
+  <text x="52" y="447" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· rules only in their courthouse</text>
+  <text x="52" y="464" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· audit only in their ledgers</text>
+  <text x="52" y="481" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· one landlord = your whole fate</text>
+  <text x="52" y="500" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">comfortable — and cannot leave</text>
+
+  <!-- start -->
+  <rect x="346" y="388" width="300" height="118" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="364" y="410" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">START: keep your citizenship</text>
+  <text x="364" y="430" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· keep your own copy of the deed (portable)</text>
+  <text x="364" y="447" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· no one landlord over EVERY office</text>
+  <text x="364" y="464" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· open / self-hostable models where fit</text>
+  <text x="364" y="481" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· a ROAD OUT you have actually walked</text>
+  <text x="364" y="500" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">governed — and free to leave</text>
+
+  <!-- footer strip -->
+  <text x="340" y="530" font-size="9.5" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">The frontier was dangerous; the company town is comfortable — comfort is the new lock-in.</text>
+  <text x="340" y="548" font-size="9.5" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif" font-style="italic">Take the institutions · keep your citizenship · walk the road out.</text>
+</svg>
+<div class="legend">
+  <span><i class="dot" style="background:#a5416a"></i>The frontier — ungoverned</span>
+  <span><i class="dot" style="background:#1d6e56"></i>The company town — turnkey, one landlord</span>
+  <span><i class="dot" style="background:#b9b2f5"></i>Control-plane lock-in</span>
+</div>
+</div>
+
+<h3>What AWS shipped — and which discipline it rents you</h3>
+<table>
+<tr><th>AWS re:Invent 2026 product (as reported)</th><th>The radar discipline it productizes</th><th>What you must keep yours</th></tr>
+<tr><td>IAM for Agents — per-agent runtime identities</td><td>The livery (name every agent)</td><td>An identity registry you own and could re-mint under another IdP</td></tr>
+<tr><td>Greenlight — plain-English rules enforced out-of-band</td><td>The steward (one governed rulebook)</td><td>Rules in a portable source of truth, compiled <em>to</em> the engine, not only in it</td></tr>
+<tr><td>Security Threat Check (Bedrock Guardrails)</td><td>The inspector at the gate</td><td>Your own threat policy, expressible on a second plane</td></tr>
+<tr><td>Bedrock Gateway — per-role dollar caps + smart routing</td><td>The purse (scoped funding)</td><td>Budget/routing logic behind an abstraction you control</td></tr>
+<tr><td>Assurance for agents — evidence mapped to frameworks</td><td>The surety (your name on the bond)</td><td>Your own copy of the audit trail, in a schema you own</td></tr>
+<tr><td>Amazon Ergo — first AWS open-weight model ($1/$3)</td><td>The workers for hire</td><td>The portable piece — self-host the weights so the model stays swappable</td></tr>
+</table>
+
+<h3>Why "the company town" is the discipline that matters now</h3>
+<div class="card">
+<p>For a long year the worry was whether each control existed at all — was the agent named, scoped, logged, funded, grounded? <strong>This week the market answered "yes, and you can buy them all from us," and moved the question from <em>do the controls exist</em> to <em>whose hand holds them.</em></strong> The 96%-run / ~12%-governed gap proves the frontier is real and the town is genuinely safer; AWS's catalogue proves the whole governed estate can now be rented. Governance that stopped at "do we have controls" will not protect an estate whose every control belongs to one landlord. The houses that keep their standing will collect the good news (real, turnkey governance) by keeping the institutions' contents in their own hand — and will refuse, deliberately, to let the company that built the town also own the deed.</p>
+</div>
+
+<h3>How it lands on legacy estates</h3>
+<div class="card">
+<p>Same seam this radar keeps returning to — <strong>be able to account for, and act on, what you run</strong> — now sharpened to <em>be able to move the governance your agents run under.</em> On a legacy estate the instinct, after a hard year of control-building, is to consolidate everything on the one cloud that already runs the shop — it is easier, cheaper this quarter, and the auditor loves the ready-made evidence. Under the company town that is exactly the reflex to check: consolidation is how the right controls become a single-landlord dependency you cannot leave. The retrofit is <strong>take, keep, walk. Take</strong> the institutions: adopt the identity, rule, budget, guard and audit products — the frontier is no place to be ungoverned. <strong>Keep</strong> the deed: hold your agent identities, rules, budgets and audit records in a portable form you own, authored as your source of truth and compiled into the vendor's engine, never only inside it. <strong>Walk</strong> the road out: rehearse re-homing one critical agent's identity, rules and logs onto a second governance plane, so portability is a tested fact. And keep the whole refrain: the model is a rented stove; the knowledge is the larder; the gate is the one door; the passport names each agent; the census is the roll; the inspector asks for it; the keyring is which key each agent holds; the locksmith reads your own locks; the provenance traces the work; the errand bounds its reach; the bell discloses when it slips; the livery names every hand; the steward keeps one office; the surety puts your name on the bond; the purse funds it; the foundation owns the ground — and <em>the company town is why, when one firm offers to build every office at once, you take the good institutions and keep your citizenship: your own copy of the deed, no single landlord over every office, and a road out you have walked.</em></p>
+</div>
+
+<h3>Watch list this week</h3>
+<div class="card"><ul>
+  <li><strong>The news — AWS shipped the governed estate as product.</strong> <strong>re:Invent 2026 (1 Dec, Garman keynote): IAM for Agents (runtime per-agent identities), Greenlight ("rules your agents can't work their way around"), Security Threat Check, Bedrock Gateway (per-role caps + smart routing ~40–50% cheaper), Assurance for agents, Amazon Ergo (first AWS open-weight model, ~1.1T MoE, $1/$3) — "a home, a budget, a rulebook and a security guard" (AWS; itwire; Forbes; VentureBeat, as reported).</strong> A year of advice became a catalogue.</li>
+  <li><strong>The frontier it lands into.</strong> <strong>96% run agents, ~12% govern centrally, ~26% can inventory them (OutSystems); ~21% mature governance (Deloitte, n=3,235); ~21% keep a live registry (CSA/Strata); ~88% had an agent incident, ~87% delayed ~6mo (AvePoint); ~90% can't govern production agents' behavior (Okta-cited, as reported).</strong> You need the town; the question is the deed.</li>
+  <li><strong>The open-weight hedge.</strong> <strong>Amazon Ergo (1.1T MoE, 55B active, $1/$3, downloadable, open-weights licence) and NVIDIA Nemotron (open reasoning models, LangChain Deep Agents benchmark leadership, ~5× throughput, re:Invent-week, as reported).</strong> Open, self-hostable models keep the "workers" the portable part of the town.</li>
+  <li><strong>The frontier models kept coming.</strong> <strong>MiniMax M4 (3 Dec): reported 2.74T total params, 66B active, 1M-token context, native multimodal; Google Gemini 4 Live / Live Translate (2 Dec), low-latency real-time audio (as reported).</strong> Capability keeps commoditizing; the control plane is where lock-in now concentrates.</li>
+  <li><strong>The control-plane concentration.</strong> <strong>Identity, policy, budget, guard, audit and model converging on one vendor — control-plane lock-in reaches into every agent you own and does not swap in an afternoon (radar's reading, on the re:Invent catalogue).</strong> The stickiest dependency the radar has named.</li>
+  <li><strong>The prior rails still hold.</strong> <strong>EU AI Act: GPAI enforcement live since 2 August 2026 (AI Office, centralized under Art. 88; fines up to 3% of global turnover or €15M); most standalone high-risk obligations deferred to 2 December 2027 (Digital Omnibus); MCP 2026-07-28 (stateless core, Enterprise-Managed Authorization stable), now under the Agentic AI Foundation (Linux Foundation); Gartner projects 40% of enterprise apps embed task-specific agents by year-end 2026 (as reported).</strong> Portable identity and policy are how you meet them without a single-vendor plane.</li>
+</ul></div>
+</section>
+
+<section id="quotes">
+<h2>5 · Quotes That Catch the Eye</h2>
+<blockquote style="border-color:var(--blue)"><div class="q">AI agents get a home, a budget, a rulebook and a security guard.</div><div class="a">— itwire, headline on the AWS re:Invent 2026 agent announcements (as reported)</div></blockquote>
+<blockquote style="border-color:var(--amber)"><div class="q">The most common pattern that I see is people giving their agent their own personal credentials to get tasks done.</div><div class="a">— Matt Garman, CEO, AWS, re:Invent 2026 keynote, on why agents need their own identities (as reported)</div></blockquote>
+<blockquote style="border-color:var(--coral)"><div class="q">[Greenlight enforces] rules your agents can't work their way around.</div><div class="a">— AWS, on the Greenlight policy engine that runs outside the agent (as reported)</div></blockquote>
+<blockquote><div class="q">"The frontier was dangerous, so the company built you a town — the identity office, the courthouse, the bank, the sheriff, the records room, even the workers. Take its good institutions. But keep your own copy of the deed, never let one landlord hold every office, and keep a road out you have actually walked — because comfort is the new lock-in."</div><div class="a">— the radar, on why owning your governance now matters more than owning your model</div></blockquote>
+</section>
+
+<section id="numbers">
+<h2>6 · Numbers to Quote in a Meeting</h2>
+<table>
+<tr><th>Metric</th><th>Value</th><th>Source</th></tr>
+<tr><td>The governed estate, shipped</td><td><span class="v">AWS re:Invent 2026 (1 Dec): IAM for Agents (per-agent runtime identities), Greenlight (rules enforced outside the agent), Security Threat Check, Bedrock Gateway (per-role dollar caps), Assurance for agents — "a home, a budget, a rulebook and a security guard"</span></td><td>AWS; tbreak; itwire; Forbes, as reported</td></tr>
+<tr><td>Smart routing cost claim</td><td><span class="v">AWS says Bedrock Gateway smart routing cuts cost ~40–50% (vendor's own claim)</span></td><td>AWS; eWeek, as reported</td></tr>
+<tr><td>Amazon Ergo (first AWS open-weight model)</td><td><span class="v">Reported ~1.1T-parameter MoE, 55B active, coding/agent-tuned, $1/$3 per million tokens, &gt;400 tok/s on Bedrock (2,200 tok/s Turbo preview on Trainium3SR), downloadable under an open-weights licence</span></td><td>VentureBeat; GeekWire; Constellation; itpro, as reported</td></tr>
+<tr><td>The ungoverned frontier</td><td><span class="v">96% of enterprises run AI agents; only ~12% have centralized agent governance; only ~26% can inventory every agent</span></td><td>OutSystems 2026 (~1,900 IT leaders), as reported</td></tr>
+<tr><td>Governance maturity / registry</td><td><span class="v">Only ~21% have mature agent governance (Deloitte, n=3,235); only ~21% keep a real-time agent registry (CSA/Strata); ~90% have no reliable way to govern what production agents actually do (Okta-cited)</span></td><td>Deloitte State of AI 2026; CSA/Strata; Okta, as reported</td></tr>
+<tr><td>The cost of being ungoverned</td><td><span class="v">~88% of organizations had at least one AI-agent-related incident in the past year; ~87% delayed AI deployments ~6 months over governance/security readiness</span></td><td>AvePoint (Oct 2026), as reported</td></tr>
+<tr><td>The prior rails</td><td><span class="v">EU AI Act: GPAI enforcement live since 2 Aug 2026 (centralized, Art. 88; fines up to 3% turnover or €15M); most high-risk obligations deferred to 2 Dec 2027 (Omnibus); MCP 2026-07-28; Gartner 40% of enterprise apps embed agents by year-end 2026</span></td><td>EU Commission; CSA; modelcontextprotocol.io; Gartner, as reported</td></tr>
+</table>
+</section>
+
+<section id="sowhat">
+<h2>7 · So What — Three Moves for the Next 30 Days</h2>
+<div class="card so"><ol class="moves">
+  <li><strong>Take the institutions — adopt the turnkey controls, and collect the governance dividend.</strong> The frontier is dangerous (96% run agents, only ~12% govern them, ~88% had an incident), and this week a vendor made the right controls one-click. <strong>This month, adopt a per-agent identity scheme, an out-of-band rule engine, hard spend caps and a pre-act security screen for your top few agent workflows — on the vendor's products if that is fastest.</strong> Report one number to the board: the share of production agents that now have a verifiable identity, an enforced rule set, a dollar cap and an audit trail — up from today's ~12%-governed baseline.</li>
+  <li><strong>Keep your citizenship — hold identities, rules, budgets and audit in a form you own.</strong> Control-plane lock-in is stickier than any model, because it reaches into every agent you run and does not swap in an afternoon. <strong>This month, make the governance contents portable by design: an authoritative agent-identity registry you control, rules authored as your own source of truth and compiled <em>into</em> the vendor's engine (not only in it), a copy of the audit trail in a schema you own, and open/self-hostable models (Ergo weights, Nemotron) where they fit.</strong> Report the share of your agent-governance policy and identity that is portable vs. vendor-proprietary — and name, for each governance office (identity, rulebook, budget, guard, audit, model), whether one vendor now holds it.</li>
+  <li><strong>Walk the road out — rehearse re-homing one governed agent onto a second plane.</strong> A portability you have never exercised is a slide, not an exit; the comfortable houses, not the lawless ones, are the ones that cannot leave. <strong>This month, pick one critical governed agent and run a timed drill: re-issue its identity under a second IdP, re-express its rules on a second policy engine, and run it under that second governance plane — measure the time-to-rehome and what breaks.</strong> Report the measured time-to-rehome and a dated plan to extend it to the next two. <strong>The model is a rented stove; the knowledge is the larder; the gate is the one door; the passport names each agent; the census is the roll; the inspector asks for it; the keyring is which key each agent holds; the locksmith reads your own locks; the provenance traces the work; the errand bounds its reach; the bell discloses when your own agent slips; the livery names every hand; the steward keeps one office; the surety puts your name on the bond; the purse funds it like an employee; the foundation owns the ground it stands on — and the company town is why, when one firm ships the whole governed estate as a catalogue, you take its good institutions and keep your citizenship: your own copy of the deed, no single landlord over every office, and a road out of town you have actually walked, so that the governance you finally built is yours to keep and not one landlord's to change.</strong></li>
+</ol></div>
+</section>
+
+<footer>
+<p><strong>Sources:</strong> The news — AWS re:Invent 2026 (Matt Garman keynote, 1 Dec 2026): AWS IAM for Agents (per-agent, runtime-minted cryptographic identities), AWS Greenlight (plain-English rules enforced out-of-band, "rules your agents can't work their way around," e.g. "refunds over $200 require approval"), Security Threat Check for Amazon Bedrock Guardrails (pre-execution screening), Amazon Bedrock Gateway (per-user/group/role dollar limits + smart routing AWS says cuts cost 40–50%), AWS Assurance extended to agents, and Amazon Ergo — AWS's first open-weight model (reported ~1.1T-param MoE, 55B active, $1/$3 per million tokens, downloadable) — "AI agents get a home, a budget, a rulebook and a security guard" (AWS; tbreak; itwire; Forbes; VentureBeat; GeekWire; Constellation; eWeek; itpro) · The ungoverned frontier — 96% run agents, ~12% govern centrally, ~26% can inventory them (OutSystems 2026); ~21% mature governance (Deloitte State of AI 2026, n=3,235); ~21% keep a real-time registry (CSA/Strata); ~88% had an agent incident, ~87% delayed deployments ~6mo (AvePoint); ~90% can't govern production agents' behavior (Okta-cited) · Frontier-model context — MiniMax M4 (3 Dec), NVIDIA Nemotron open reasoning models, Google Gemini 4 Live (2 Dec) · The prior rails — EU AI Act (GPAI enforcement live since 2 August 2026, fines up to 3% of turnover or €15M; most high-risk obligations deferred to 2 December 2027 under the Digital Omnibus), MCP 2026-07-28 now under the Agentic AI Foundation, Gartner (40% of enterprise apps embed task-specific agents by 2026). The "company town" framing — that AWS has turned a year of agent-governance advice into a single-vendor catalogue (identity, rules, budget, guard, audit, model), that control-plane lock-in is stickier than model lock-in, and that an estate must take the institutions, keep its citizenship (portable identity/rules/budget/audit, no single landlord over every office, open models where fit) and walk a tested road out — is expressly the radar's reading. Figures are relayed from vendor announcements, analyst research and secondary coverage by the named outlets, surfaced via web search, and are marked "as reported"; direct fetches of several source pages were blocked by the compile environment's network egress proxy, and most AWS products are in preview or gated preview, so specific figures and availability should be re-verified against the primary publications before republishing. Full links in <a href="sources.md">sources.md</a>.</p>
+<p>AI Tech Radar · generated 4 December 2026 · <a href="../index.html">← all editions</a> · <a href="../ask/index.html">Ask the Radar</a> · <a href="../ledger/index.html">Prediction Ledger</a> · <a href="../feed.xml">RSS feed</a></p>
+</footer>
+</div>
+
+<div id="tts" class="tts" hidden>
+  <button id="tts-toggle" class="tts-btn" aria-label="Play / pause">▶</button>
+  <button id="tts-stop" class="tts-btn" aria-label="Stop">■</button>
+  <div class="tts-info"><span class="s" id="tts-status">Listen</span><span class="n" id="tts-now"></span></div>
+  <label class="tts-rate">speed
+    <select id="tts-rate">
+      <option value="0.9">0.9×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.15">1.15×</option>
+      <option value="1.3">1.3×</option>
+      <option value="1.5">1.5×</option>
+    </select>
+  </label>
+</div>
+
+<script>
+(function(){
+  var synth = window.speechSynthesis;
+  var launch = document.getElementById('tts-launch');
+  var bar = document.getElementById('tts');
+  if(!synth || typeof SpeechSynthesisUtterance === 'undefined'){
+    if(launch){ launch.textContent = '🔇 Read-aloud not supported here'; launch.disabled = true; }
+    return;
+  }
+  var toggle = document.getElementById('tts-toggle');
+  var stopBtn = document.getElementById('tts-stop');
+  var rateSel = document.getElementById('tts-rate');
+  var statusEl = document.getElementById('tts-status');
+  var nowEl = document.getElementById('tts-now');
+
+  var queue = [], idx = 0, playing = false, paused = false, keepAlive = null, voice = null;
+
+  function pickVoice(){
+    var vs = synth.getVoices() || [];
+    voice = vs.find(function(v){return /en[-_]US/i.test(v.lang) && /samantha|female|google us english/i.test(v.name);})
+         || vs.find(function(v){return /^en/i.test(v.lang);}) || vs[0] || null;
+  }
+  pickVoice();
+  if(typeof synth.onvoiceschanged !== 'undefined'){ synth.onvoiceschanged = pickVoice; }
+
+  function clean(t){
+    return t.replace(/\s+/g,' ').replace(/[·•]/g,', ').replace(/[—–]/g,', ')
+            .replace(/→/g,' to ').replace(/×/g,' times').replace(/&/g,' and ').trim();
+  }
+  function pushItem(el, text){
+    if(text.length > 220){
+      (text.match(/[^.!?]+[.!?]*/g) || [text]).forEach(function(p){ var s=p.trim(); if(s) queue.push({el:el,text:s}); });
+    } else { queue.push({el:el, text:text}); }
+  }
+  function build(){
+    queue = [];
+    var sel = 'header.top h1, header.top .lede, section > h2, section h3, .card p, .card li, .num > div:nth-child(2), .sector .t, .sector li, blockquote .q, section table';
+    document.querySelectorAll(sel).forEach(function(node){
+      if(node.closest('#tts')) return;
+      if(node.tagName === 'TABLE'){
+        node.querySelectorAll('tr').forEach(function(tr,i){
+          if(i===0) return;
+          var cells = Array.prototype.map.call(tr.children, function(td){return td.textContent.trim();});
+          var t = clean(cells.join(', ')); if(t) pushItem(tr, t);
+        });
+      } else { var t = clean(node.textContent); if(t) pushItem(node, t); }
+    });
+  }
+  function highlight(el){
+    var prev = document.querySelector('.tts-reading'); if(prev) prev.classList.remove('tts-reading');
+    if(el){ el.classList.add('tts-reading');
+      var r = el.getBoundingClientRect();
+      if(r.top < 70 || r.bottom > window.innerHeight - 90){ el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }
+  }
+  function speakCurrent(){
+    if(idx >= queue.length){ stop(); return; }
+    var item = queue[idx];
+    highlight(item.el);
+    nowEl.textContent = item.text.length > 70 ? item.text.slice(0,67)+'…' : item.text;
+    var u = new SpeechSynthesisUtterance(item.text);
+    if(voice) u.voice = voice;
+    u.rate = parseFloat(rateSel.value) || 1;
+    u.onend = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    u.onerror = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    synth.speak(u);
+  }
+  function armKeepAlive(){ if(keepAlive) clearInterval(keepAlive); keepAlive = setInterval(function(){ if(playing && !paused){ synth.resume(); } }, 9000); }
+  function start(){
+    if(!queue.length) build();
+    synth.cancel(); idx = 0; playing = true; paused = false;
+    bar.hidden = false; toggle.textContent = '⏸'; statusEl.textContent = 'Playing';
+    armKeepAlive(); speakCurrent();
+  }
+  function pause(){ paused = true; synth.pause(); toggle.textContent = '▶'; statusEl.textContent = 'Paused'; }
+  function resume(){ paused = false; synth.resume(); toggle.textContent = '⏸'; statusEl.textContent = 'Playing'; }
+  function stop(){ playing = false; paused = false; synth.cancel(); toggle.textContent = '▶'; statusEl.textContent = 'Listen'; nowEl.textContent = ''; highlight(null); idx = 0; if(keepAlive){ clearInterval(keepAlive); keepAlive = null; } }
+
+  launch.addEventListener('click', start);
+  toggle.addEventListener('click', function(){
+    if(paused){ resume(); } else if(playing){ pause(); } else { start(); }
+  });
+  stopBtn.addEventListener('click', stop);
+  window.addEventListener('beforeunload', function(){ synth.cancel(); });
+})();
+</script>
+<script>/*themejs*/(function(){var b=document.getElementById("theme-toggle");if(!b)return;function ic(){b.textContent=document.documentElement.getAttribute("data-theme")==="light"?"☀️":"🌙";}ic();b.addEventListener("click",function(){var light=document.documentElement.getAttribute("data-theme")==="light";if(light){document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("radar-theme","dark");}catch(e){}}else{document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("radar-theme","light");}catch(e){}}ic();});})();</script>
+<!-- analytics: privacy-friendly, no cookies -->
+<script data-goatcounter="https://ai-radar.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
