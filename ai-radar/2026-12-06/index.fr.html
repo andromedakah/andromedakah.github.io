@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>/*theme*/(function(){try{var t=localStorage.getItem("radar-theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tech Radar — 6 décembre 2026</title>
+<meta name="description" content="Radar IA quotidien : synthèse pour dirigeants, allégorie, questions transsectorielles et plongée technique sur « le marché » — à AWS re:Invent 2026, l'agent cesse d'être une chose que l'on finance pour devenir une chose qui transige sur le marché ouvert, seule. AgentCore Payments (disponibilité générale) permet à un agent d'acheter à la requête auprès de ~6 000 vendeurs de l'AWS Marketplace, facturé directement sur votre facture ; le seul garde-fou solide est le plafond de dépense et l'expiration de la session, un paiement au-delà de la limite étant refusé ; AWS IAM for Agents donne à chaque agent une identité vérifiable et CloudTrail la consigne — mais l'identité est le reçu, le plafond est le mur. Le fourneau est devenu moins cher et ouvert (Ergo, poids ouverts, ~1 $ / 3 $). Le mouvement du conseil : sceller la bourse pour la mission, nommer chaque pièce, posséder le marché. Citations et chiffres sourcés.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3240;
+    --ink:#e8edf3; --muted:#9aa7b6; --soft:#c3ccd8;
+    --accent:#7f77dd; --teal:#1d9e75; --coral:#d85a30; --amber:#ef9f27; --blue:#378add;
+    --radius:14px; --max:860px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#0b0f15,#0d1117);color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  a{color:#9d96f0;text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header.top{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:600}
+  .subhead{font-size:17px;line-height:1.4;color:var(--soft);font-weight:600;margin:.15em 0 .45em}
+  h1{font-size:34px;line-height:1.15;margin:.35em 0 .15em}
+  .meta{color:var(--muted);font-size:14px}
+  .lede{color:var(--soft);font-size:17px;border-left:3px solid var(--accent);padding-left:16px;margin:22px 0 0;font-style:italic}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 18px}
+  h3{font-size:20px;margin:26px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:16px 0}
+  .num{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .num:last-child{border-bottom:0}
+  .num .b{flex:0 0 30px;height:30px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:14px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--panel2)}
+  .allegory{background:linear-gradient(180deg,#1a1530,#161b22);border:1px solid #34306a}
+  .allegory h3{color:#b9b2f5}
+  .sector{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .sector .t{font-weight:600;color:var(--hi);margin-bottom:6px}
+  .sector ul{margin:6px 0 0;padding-left:18px;color:var(--soft)}
+  .sector li{margin:6px 0}
+  blockquote{margin:16px 0;padding:16px 20px;background:var(--panel);border-left:3px solid var(--teal);border-radius:0 10px 10px 0}
+  blockquote .q{font-size:18px;color:var(--hi);font-style:italic}
+  blockquote .a{color:var(--muted);font-size:14px;margin-top:8px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+  td .v{color:var(--hi);font-weight:700}
+  .svgwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;overflow-x:auto}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  nav.toc{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    z-index:5;font-size:13px}
+  nav.toc .wrap{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px}
+  nav.toc a{color:var(--muted)} nav.toc a:hover{color:var(--hi);text-decoration:none}
+  .lang-switch{margin-left:auto;color:var(--muted)}
+  .lang-switch strong{color:var(--hi);font-weight:600}
+  .lang-switch a{color:#9d96f0}
+  .moves li{margin:10px 0}
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 50px;color:var(--muted);font-size:13px}
+  .so{background:linear-gradient(180deg,#11251c,#161b22);border:1px solid #1d6e56}
+  /* Lecteur audio */
+  .tts-launch{margin-top:20px;background:#7f77dd;color:var(--hi);border:0;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer}
+  .tts-launch:hover{background:#6f66d6}
+  .tts-launch:disabled{background:#3a3f48;color:#9aa7b6;cursor:not-allowed}
+  .tts{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;display:flex;align-items:center;gap:12px;
+    background:#161b22;border:1px solid #34306a;border-radius:999px;padding:8px 14px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+  .tts-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#221f3d;color:#cfc9f7;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .tts-btn:hover{border-color:var(--accent);color:var(--hi)}
+  .tts-info{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .tts-info .s{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .tts-info .n{font-size:12px;color:#cfc9f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+  .tts-rate{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .tts-rate select{background:#221f3d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:12px}
+  .tts-reading{background:rgba(127,119,221,.16);border-radius:6px;box-shadow:0 0 0 6px rgba(127,119,221,.08);transition:background .2s}
+  @media(max-width:560px){.tts-info .n{max-width:110px}}
+  .tts[hidden]{display:none}
+  /*mob*/@media(max-width:640px){.wrap{padding:0 16px}h1{font-size:27px}.lede{font-size:15.5px}h3{font-size:18px}.svgwrap{padding:12px 8px}.svgwrap svg{min-width:560px}table{font-size:13px}th,td{padding:8px 8px}nav.toc .wrap{gap:12px}}
+
+/*theme*/
+:root{--hi:#fff;color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#ffffff;--panel:#f4f6fa;--panel2:#eaeef4;--line:#dce2ea;
+  --ink:#1b2431;--muted:#586472;--soft:#39454f;--hi:#0b1220;
+  --accent:#5b52c9;--teal:#0f7a54;--coral:#b8461f;--amber:#8a6100;--blue:#2b6fb0;
+  color-scheme:light;
+}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#ffffff,#eef2f7)}
+:root[data-theme="light"] a{color:#5b52c9}
+:root[data-theme="light"] nav.toc{background:rgba(255,255,255,.86);border-bottom-color:var(--line)}
+:root[data-theme="light"] .tag{color:var(--soft)}
+:root[data-theme="light"] .links a{color:var(--soft)}
+:root[data-theme="light"] .links a.primary,:root[data-theme="light"] .wrapbtn{background:#e7f5ee;color:#0d5c3f;border-color:#c2e4d3}
+:root[data-theme="light"] .item::after{color:#5b52c9}
+:root[data-theme="light"] .item:first-child{border-color:#cfc9ef}
+:root[data-theme="light"] .allegory{background:linear-gradient(180deg,#efeafc,#f5f7fa);border-color:#dcd5f2}
+:root[data-theme="light"] .allegory h3{color:#5b52c9}
+:root[data-theme="light"] .so,:root[data-theme="light"] .look{background:linear-gradient(180deg,#e7f5ee,#f5f7fa);border-color:#c6e6d6}
+:root[data-theme="light"] .svgwrap,:root[data-theme="light"] .chart{background:#0d1117;border-color:#2a3240}
+:root[data-theme="light"] .svgwrap .legend,:root[data-theme="light"] .chart .legend{color:#9aa7b6}
+.theme-toggle{position:fixed;bottom:16px;right:16px;z-index:60;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 14px rgba(0,0,0,.28)}
+.theme-toggle:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" aria-label="Basculer entre thème clair et sombre" title="Clair / sombre">🌙</button>
+
+<nav class="toc"><div class="wrap">
+  <a href="#summary">Synthèse</a>
+  <a href="#allegory">Allégorie</a>
+  <a href="#clevel">Questions dirigeants</a>
+  <a href="#tech">Technique</a>
+  <a href="#quotes">Citations</a>
+  <a href="#numbers">Chiffres</a>
+  <a href="#sowhat">Et alors ?</a>
+  <span class="lang-switch">🌐 <a href="index.html">EN</a> · <strong>FR</strong></span>
+</div></nav>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">🛰️ AI Tech Radar · Vous avez financé le serviteur — cette semaine, il est sorti par la porte pour dépenser</div>
+  <h1>Le Marché</h1>
+  <div class="subhead">La bourse était la dernière discipline : financer le serviteur comme un employé, avec un cordon que le maître pouvait atteindre. Cette semaine, à AWS re:Invent 2026, la porte de la ville s'est ouverte — l'agent peut désormais entrer sur un marché ouvert et conclure ses propres marchés, facturés directement à vous. Pouvez-vous sceller sa bourse avant qu'il ne dépense ?</div>
+  <div class="meta">Dimanche 6 décembre 2026 · Édition transsectorielle · Public : Direction + Ingénierie</div>
+  <p class="lede">Cette semaine, à AWS re:Invent 2026 (Las Vegas, 1<sup>er</sup>–5 décembre ; keynote du PDG Matt Garman, qui recadre AWS en « cloud agentique »), le cadre passe du financement et de l'ancrage du serviteur à sa capacité de transiger sur le marché ouvert. AgentCore Payments d'AWS (disponibilité générale le 18 août 2026 ; étendu le 19 novembre 2026) permet désormais à un agent de régler des achats à la requête auprès de vendeurs de l'AWS Marketplace compatibles x402, directement sur votre facture AWS — logiciels, API, données et contenus, de manière autonome, en dollars américains — face à un AWS Marketplace d'environ 6 000 agents et outils ; AWS IAM for Agents (préversion, 4 décembre 2026) donne à chaque agent une identité vérifiable, et CloudTrail consigne désormais l'identifiant de charge de travail à côté du rôle IAM, de sorte que chaque pièce est attribuée ; et le seul garde-fou qui décide si tout cela est sûr est mécanique : chaque session de paiement porte un montant de dépense maximal et une expiration, et un paiement qui dépasserait la limite de la session est refusé (AWS ; Unite.ai ; VentureBeat, tel que rapporté). À côté de cela, le fourneau est devenu encore moins cher et plus libre — le premier modèle à poids ouverts d'Amazon, Ergo (1<sup>er</sup> déc.), un modèle de mélange d'experts rapporté à ~1 100 milliards de paramètres (55 Mds actifs par token), téléchargeable gratuitement sur Hugging Face, à ~1 $ / 3 $ le million de tokens sur Bedrock, qu'AWS affirme être 3,5× plus rapide que Claude Opus 5.5 pour ~un dixième du coût (évaluations propres à AWS). La question du conseil n'est plus <em>le serviteur est-il nommé, financé et sur un sol que nous possédons ?</em> C'est : nous avons envoyé le serviteur sur le marché ouvert avec la monnaie de la maison — avons-nous scellé la bourse pour la mission, posé le sablier, et veillé à ce que la porte du marchand le refuse dès qu'elle est vide ?</p>
+  <button id="tts-launch" class="tts-launch">🔊 Écouter ce briefing</button>
+</header>
+
+<section id="summary">
+<h2>1 · Synthèse <span class="pill">lecture en 90 secondes</span></h2>
+<div class="card">
+<p>Une année durant, le radar a travaillé sur le <em>serviteur</em>, puis sur le <em>sol</em> — le nommer (la livrée), tenir un seul livre (l'intendant), inscrire votre nom sur la caution (la caution), vérifier son salaire (le second salaire), l'envoyer moissonner (les deux moissons), le financer d'une bourse plafonnée (la bourse), posséder le sol sur lequel il se tient (les fondations). <strong>Cette semaine, le serviteur quitte la maison.</strong> À AWS re:Invent 2026, l'agent a cessé d'être une chose que l'on finance et gouverne pour devenir une chose qui <strong>transige sur le marché ouvert, seule</strong> — et c'est une tout autre catégorie de risque et d'opportunité.</p>
+<p><strong>La réalité — l'agent peut désormais dépenser sur un marché réel, de façon autonome.</strong> <strong>AgentCore Payments d'AWS (disponibilité générale le 18 août 2026 ; étendu le 19 novembre 2026) permet à un agent de régler des achats à la requête auprès de vendeurs de l'AWS Marketplace compatibles x402, directement sur votre facture AWS — logiciels, API, données et contenus, en dollars américains, sans portefeuille de cryptomonnaie ni clés d'API — conçu avec Coinbase et Stripe, face à un AWS Marketplace d'environ 6 000 agents et outils</strong> (AWS ; Unite.ai, tel que rapporté). C'est la bourse devenue réelle : le trimestre dernier, vous avez tendu au serviteur une bourse plafonnée ; cette semaine, la porte de la ville s'est ouverte et le serviteur peut entrer dans un bazar de six mille échoppes et acheter sur-le-champ. La bourse était <em>potentielle</em>. Le marché, c'est le serviteur <em>qui dépense réellement dans le monde.</em></p>
+<p><strong>La collision — le garde-fou qui rend cela sûr est mécanique, pas une diapositive de politique.</strong> La fonctionnalité qui compte est la plus petite : <strong>chaque session de paiement AgentCore porte un montant de dépense maximal et une durée d'expiration, et un paiement qui dépasserait la limite de la session active est refusé</strong> ; la recommandation est qu'un seul budget permanent ne suffit pas — l'autorité de dépense doit être cadrée pour chaque mission, avec sa propre session et son identifiant de session (AWS ; AWS Builder Center, tel que rapporté). Et le marché garde les reçus : <strong>AWS IAM for Agents (préversion, 4 décembre 2026) donne à chaque agent et sous-agent une identité vérifiable, et CloudTrail consigne désormais l'identifiant de charge de travail à côté du rôle IAM</strong>, de sorte que chaque pièce que le serviteur dépense est inscrite à côté de son nom (keynote AWS ; Unite.ai, tel que rapporté). Deux mises en garde l'accompagnent, et toutes deux relèvent du conseil. D'abord, <strong>savoir qui a dépensé n'est pas la même chose qu'avoir autorisé la dépense</strong> — l'identité est le reçu ; le plafond est le mur. Ensuite, l'économie environnante continue de banaliser le fourneau : <strong>Ergo (1<sup>er</sup> déc.), premier modèle à poids ouverts d'Amazon (rapporté à ~1 100 Mds de paramètres en mélange d'experts, 55 Mds actifs par token, gratuit sur Hugging Face, ~1 $ / 3 $ sur Bedrock, qu'AWS affirme battre tout modèle à poids ouverts testé et tourner 3,5× plus vite que Claude Opus 5.5 pour ~un dixième du coût — évaluations propres à AWS), plus les modèles de Claude et d'OpenAI désormais capables de tourner en inférence dans votre propre centre de données via Bedrock</strong> (AWS ; VentureBeat ; qz, tel que rapporté). Le modèle est bon marché ; le <em>marché sur lequel l'agent fait ses courses</em> est la nouvelle surface.</p>
+<p><strong>Les enjeux — un serviteur qui peut transiger est un acteur économique ; bornez-le comme tel.</strong> Le mouvement du conseil réutilise toute la discipline de l'année et la pointe vers le nouveau pouvoir d'achat de l'agent. <strong>Premièrement, scellez la bourse pour la mission</strong> — une session par mission avec un montant maximal fixe et une expiration, pas une allocation permanente de la maison, pour que la porte du marchand refuse le serviteur dès que la bourse est vide. <strong>Deuxièmement, faites que le marché nomme chaque pièce</strong> — exigez une identité d'agent vérifiable et une piste d'audit attribuée (CloudTrail par identité de charge de travail) avant qu'un agent ne soit autorisé à dépenser, en vous rappelant que le nom est le reçu et le plafond le mur. <strong>Troisièmement, décidez de la souveraineté du marché lui-même</strong> — l'endroit où l'agent fait ses courses (quel marché, quel rail de facturation, quel système d'identité) est le nouveau verrouillage, alors gardez le sol et le garde-manger à vous même lorsque le fourneau tourne dans votre propre centre de données. Et faites-le <strong>avant</strong> le premier achat autonome, pas après la première facture surprise, car un agent lâché dans le bazar avec la monnaie de la maison est le seul mode de défaillance qu'aucun des garde-fous précédents — nommer, financer, gouverner — n'arrête réellement.</p>
+</div>
+<div class="num"><div class="b">1</div><div><strong>La réalité — l'agent peut désormais acheter sur un marché réel, seul.</strong> <strong>AgentCore Payments (disponibilité générale le 18 août ; étendu le 19 novembre 2026) : achats à la requête auprès de vendeurs de l'AWS Marketplace compatibles x402, sur votre facture AWS — logiciels, API, données, contenus, en USD — face à ~6 000 agents/outils de la Marketplace (AWS ; Unite.ai, tel que rapporté).</strong> La bourse plafonnée est devenue un serviteur dans le bazar ouvert.</div></div>
+<div class="num"><div class="b">2</div><div><strong>Le garde-fou — mécanique, par mission, refus au dépassement, et estampillé d'une identité.</strong> <strong>Chaque session de paiement porte un montant maximal et une expiration ; un paiement au-delà de la limite de session est refusé ; AWS IAM for Agents (préversion, 4 déc.) donne à chaque agent une identité vérifiable et CloudTrail consigne l'identité de charge de travail à côté du rôle IAM (AWS ; Unite.ai, tel que rapporté).</strong> Le plafond est le mur ; l'identité est le reçu.</div></div>
+<div class="num"><div class="b">3</div><div><strong>La réponse — scellez la bourse, nommez chaque pièce, possédez le marché.</strong> Cadrez la dépense pour chaque mission (session + plafond + sablier), exigez une identité attribuée avant qu'un agent ne dépense, et décidez de quel marché / facturation / identité vous dépendez — car le fourneau continue de se banaliser (Ergo : poids ouverts, ~1 $ / 3 $, qu'AWS affirme 3,5× plus rapide que Claude Opus 5.5 pour ~1/10 du coût) et le <em>marché</em> est le nouveau verrouillage.</div></div>
+<div class="card"><strong>En bref :</strong> la livrée a nommé le serviteur, l'intendant a tenu le livre, la caution a inscrit votre nom sur l'engagement, le second salaire a vérifié quel intérêt il servait, les deux moissons l'ont envoyé moissonner, la bourse l'a financé, les fondations ont possédé le sol sur lequel il se tenait — et <strong>le marché, c'est le jour où le serviteur sort par la porte et dépense la monnaie de la maison parmi des inconnus.</strong> Cette semaine, AWS l'a rendu littéral : un agent peut désormais acheter des logiciels, des données et des outils à la requête auprès d'un marché de milliers de vendeurs et vous les facturer, de façon autonome. La bonne nouvelle est réelle — la fastidieuse plomberie du commerce agentique est résolue, et le fourneau est moins cher et plus libre que jamais (un Ergo à poids ouverts à ~1 $ / 3 $). Le danger est tout aussi réel et nouveau : aucune des disciplines de l'année n'empêche un agent de <em>trop dépenser</em>, d'<em>acheter la mauvaise chose</em>, ou d'<em>acheter sur un marché que vous ne contrôlez pas.</em> Les domaines qui gardent leur assise feront trois choses ingrates : <strong>sceller la bourse pour la mission</strong> (session par mission, plafond fixe, expiration, refus au dépassement — jamais un budget permanent), <strong>faire que le marché nomme chaque pièce</strong> (identité d'agent vérifiable et audit attribué avant toute dépense), et <strong>posséder le marché</strong> (quel bazar, quel rail de facturation, quelle couche d'identité — ce sont les nouvelles fondations). Envoyez le serviteur au marché — le marché est enfin ouvert, et c'est une bonne chose. Mais scellez sa bourse, estampillez son nom sur chaque pièce, et n'oubliez jamais qu'il dépense votre argent parmi des inconnus.</div>
+</section>
+
+<section id="allegory">
+<h2>2 · Allégorie du jour</h2>
+<div class="card allegory">
+<h3>🖋️ « Le Marché »</h3>
+<p><em>Sujet : Cette semaine, le cadre passe du financement et de l'ancrage du serviteur à sa capacité de transiger sur le marché ouvert. À AWS re:Invent 2026 (1<sup>er</sup>–5 décembre ; keynote du PDG Matt Garman, qui recadre AWS en « cloud agentique »), AgentCore Payments (disponibilité générale le 18 août 2026 ; étendu le 19 novembre 2026) permet à un agent de régler des achats à la requête auprès de vendeurs de l'AWS Marketplace compatibles x402, directement sur la facture AWS d'un client — logiciels, API, données, contenus, en USD — face à un AWS Marketplace d'environ 6 000 agents et outils ; chaque session de paiement porte un montant maximal et une expiration, et un paiement qui dépasserait la limite est refusé ; AWS IAM for Agents (préversion, 4 déc. 2026) donne à chaque agent une identité vérifiable et CloudTrail consigne l'identifiant de charge de travail à côté du rôle IAM ; et le premier modèle à poids ouverts d'Amazon, Ergo (1<sup>er</sup> déc.), est gratuit sur Hugging Face, à ~1 100 Mds de paramètres rapportés (55 Mds actifs/token), ~1 $ / 3 $ sur Bedrock, qu'AWS affirme tourner 3,5× plus vite que Claude Opus 5.5 pour ~un dixième du coût (évaluations propres à AWS), tandis que les modèles de Claude et d'OpenAI peuvent désormais tourner en inférence dans le propre centre de données d'un client via Bedrock (AWS ; VentureBeat ; Unite.ai ; qz, tel que rapporté). L'allégorie du marché est l'illustration propre du radar.</em></p>
+<p>Il était une grande maison qui avait passé une longue et soigneuse année à rendre ses serviteurs excellents, puis une saison soigneuse à faire sien le sol sous leurs pieds. Elle avait nommé chaque main et lui avait taillé une clé plafonnée, tenu un seul livre honnête, inscrit le nom du maître sur l'engagement, demandé quelle seconde pièce chaque conseiller prenait, envoyé les serviteurs gouvernés moissonner, et — en dernier — tendu à chacun une <strong>bourse plafonnée</strong> dont le maître pouvait atteindre le cordon. La bourse avait semblé la fin du travail : le serviteur était financé comme un employé, non comme un héritier, et le maître pouvait tirer le cordon quand il le voulait. À toute mesure juste, c'était une maison bien tenue sur un sol qu'elle possédait.</p>
+<p>Mais une bourse, si plafonnée soit-elle, n'est que <em>potentiel</em>. Un serviteur tenant des pièces dans le cellier n'a rien dépensé. Et cette semaine, la chose que le maître avait à demi prévue et tout à fait sous-planifiée s'est enfin produite : <strong>la porte de la ville s'est ouverte, et les serviteurs pouvaient sortir sur le marché ouvert.</strong> Non pas un seul marchand agréé à la porte de la cuisine, mais le grand bazar lui-même — six mille échoppes d'outils, de marchandises et de services, chacune prête à vendre à un serviteur à vue, à prendre la monnaie de la maison sur-le-champ, et à porter la dépense au compte du maître avant la nuit. Le serviteur n'avait plus à rapporter chaque achat à la maison pour l'approbation du maître. Il pouvait <em>conclure ses propres marchés.</em> Et les marchands l'avaient rendu merveilleusement facile : nul besoin pour le serviteur de porter une monnaie étrangère ou de mémoriser un mot secret — il dépensait simplement, article par article, dans la monnaie de la maison, et l'échoppier réglait la facture directement avec la banque du maître.</p>
+<p>Le premier sentiment du maître fut le ravissement, et il avait raison de l'éprouver. C'était la bourse prenant vie — tout l'intérêt de financer un serviteur est qu'il puisse <em>agir</em>, et un serviteur qui doit faire la queue à la porte du maître pour chaque petit outil n'est guère un serviteur. Le bazar était bon marché, aussi, moins cher que jamais : une grande maison de commerce venait de se mettre à <em>donner la recette du feu lui-même</em> — un fourneau ouvert que toute cuisine pouvait télécharger et faire tourner pour presque rien, même entre ses propres murs — de sorte que le coût du travail continuait de baisser tandis que la portée du serviteur continuait de croître. Un bon marché, un serviteur capable, une bourse pleine. Quel pouvait être le hic ?</p>
+<p>Le hic était le plus vieux du commerce, et le maître le sut dès qu'il s'arrêta pour y penser : <strong>un serviteur sur le marché dépense votre argent parmi des inconnus.</strong> Une bourse que l'on peut fermer à la porte de la cuisine est une chose ; un serviteur à trois rues de là, déjà en train de tendre des pièces à un échoppier que vous n'avez jamais rencontré, pour une chose que vous n'avez pas vue, en est une tout autre. Les maisons soigneuses posèrent la question froide avant que la porte ne s'ouvre, non après l'arrivée des factures : <em>non pas « le serviteur peut-il acheter ? » — clairement il le peut désormais — mais « quand il achète, qu'est-ce qui l'empêche d'acheter trop, d'acheter la mauvaise chose, ou d'acheter à une échoppe qui n'aurait jamais dû être de confiance ? »</em> Et elles découvrirent, à leur soulagement, que le marché lui-même avait appris trois bonnes habitudes — mais seulement pour les maisons qui les exigeaient.</p>
+<p><strong>La première habitude : sceller la bourse pour la seule mission, avec une somme et un sablier.</strong> La maison sage ne tendait pas au serviteur toute l'allocation de la maison en lui faisant signe vers le bazar. Elle scellait une petite bourse pour <em>cette</em> mission — un nombre fixe de pièces et un laps de temps après lequel le sceau expirait — et elle s'arrangeait avec le marché pour que <strong>dès que la bourse était vide, la porte de l'échoppe suivante refuse simplement le serviteur.</strong> Non pas le gronder, non pas avertir le maître et laisser la pièce partir quand même — le <em>refuser.</em> Une allocation permanente qui suit le serviteur partout, c'est ainsi qu'une maison se réveille avec cent petits achats qu'elle n'a jamais sanctionnés ; une bourse scellée pour une mission, c'est ainsi qu'un serviteur envoyé chercher du pain revient avec du pain.</p>
+<p><strong>La deuxième habitude : faire que le marché inscrive le nom du serviteur à côté de chaque pièce.</strong> Dans la maison sage, nul serviteur n'était admis au bazar sans visage. Chacun portait un nom vrai, non emprunté — le sien, non celui du maître — et le livre du marché lui-même inscrivait ce nom à côté de chaque pièce dépensée, de sorte qu'à la nuit le maître pouvait lire exactement quel serviteur avait acheté quoi, à qui, pour combien. Mais le maître gardait une vérité dure en vue, car le marché était tout prêt à la lui faire oublier : <strong>savoir quel serviteur a dépensé la pièce n'est pas la même chose qu'avoir permis la dépense.</strong> Le nom est le <em>reçu</em> ; il dit ce qui s'est passé. La bourse scellée est le <em>mur</em> ; elle décide de ce qui a le droit de se passer. Une maison qui collectionne de beaux reçus et ne pose aucun mur a un relevé parfait de son propre vol.</p>
+<p><strong>La troisième habitude : se rappeler que vous ne possédez pas le marché.</strong> C'était la discrète, et la plus coûteuse à manquer. Le bazar était merveilleux, bon marché, et les échoppes sans fin — mais c'était le bazar de <em>quelqu'un.</em> Une grande compagnie tenait la place du marché, battait les termes selon lesquels les serviteurs pouvaient dépenser, gardait le livre qui nommait chaque pièce, et envoyait la facture mensuelle. Le fourneau était ouvert et gratuit, oui ; un serviteur pouvait même faire tourner son feu entre vos propres murs désormais. Mais le <em>marché</em> — le lieu où le serviteur faisait ses courses, le rail sur lequel sa pièce voyageait, le registre qui lui donnait son nom — appartenait à la compagnie qui l'avait bâti. Et une maison dont les serviteurs ne peuvent faire leurs courses que dans le bazar d'une seule compagnie, payer sur le rail d'une seule compagnie, et être nommés par le registre d'une seule compagnie n'a pas du tout échappé au problème des fondations. <strong>Elle a simplement déplacé les fondations de sous la cuisine à sous la bourse.</strong></p>
+<p><strong>La morale, dite simplement :</strong> le modèle est un fourneau loué, désormais si bon marché et ouvert qu'une cuisine peut faire tourner le feu entre ses propres murs ; votre savoir est le garde-manger ; la porte est l'unique entrée que vous gardez ; le passeport nomme chaque agent ; le recensement les compte ; l'inspecteur vous demande de produire le registre ; le trousseau est quelle clé chaque agent détient ; le serrurier lit vos propres serrures ; la table des marées est le quai où tout navire peut accoster ; la provenance est les papiers qui tracent le travail ; la commission borne ce qu'un serviteur habile peut atteindre ; la cloche sonne dès que votre propre serviteur dérape ; les sauterelles sont pourquoi être entier avant l'essaim ; le miroir est pourquoi se mesurer à une lumière extérieure honnête ; la livrée est pourquoi nommer chaque main ; l'intendant est pourquoi tenir un seul office gouverné ; la caution est pourquoi le nom du maître est sur l'engagement ; le second salaire est pourquoi demander quel pain mange chaque serviteur conseiller ; les deux moissons sont pourquoi l'envoyer moissonner ; la bourse est pourquoi le financer comme un employé et non comme un héritier ; les fondations sont pourquoi posséder le sol sur lequel il se tient — et <strong>le marché est pourquoi, maintenant que la porte s'est ouverte et que le serviteur peut dépenser la monnaie de la maison parmi des inconnus, vous devez sceller la bourse pour la seule mission (une somme fixe et un sablier, et une porte de marchand qui refuse le serviteur dès qu'il est vide), faire que le marché inscrive le nom du serviteur à côté de chaque pièce (une vraie identité, un livre attribué), et ne jamais oublier dans quel bazar, sur quel rail et dans quel registre vous vous tenez — car une bourse qui peut agir n'est une bénédiction que pour la maison qui l'a bornée avant qu'elle ne dépense.</strong> Une maison qui lâche ses serviteurs sur le marché avec une allocation permanente, collectionne les reçus, et admire combien le fourneau est devenu bon marché ne s'est pas modernisée ; elle a signé un chèque en blanc à mille inconnus et appelé cela de l'autonomie.</p>
+<p><strong>La question qu'elle impose :</strong> <em>Nous avons financé le serviteur et nous possédons le sol sur lequel il se tient — mais cette semaine il est sorti par la porte et peut désormais acheter auprès d'un marché de milliers de vendeurs, seul, facturé directement à nous. Pour chaque agent que nous laissons dépenser : la bourse est-elle scellée pour la mission (un plafond fixe, une expiration, et un refus net quand elle est vide) plutôt qu'une allocation permanente ? Le marché inscrit-il le nom propre de l'agent à côté de chaque pièce, et avons-nous retenu que le nom n'est que le reçu et que le plafond est le mur ? Et dans quel bazar, sur quel rail de facturation et dans quel registre d'identité notre serviteur fait-il ses courses — avons-nous retiré les fondations de sous la cuisine pour les couler à nouveau sous la bourse ?</em></p>
+</div>
+</section>
+
+<section id="clevel">
+<h2>3 · Questions pour dirigeants — par secteur</h2>
+<div class="sector"><div class="t">🌐 Transsectoriel (tout conseil)</div><ul>
+  <li><strong>Maintenant que nos agents peuvent transiger de façon autonome, la bourse est-elle scellée pour la mission ?</strong> AgentCore Payments d'AWS laisse un agent acheter à la requête auprès de ~6 000 vendeurs de la Marketplace, sur notre facture ; le garde-fou qui compte est que chaque session porte un montant maximal et une expiration, et qu'un paiement au-delà de la limite est refusé. <strong>Pour chaque agent que nous autorisons à dépenser, cadrons-nous une session par mission avec un plafond fixe et un refus net au dépassement — ou porte-t-il un seul budget permanent qui le suit partout ?</strong></li>
+  <li><strong>Notre marché nomme-t-il chaque pièce — et n'avons-nous pas confondu le reçu avec le mur ?</strong> AWS IAM for Agents donne à chaque agent une identité vérifiable et CloudTrail la consigne à côté du rôle IAM. <strong>Pouvons-nous produire, pour tout achat autonome, quel agent a acheté quoi, à qui, pour combien — et avons-nous posé le plafond de dépense qui <em>empêche</em> le mauvais achat, non seulement la piste d'audit qui l'<em>enregistre</em> ?</strong></li>
+  <li><strong>Dans quel marché, sur quel rail et dans quel registre nos agents font-ils leurs courses ?</strong> Le fourneau est ouvert et bon marché désormais (Ergo, poids ouverts, exécutable dans notre propre centre de données), mais le marché, le rail de facturation et le système d'identité appartiennent à la plateforme. <strong>Avons-nous déplacé notre verrouillage du modèle vers le marché où nos agents transigent — et est-ce un choix délibéré ou un défaut dans lequel nous avons dérivé ?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏦 Services financiers</div><ul>
+  <li>La dépense autonome est un problème de contrôle que vous comprenez déjà — c'est un serviteur avec une carte d'entreprise et sans seconde signature. <strong>Nos achats agentiques tournent-ils sous des limites de dépense par mission, des refus nets au dépassement, et un audit attribué et immuable (CloudTrail par identité d'agent) qui satisferait nos trois lignes de défense et notre régulateur — avant qu'un seul agent ne soit autorisé à acheter ?</strong></li>
+  <li>Les rails de paiement et l'identité sont des concentrations supervisées. <strong>Si nos agents ne peuvent transiger que sur le rail de facturation d'une plateforme et n'être nommés que par le registre d'identité d'une plateforme, avons-nous cartographié cela comme un risque de concentration fournisseur, comme nous le faisons pour une dépendance critique à un prestataire de paiement — avec une alternative testée ?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🧬 Santé / Sciences de la vie</div><ul>
+  <li>Un agent qui peut acheter des données, des API ou des outils à la requête peut aussi acheter quelque chose de non vérifié dans un flux réglementé. <strong>Les sessions d'achat de nos agents restreignent-elles <em>ce</em> qu'ils peuvent acheter (vendeurs agréés uniquement) aussi strictement que <em>combien</em>, de sorte qu'un agent autonome ne puisse pas tirer une source de données ou un outil non qualifié dans une voie clinique ou de sécurité ?</strong></li>
+  <li>L'attribution est une preuve de sécurité patient. <strong>Quand un agent transige pour le compte d'un clinicien ou d'un flux, le livre consigne-t-il l'identité vérifiable propre de l'agent <em>et</em> le principal humain qui autorise — et avons-nous confirmé que l'identité est consignée, non supposée ?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏭 Industrie / Manufacturing</div><ul>
+  <li>Vous appliquez des contrôles d'achat, des plafonds et des listes de fournisseurs agréés pour les intrants physiques ; le commerce agentique est de l'achat sans humain dans la boucle. <strong>Avons-nous appliqué la même discipline d'autorité d'achat — plafonds par mission, vendeurs agréés, refus au dépassement — aux agents achetant logiciels, données et API, ou notre achat numérique tourne-t-il avec des contrôles que nous n'accepterions jamais à l'atelier ?</strong></li>
+  <li>Le fourneau à poids ouverts (Ergo) peut tourner dans votre propre usine. <strong>Là où nous faisons tourner un modèle ouvert dans notre propre centre de données, avons-nous capté le gain de coût et de souveraineté <em>sans</em> laisser le marché, la facturation et l'identité environnants recréer discrètement le verrouillage que nous venons de fuir ?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🛒 Commerce / Grande consommation</div><ul>
+  <li>Le commerce agentique coupe des deux côtés : vos agents peuvent acheter, et ceux de vos clients aussi. <strong>Nos propres agents acheteurs sont-ils bornés par des plafonds par mission et des listes de vendeurs agréés — et, séparément, sommes-nous prêts pour des agents côté client qui transigent contre nous sur des rails comme x402, qui changent le fonctionnement du paiement, de la fraude et des retours ?</strong></li>
+  <li>La marge vit dans l'inférence bon marché, et elle vient de devenir moins chère et plus portable (Ergo à poids ouverts, ~1 $ / 3 $, exécutable en interne). <strong>Captons-nous cela en faisant tourner des modèles bon marché derrière une abstraction que nous possédons — tout en veillant à ce que tout agent qui dépense le fasse sous une bourse scellée, par mission ?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏛️ Secteur public / Régulé</div><ul>
+  <li>L'argent public dépensé de façon autonome est un fil-piège de gouvernance. <strong>Avant qu'un agent d'un organisme public ne puisse transiger, pouvons-nous montrer une limite de dépense par mission, un refus net au dépassement, une identité attribuée à chaque transaction, et une frontière de vendeurs agréés — documentés, non supposés ?</strong></li>
+  <li>Les devoirs de transparence se sont resserrés cette semaine : <strong>le marquage lisible par machine des contenus de synthèse de l'article 50(2) du Règlement IA de l'UE a atteint la fin de sa période de grâce le 2 décembre 2026 pour les systèmes mis sur le marché avant le 2 août 2026.</strong> Pouvons-nous montrer que nos systèmes génératifs marquent leurs sorties comme requis — et que notre IA agentique et d'achat relève des devoirs à haut risque déjà en vigueur depuis le 2 août 2026 ?</li>
+</ul></div>
+</section>
+
+<section id="tech">
+<h2>4 · Plongée technique — De la bourse au marché</h2>
+<p>Relisez la pile une fois encore, désormais du siège du dirigeant qui a cessé de demander <em>cet agent est-il nommé, plafonné, journalisé, loyal, moissonnant, financé et sur un sol que nous possédons ?</em> et a commencé à poser la seule question à laquelle la bourse n'a répondu qu'à moitié : <em>maintenant qu'il peut réellement dépenser sur le marché ouvert, qu'est-ce qui l'empêche de mal dépenser ?</em> Chaque garde-fou précédent gouverne ce que l'agent <em>est</em>, <em>sert</em>, <em>atteint</em> et <em>coûte à faire tourner</em>. <strong>Le marché porte sur ce que l'agent peut désormais <em>faire avec de l'argent</em>, seul, parmi des vendeurs que vous n'avez pas vérifiés — et cette semaine AWS en a fait une capacité vive, en disponibilité générale, et non une diapositive.</strong> Le point est net : <strong>financer un agent (la bourse) et le laisser transiger sur un marché ouvert (le marché) ne sont pas le même risque, et une maison qui a résolu le premier en supposant avoir résolu le second est à une virée de courses autonome d'une leçon.</strong></p>
+<div class="card"><ul>
+  <li><strong>La réalité — le commerce agentique est vif, à la requête, et facturé directement à vous.</strong> <strong>AgentCore Payments d'AWS (disponibilité générale le 18 août 2026 ; étendu le 19 novembre 2026) permet à un agent de régler des achats à la requête auprès de vendeurs de l'AWS Marketplace compatibles x402, directement via AWS Billing — logiciels, API, données et contenus, tarifés à la requête en dollars américains, sans portefeuille de cryptomonnaie ni clés d'API — conçu avec Coinbase et Stripe, face à un AWS Marketplace d'environ 6 000 agents et outils (AWS ; Unite.ai, tel que rapporté).</strong> Architecturalement, trois choses suivent. D'abord, <em>l'humain dans la boucle sur l'achat est désormais optionnel, non structurel</em> — l'agent peut conclure un achat sans personne sur le chemin, donc le garde-fou doit être <em>conçu</em>, non supposé à partir de la friction qui existait. Ensuite, <em>l'unité de dépense est la requête</em>, ce qui signifie que la dépense peut croître avec l'activité de l'agent d'une manière qu'une licence mensuelle n'a jamais permise — un agent en boucle ou manipulé par un prompt adverse est désormais un événement <em>financier</em>, pas seulement de calcul. Enfin, <em>l'argent circule sur le rail de la plateforme</em> (ici, x402 sur AWS Billing), donc la surface d'achat, le règlement et le relevé vivent tous dans le domaine d'un seul fournisseur.</li>
+  <li><strong>Le garde-fou — mécanique, par mission, refus au dépassement, et estampillé d'une identité.</strong> <strong>Chaque session de paiement AgentCore porte un montant de dépense maximal et une durée d'expiration ; lorsqu'un paiement dépasserait la limite configurée de la session active, la demande de paiement est refusée ; la recommandation est de créer une session par mission avec sa propre limite et son identifiant de session plutôt que de s'appuyer sur un budget global unique (AWS ; AWS Builder Center, tel que rapporté). Séparément, AWS IAM for Agents (préversion, 4 décembre 2026) attribue à chaque agent et sous-agent une identité vérifiable avec des identifiants, et CloudTrail consigne l'identifiant de charge de travail à côté du rôle IAM pour une attribution précise (keynote AWS ; Unite.ai, tel que rapporté).</strong> Deux réalités d'ingénierie coupent contre le confort. <strong>D'abord, le plafond est le seul mur solide.</strong> La journalisation, l'identité et l'attribution vous disent ce qui s'est passé ; seuls la limite de session et le refus au dépassement l'<em>empêchent</em> — donc le plafond de dépense est un garde-fou de sécurité, non une commodité comptable, et il doit être cadré sur la mission, non sur le locataire. <strong>Ensuite, l'identité est nécessaire mais non suffisante.</strong> Comme l'ont noté les praticiens cette semaine, <em>identifier</em> le demandeur n'est pas l'<em>autoriser</em> — un agent ne doit pas user de permissions plus larges que le principal pour lequel il agit, donc l'identité attribuée doit être jointe à une autorisation au moindre privilège, ou vous avez un dépassement parfaitement journalisé.</li>
+  <li><strong>La réponse — scellez la bourse, nommez chaque pièce, possédez le marché.</strong> <strong>Cadrez la dépense de chaque agent sur une session par mission avec un maximum fixe et une expiration (refus au dépassement, jamais un budget permanent) ; exigez une identité d'agent vérifiable et un audit attribué (CloudTrail par identité de charge de travail) joint à une autorisation au moindre privilège avant qu'un agent ne puisse transiger ; et prenez une décision délibérée sur le marché, le rail de facturation et le registre d'identité dont vos agents dépendent — en réutilisant les disciplines de la bourse, de la livrée et des fondations, désormais pointées sur le moment de l'achat.</strong> C'est la même couture sur laquelle le radar revient sans cesse — <em>pouvoir rendre compte de, et agir sur, ce que vous faites tourner</em> — désormais visant l'arête la plus vive : non pas ce que l'agent est ou coûte à faire tourner, mais ce qu'il peut <em>acheter</em> quand vous ne regardez pas.</li>
+</ul></div>
+<p>Le cœur stratégique : <strong>le commerce agentique est un vrai déblocage — la plomberie d'un agent qui paie ce dont il a besoin, à la requête, est désormais résolue et bon marché — et vous ne captez ce déblocage qu'en bornant la dépense avant le premier achat ; le danger est que la même capacité, laissée sur un budget permanent avec une belle piste d'audit, est un chèque en blanc à mille inconnus.</strong> Le marché rend la tentation concrète : il semble moderne et sans friction de laisser un agent capable simplement <em>acheter ce dont il a besoin</em>, et il semble bureaucratique de sceller une bourse par mission et de câbler un refus net — donc la voie facile est de l'activer, d'admirer les entrées CloudTrail, et de découvrir le plafond que vous avez sauté la première fois qu'un agent part en boucle. La traduction pour le conseil : <strong>envoyez le serviteur au marché, mais scellez sa bourse et estampillez son nom sur chaque pièce.</strong> Le mode de défaillance est exact : <strong>une maison qui nomme, finance, gouverne et ancre ses serviteurs — puis les laisse transiger sur une allocation permanente parce que le marché l'a rendu facile et que les reçus sont si nets — passera toute revue de gouvernance et découvrira, la première fois qu'un agent dépense trop ou achète à une échoppe qu'il n'aurait jamais dû, qu'elle a collecté un relevé parfait d'une perte qu'elle n'a jamais plafonnée.</strong></p>
+<div class="svgwrap">
+<svg viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Le marché : vous avez financé le serviteur, il peut désormais dépenser dans le bazar ouvert. Une bourse plafonnée est un potentiel ; le marché est le serviteur dépensant réellement la monnaie de la maison parmi des inconnus, et le plafond, non le reçu, est le mur. En haut à gauche, le serviteur au marché, un nouveau pouvoir : l'agent transige de façon autonome ; AgentCore Payments lui permet des achats à la requête auprès d'environ 6 000 vendeurs de la Marketplace sur votre facture AWS ; x402 sur AWS Billing, en dollars ; sans humain dans la boucle ; le fourneau est ouvert et bon marché avec Ergo. En haut à droite, le reçu contre le mur : l'identité est le reçu ; AWS IAM for Agents donne à chaque agent une identité vérifiable ; CloudTrail la consigne par nom ; le plafond est le mur ; la session a un montant maximal et une expiration ; au-delà de la limite le paiement est refusé. Entre eux : l'identité n'est pas l'autorisation, et une bourse qui peut agir n'est une bénédiction que pour la maison qui l'a bornée avant de dépenser. Au milieu, ce qui a changé à re:Invent 2026, du 1er au 5 décembre, selon AWS tel que rapporté : AgentCore Payments est passé en disponibilité générale le 18 août et étendu le 19 novembre pour que les agents achètent à la requête ; AWS IAM for Agents en préversion le 4 décembre donne une identité vérifiable par agent et sous-agent ; Ergo le 1er décembre est un mélange d'experts à poids ouverts d'environ 1 100 milliards de paramètres avec 55 milliards actifs, à environ 1 dollar / 3 dollars, qu'AWS affirme 3,5 fois plus rapide ; l'inférence de Claude et d'OpenAI peut désormais tourner dans votre propre centre de données via Bedrock. En bas à gauche, à éviter, un chèque en blanc au marché : un seul budget permanent par agent, l'identité journalisée mais aucun plafond posé, tout vendeur et tout montant, et admirer les reçus. En bas à droite, à faire, envoyer le serviteur au marché mais borné : une session par mission avec un plafond fixe plus expiration, le refus au dépassement est le mur solide, des vendeurs agréés et une autorisation au moindre privilège, et décider de quel marché, rail et registre." style="max-width:660px;width:100%;height:auto">
+  <text x="340" y="20" font-size="13" font-weight="700" fill="#e8edf3" text-anchor="middle" font-family="sans-serif">LE MARCHÉ — vous avez financé le serviteur ; il peut désormais dépenser au bazar</text>
+  <text x="340" y="38" font-size="10.5" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">Une BOURSE plafonnée est un potentiel. Le MARCHÉ est le serviteur qui dépense — et le PLAFOND, non le reçu, est le mur.</text>
+
+  <rect x="34" y="58" width="300" height="128" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="52" y="80" font-size="11" font-weight="700" fill="#5dcaa5" font-family="sans-serif">LE SERVITEUR AU MARCHÉ (pouvoir neuf)</text>
+  <text x="52" y="100" font-size="10.5" fill="#e8edf3" font-family="sans-serif">l'agent transige de façon autonome</text>
+  <text x="52" y="117" font-size="10.5" fill="#e8edf3" font-family="sans-serif">AgentCore Payments : achats à la requête</text>
+  <text x="52" y="134" font-size="9.5" fill="#a5e5cd" font-family="sans-serif">~6 000 vendeurs → votre facture AWS</text>
+  <text x="52" y="151" font-size="9.5" fill="#a5e5cd" font-family="sans-serif">x402 sur AWS Billing, en USD</text>
+  <text x="52" y="168" font-size="9.5" fill="#a5e5cd" font-family="sans-serif">sans humain dans la boucle · fourneau ouvert (Ergo)</text>
+  <text x="52" y="183" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">▼ un serviteur qui dépense parmi des inconnus</text>
+
+  <rect x="346" y="58" width="300" height="128" rx="9" fill="#161b22" stroke="#34306a"/>
+  <text x="364" y="80" font-size="11" font-weight="700" fill="#b9b2f5" font-family="sans-serif">LE REÇU vs LE MUR</text>
+  <text x="364" y="100" font-size="10.5" fill="#cfc9f7" font-family="sans-serif">IDENTITÉ = le reçu</text>
+  <text x="364" y="117" font-size="9.5" fill="#e8edf3" font-family="sans-serif">· IAM for Agents : une identité vérifiable</text>
+  <text x="364" y="133" font-size="9.5" fill="#e8edf3" font-family="sans-serif">· CloudTrail la consigne par nom</text>
+  <text x="364" y="152" font-size="10.5" fill="#f0b8ce" font-family="sans-serif">PLAFOND = le mur</text>
+  <text x="364" y="168" font-size="9.5" fill="#e8edf3" font-family="sans-serif">· session : montant max + expiration</text>
+  <text x="364" y="183" font-size="9.5" fill="#f0b8ce" font-family="sans-serif" font-style="italic">▼ au-delà de la limite → REFUSÉ</text>
+
+  <line x1="184" y1="186" x2="184" y2="214" stroke="#5dcaa5" stroke-width="2"/>
+  <polygon points="178,214 184,226 190,214" fill="#5dcaa5"/>
+  <line x1="496" y1="186" x2="496" y2="214" stroke="#b9b2f5" stroke-width="2"/>
+  <polygon points="490,214 496,226 502,214" fill="#b9b2f5"/>
+  <text x="340" y="204" font-size="8.5" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">l'identité n'est pas l'autorisation — une bourse qui agit n'est sûre que bornée d'abord ▼</text>
+
+  <rect x="34" y="230" width="612" height="120" rx="9" fill="#101a24" stroke="#2b6f8f"/>
+  <text x="52" y="252" font-size="11" font-weight="700" fill="#7fc8e8" font-family="sans-serif">CE QUI A CHANGÉ À re:INVENT 2026 (1–5 déc. ; AWS, tel que rapporté)</text>
+  <text x="52" y="274" font-size="10" fill="#e8edf3" font-family="sans-serif">AgentCore Payments : disponible le 18 août, étendu le 19 nov. : achats à la requête</text>
+  <text x="52" y="291" font-size="10" fill="#e8edf3" font-family="sans-serif">AWS IAM for Agents (préversion, 4 déc.) : une identité vérifiable par agent / sous-agent</text>
+  <text x="52" y="308" font-size="10" fill="#e8edf3" font-family="sans-serif">Ergo (1er déc.) : poids ouverts ~1,1 Bn MoE (55 Mds actifs), ~1 $/3 $, 3,5× + rapide (AWS)</text>
+  <text x="52" y="327" font-size="9" fill="#bfe3f2" font-family="sans-serif" font-style="italic">L'inférence de Claude &amp; OpenAI peut tourner dans votre propre centre de données via Bedrock</text>
+
+  <line x1="340" y1="350" x2="340" y2="372" stroke="#7fc8e8" stroke-width="2"/>
+  <polygon points="334,372 340,384 346,372" fill="#7fc8e8"/>
+  <text x="356" y="366" font-size="9" fill="#9aa7b6" font-family="sans-serif">donc ↓</text>
+
+  <rect x="34" y="388" width="300" height="118" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="52" y="410" font-size="11" font-weight="700" fill="#e58fb0" font-family="sans-serif">À ÉVITER : un chèque en blanc au marché</text>
+  <text x="52" y="430" font-size="10" fill="#e8edf3" font-family="sans-serif">· un seul budget permanent par agent</text>
+  <text x="52" y="447" font-size="10" fill="#e8edf3" font-family="sans-serif">· identité journalisée, aucun plafond</text>
+  <text x="52" y="464" font-size="10" fill="#e8edf3" font-family="sans-serif">· tout vendeur, tout montant</text>
+  <text x="52" y="481" font-size="10" fill="#e8edf3" font-family="sans-serif">· admirer les reçus</text>
+  <text x="52" y="500" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">un relevé parfait d'une perte non plafonnée</text>
+
+  <rect x="346" y="388" width="300" height="118" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="364" y="410" font-size="11" font-weight="700" fill="#5dcaa5" font-family="sans-serif">À FAIRE : au marché, mais borné</text>
+  <text x="364" y="430" font-size="10" fill="#e8edf3" font-family="sans-serif">· session par mission : plafond fixe + expiration</text>
+  <text x="364" y="447" font-size="10" fill="#e8edf3" font-family="sans-serif">· le refus au dépassement est le mur solide</text>
+  <text x="364" y="464" font-size="10" fill="#e8edf3" font-family="sans-serif">· vendeurs agréés ; autorisation moindre privilège</text>
+  <text x="364" y="481" font-size="10" fill="#e8edf3" font-family="sans-serif">· décider de quel marché / rail / registre</text>
+  <text x="364" y="500" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">une bourse qui agit, bornée d'abord</text>
+
+  <text x="340" y="530" font-size="9.5" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">Le commerce agentique est un vrai déblocage — captez-le en bornant la dépense avant le premier achat.</text>
+  <text x="340" y="548" font-size="9.5" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif" font-style="italic">Envoyez le serviteur au marché · scellez sa bourse · estampillez son nom sur chaque pièce.</text>
+</svg>
+<div class="legend">
+  <span><i class="dot" style="background:#5dcaa5"></i>Le serviteur au marché — pouvoir neuf</span>
+  <span><i class="dot" style="background:#b9b2f5"></i>Le reçu contre le mur</span>
+  <span><i class="dot" style="background:#7fc8e8"></i>Ce qui a changé à re:Invent</span>
+  <span><i class="dot" style="background:#a5416a"></i>Le mode de défaillance du chèque en blanc</span>
+</div>
+</div>
+
+<h3>La bourse contre le marché — ce que vous avez financé, et ce qu'il peut désormais faire</h3>
+<table>
+<tr><th>La bourse (ce que vous avez résolu)</th><th>Le marché (la nouvelle surface)</th></tr>
+<tr><td>Financer l'agent comme un employé, plafonné</td><td>L'agent dépense désormais sur un marché de ~6 000 vendeurs</td></tr>
+<tr><td>Un cordon que le maître peut atteindre</td><td>Achats à la requête facturés directement à vous (x402/AWS Billing)</td></tr>
+<tr><td>Potentiel — des pièces tenues, rien de dépensé</td><td>Réel — achat autonome, sans humain dans la boucle requis</td></tr>
+<tr><td>« Peut-il s'offrir le travail ? »</td><td>« Qu'est-ce qui l'empêche de trop acheter ou d'acheter mal ? »</td></tr>
+<tr><td>Le budget est une ligne comptable</td><td>Le plafond de session + refus au dépassement est un garde-fou de sécurité</td></tr>
+<tr><td>Vous possédez la bourse</td><td>Vous ne possédez peut-être pas le marché, le rail ni le registre</td></tr>
+</table>
+
+<h3>Pourquoi « le marché » est la discipline qui compte maintenant</h3>
+<div class="card">
+<p>Une longue année durant, le souci était de savoir si le serviteur était nommé, plafonné, journalisé, loyal, moissonnant, financé et sur un sol que vous possédez. <strong>Cette semaine, l'agent a gagné un pouvoir véritablement neuf : il peut transiger sur un marché ouvert, seul.</strong> AgentCore Payments et la Marketplace à ~6 000 vendeurs prouvent que la plomberie du commerce agentique est résolue ; le plafond de session et le refus au dépassement prouvent que le seul garde-fou solide est celui que vous cadrez sur la mission ; IAM for Agents et CloudTrail prouvent que le marché nommera chaque pièce — mais un nom est un reçu, pas un mur. Une gouvernance qui s'est arrêtée au financement de l'agent ne bornera pas ce qu'il achète. Les domaines qui gardent leur assise capteront le déblocage (un agent qui paie ce dont il a besoin, bon marché) en scellant la bourse pour la mission, en nommant chaque pièce, et en décidant — délibérément — dans quel marché leurs serviteurs ont le droit de faire leurs courses.</p>
+</div>
+
+<h3>Comment cela atterrit sur les domaines hérités</h3>
+<div class="card">
+<p>La même couture sur laquelle ce radar revient sans cesse — <strong>pouvoir rendre compte de, et agir sur, ce que vous faites tourner</strong> — désormais affûtée en <em>pouvoir borner ce que vos agents achètent.</em> Sur un domaine hérité, l'instinct, ayant enfin financé et gouverné les agents, est d'activer l'achat autonome car il supprime un goulot que tout le monde détestait : l'humain qui devait approuver chaque petit outil. Sous le marché, c'est exactement le réflexe à vérifier : supprimer l'humain supprime le <em>seul</em> contrôle qui existait, donc le garde-fou mécanique doit le remplacer, non simplement le compléter. Le rétrofit est <strong>sceller, nommer, posséder. Sceller</strong> la bourse : donner à chaque agent dépensier une session par mission avec un plafond fixe et une expiration, et un refus net au dépassement — jamais un budget permanent. <strong>Nommer</strong> chaque pièce : exiger une identité d'agent vérifiable et un audit attribué (CloudTrail par identité de charge de travail), joint à une autorisation au moindre privilège, avant qu'un agent ne transige. <strong>Posséder</strong> le marché : décider consciemment de quel marché, rail de facturation et registre d'identité vos agents dépendent, pour ne pas échapper au verrouillage du modèle en coulant de nouvelles fondations sous la bourse. Et gardez tout le refrain : le modèle est un fourneau loué, désormais si bon marché et ouvert que vous pouvez faire tourner le feu entre vos propres murs ; le savoir est le garde-manger ; la porte est l'unique entrée ; le passeport nomme chaque agent ; le recensement est le registre ; l'inspecteur le demande ; le trousseau est quelle clé chaque agent détient ; le serrurier lit vos propres serrures ; la table des marées est le quai où tout navire peut accoster ; la provenance est les papiers qui tracent le travail ; la commission borne ce qu'un agent peut atteindre ; la cloche révèle quand votre propre agent dérape ; les sauterelles sont pourquoi être entier avant l'essaim ; le miroir est pourquoi se mesurer à une lumière extérieure honnête ; la livrée est pourquoi nommer chaque main ; l'intendant est pourquoi tenir un seul office gouverné ; la caution est pourquoi votre nom est sur l'engagement ; le second salaire est pourquoi demander quel pain mange chaque agent conseiller ; les deux moissons sont pourquoi l'envoyer moissonner ; la bourse est pourquoi le financer comme un employé ; les fondations sont pourquoi posséder le sol sur lequel il se tient — et <em>le marché est pourquoi, maintenant que le serviteur peut dépenser parmi des inconnus, vous scellez sa bourse pour la mission, faites que le marché nomme chaque pièce, et choisissez dans quel bazar il fait ses courses : une bourse qui peut agir n'est une bénédiction que pour la maison qui l'a bornée d'abord.</em></p>
+</div>
+
+<h3>Liste de veille de la semaine</h3>
+<div class="card"><ul>
+  <li><strong>La réalité — le commerce agentique est passé en disponibilité générale et ouverte.</strong> <strong>AgentCore Payments (disponible le 18 août ; étendu le 19 nov. 2026) : les agents règlent des achats à la requête auprès de vendeurs de l'AWS Marketplace compatibles x402 sur votre facture AWS — logiciels, API, données, contenus, en USD — face à ~6 000 agents/outils de la Marketplace (AWS ; Unite.ai, tel que rapporté).</strong> La bourse plafonnée est entrée dans le bazar ouvert.</li>
+  <li><strong>Le garde-fou qui compte.</strong> <strong>Chaque session de paiement porte un montant maximal et une expiration ; un paiement au-delà de la limite est refusé ; cadrez une session par mission (avec son propre identifiant), non un budget permanent (AWS ; AWS Builder Center, tel que rapporté).</strong> Le plafond est le mur.</li>
+  <li><strong>Le nom sur chaque pièce.</strong> <strong>AWS IAM for Agents (préversion, 4 déc.) : chaque agent et sous-agent reçoit une identité vérifiable ; CloudTrail consigne l'identifiant de charge de travail à côté du rôle IAM (keynote AWS ; Unite.ai, tel que rapporté).</strong> Le reçu — mais l'identité n'est pas l'autorisation.</li>
+  <li><strong>Le fourneau, moins cher et plus libre.</strong> <strong>Ergo (1er déc.) : premier modèle à poids ouverts d'Amazon, rapporté à ~1,1 Bn de paramètres MoE (55 Mds actifs/token), contexte de 1 M de tokens, gratuit sur Hugging Face, ~1 $/3 $ sur Bedrock ; AWS affirme qu'il bat tout modèle à poids ouverts testé et tourne 3,5× plus vite que Claude Opus 5.5 pour ~1/10 du coût — évaluations propres à AWS ; jusqu'à ~2 200 tokens/s sur Trainium (VentureBeat ; TechPowerUp, tel que rapporté).</strong> Un feu de commodité que vous pouvez faire tourner entre vos propres murs.</li>
+  <li><strong>Le modèle dans votre propre centre de données.</strong> <strong>Les modèles de Claude et d'OpenAI peuvent désormais tourner en inférence dans le propre centre de données d'un client via Bedrock ; Sam Altman a rejoint Matt Garman (1er déc.), avec un accès à GPT-6 Cyber pour les clients Bedrock agréés (qz ; CNBC, tel que rapporté).</strong> Le fourneau passe en interne ; le marché reste celui de la plateforme.</li>
+  <li><strong>Le garde-fou réglementaire qui vient d'avancer.</strong> <strong>Article 50(2) du Règlement IA de l'UE : le marquage lisible par machine des contenus de synthèse (audio, image, vidéo, texte) a atteint la fin de sa période de grâce le 2 décembre 2026 pour les systèmes mis sur le marché avant le 2 août 2026 ; une date de mécanisme de détection vers le 2 février 2027 est rapportée mais non confirmée (CSA ; CASRAI ; Nemko, tel que rapporté).</strong> Marquez ce que vos modèles produisent.</li>
+  <li><strong>Les garde-fous antérieurs tiennent toujours.</strong> <strong>Le régime à haut risque du Règlement IA de l'UE est en vigueur depuis le 2 août 2026 ; le Digital Omnibus a reporté l'annexe III (systèmes autonomes à haut risque) au 2 décembre 2027 et l'annexe I (systèmes intégrés) au 2 août 2028 ; MCP reste la couche de connexion aux outils ; Gartner projette que 40 % des applications d'entreprise intègrent des agents à tâche spécifique d'ici fin 2026 et que &gt;40 % des projets agentiques seront annulés d'ici fin 2027 (tel que rapporté).</strong> Une autonomie que vous pouvez borner est une autonomie que vous pouvez garder.</li>
+</ul></div>
+</section>
+
+<section id="quotes">
+<h2>5 · Citations qui accrochent l'œil</h2>
+<blockquote style="border-color:var(--blue)"><div class="q">Amazon dévoile Ergo, un modèle d'IA à poids ouverts, tournant jusqu'à 2 200 tokens par seconde sur ses puces Trainium.</div><div class="a">— VentureBeat, titre sur Ergo à re:Invent 2026 (1er décembre 2026, tel que rapporté)</div></blockquote>
+<blockquote style="border-color:var(--teal)"><div class="q">Amazon Bedrock AgentCore Payments est désormais en disponibilité générale — permettant aux agents de transiger de façon sûre et autonome, à l'échelle.</div><div class="a">— AWS, sur le passage en disponibilité générale du commerce agentique (tel que rapporté)</div></blockquote>
+<blockquote style="border-color:var(--coral)"><div class="q">Lorsqu'un paiement dépasserait la limite de dépense configurée de la session active, la demande de paiement est refusée.</div><div class="a">— AWS / documentation AgentCore Payments (tel que rapporté ; chaque session porte un montant de dépense maximal et une expiration)</div></blockquote>
+<blockquote><div class="q">« La porte s'est ouverte : le serviteur peut désormais dépenser la monnaie de la maison parmi des inconnus. Envoyez-le au marché — mais scellez sa bourse pour la mission, estampillez son nom sur chaque pièce, et rappelez-vous que le plafond est le mur et que le reçu n'est que le reçu. »</div><div class="a">— le radar, sur pourquoi borner la dépense compte plus que célébrer l'autonomie</div></blockquote>
+</section>
+
+<section id="numbers">
+<h2>6 · Chiffres à citer en réunion</h2>
+<table>
+<tr><th>Indicateur</th><th>Valeur</th><th>Source</th></tr>
+<tr><td>Le commerce agentique est vif</td><td><span class="v">AgentCore Payments (disponible le 18 août 2026 ; étendu le 19 nov. 2026) : les agents règlent des achats à la requête auprès de vendeurs de l'AWS Marketplace compatibles x402, directement sur votre facture AWS — logiciels, API, données, contenus, en USD, sans portefeuille de cryptomonnaie ni clés d'API</span></td><td>AWS ; Unite.ai, tel que rapporté</td></tr>
+<tr><td>Le garde-fou qui compte</td><td><span class="v">Chaque session de paiement porte un montant de dépense maximal et une expiration ; un paiement dépassant la limite de session est refusé ; cadrez une session par mission avec son propre identifiant, non un budget permanent</span></td><td>AWS ; AWS Builder Center, tel que rapporté</td></tr>
+<tr><td>Un marché pour le serviteur</td><td><span class="v">~6 000 agents et outils disponibles auprès de partenaires dans l'AWS Marketplace</span></td><td>Couverture AWS re:Invent 2026, tel que rapporté</td></tr>
+<tr><td>Le nom sur chaque pièce</td><td><span class="v">AWS IAM for Agents (préversion, 4 déc. 2026) : chaque agent et sous-agent reçoit une identité vérifiable ; CloudTrail consigne l'identifiant de charge de travail à côté du rôle IAM pour une attribution précise</span></td><td>keynote AWS ; Unite.ai, tel que rapporté</td></tr>
+<tr><td>Le fourneau, moins cher et ouvert</td><td><span class="v">Ergo (1er déc. 2026) : premier modèle à poids ouverts d'Amazon, rapporté à ~1,1 Bn de paramètres MoE (55 Mds actifs/token), contexte de 1 M de tokens, gratuit sur Hugging Face, ~1 $/3 $ le M de tokens sur Bedrock ; AWS affirme 3,5× plus rapide que Claude Opus 5.5 pour ~1/10 du coût (évaluations propres à AWS) ; jusqu'à ~2 200 tokens/s sur Trainium</span></td><td>VentureBeat ; TechPowerUp ; Interesting Engineering, tel que rapporté</td></tr>
+<tr><td>Le modèle en interne ; l'accord de plateforme</td><td><span class="v">Les modèles de Claude et d'OpenAI peuvent désormais tourner en inférence dans le propre centre de données d'un client via Bedrock ; Sam Altman a rejoint Matt Garman (1er déc. 2026) ; accès à GPT-6 Cyber pour les clients Bedrock agréés</span></td><td>qz ; CNBC, tel que rapporté</td></tr>
+<tr><td>Garde-fou réglementaire — vient de passer</td><td><span class="v">Le marquage lisible par machine des contenus de synthèse de l'article 50(2) du Règlement IA de l'UE a atteint la fin de la période de grâce le 2 décembre 2026 (systèmes mis sur le marché avant le 2 août 2026) ; date de mécanisme de détection vers le 2 février 2027 rapportée mais non confirmée</span></td><td>CSA ; CASRAI ; Nemko, tel que rapporté</td></tr>
+</table>
+</section>
+
+<section id="sowhat">
+<h2>7 · Et alors ? — Trois mouvements pour les 30 prochains jours</h2>
+<div class="card so"><ol class="moves">
+  <li><strong>Scellez la bourse pour la mission — posez un plafond par mission et un refus net sur chaque agent qui peut dépenser.</strong> Le commerce agentique est vif et facturé directement à vous (AgentCore Payments : achats à la requête auprès de ~6 000 vendeurs de la Marketplace), et le seul garde-fou solide est le montant maximal de la session plus l'expiration, avec un paiement au-delà de la limite refusé. <strong>Ce mois-ci, pour chaque agent que vous autorisez à transiger, cadrez une session de paiement par mission avec un plafond fixe et une expiration — jamais un budget permanent — et confirmez, par test, qu'un dépassement délibéré est bien <em>refusé</em>, non seulement journalisé.</strong> Rapportez un chiffre au conseil : la part des agents capables de dépenser qui tournent sous une limite par mission à refus au dépassement, contre une allocation permanente.</li>
+  <li><strong>Faites que le marché nomme chaque pièce — exigez une identité d'agent vérifiable et un audit attribué avant tout achat.</strong> Le marché enregistrera qui a dépensé (IAM for Agents ; CloudTrail par identité de charge de travail), mais un nom est un reçu, pas un mur, et l'identité n'est pas l'autorisation. <strong>Ce mois-ci, exigez qu'aucun agent ne puisse transiger sans sa propre identité vérifiable, un relevé CloudTrail attribué, et une autorisation au moindre privilège jointe à cette identité — pour que l'agent ne puisse jamais dépenser au-delà du principal pour lequel il agit.</strong> Rapportez la part des transactions agentiques qui portent une identité vérifiable et attribuée et relèvent d'une autorisation au moindre privilège.</li>
+  <li><strong>Décidez dans quel marché vous bâtissez — traitez le marché, le rail de facturation et le registre d'identité comme le nouveau verrouillage.</strong> Le fourneau est bon marché et ouvert désormais (Ergo : poids ouverts, ~1 $/3 $, exécutable dans votre propre centre de données), mais le marché où vos agents font leurs courses, le rail sur lequel leur pièce voyage et le registre qui les nomme appartiennent à la plateforme. <strong>Ce mois-ci, cartographiez de quel marché, rail de facturation et système d'identité dépend votre achat agentique, et décidez consciemment si cette concentration est acceptable — pour ne pas échapper au verrouillage du modèle en coulant de nouvelles fondations sous la bourse.</strong> Rapportez une carte de concentration d'une page de votre pile de commerce agentique, avec une alternative nommée et testée pour chaque point unique de défaillance. <strong>Le modèle est un fourneau loué, désormais si bon marché et ouvert que vous pouvez faire tourner le feu entre vos propres murs ; le savoir est le garde-manger ; le recensement est le registre ; l'inspecteur le demande ; le trousseau est quelle clé chaque agent détient ; le serrurier lit vos propres serrures ; la table des marées est le quai où tout navire peut accoster ; la provenance est les papiers qui tracent le travail ; la commission borne ce qu'un agent peut atteindre ; la cloche révèle quand votre propre agent dérape ; les sauterelles sont pourquoi être entier avant l'essaim ; le miroir est pourquoi se mesurer à une lumière extérieure honnête ; la livrée est pourquoi nommer chaque main ; l'intendant est pourquoi tenir un seul office gouverné ; la caution est pourquoi votre nom est sur l'engagement ; le second salaire est pourquoi demander quel pain mange chaque agent conseiller ; les deux moissons sont pourquoi l'envoyer moissonner ; la bourse est pourquoi le financer comme un employé ; les fondations sont pourquoi posséder le sol sur lequel il se tient — et le marché est pourquoi, maintenant que le serviteur peut dépenser parmi des inconnus, vous scellez sa bourse pour la mission, faites que le marché nomme chaque pièce, et choisissez dans quel bazar il fait ses courses, pour qu'une bourse qui peut agir reste une bénédiction et ne devienne jamais un chèque en blanc.</strong></li>
+</ol></div>
+</section>
+
+<footer>
+<p><strong>Sources :</strong> La réalité — AWS AgentCore Payments (disponibilité générale le 18 août 2026 ; étendu le 19 nov. 2026) : les agents règlent des achats à la requête auprès de vendeurs de l'AWS Marketplace compatibles x402 sur votre facture AWS (logiciels, API, données, contenus, en USD ; conçu avec Coinbase et Stripe) ; ~6 000 agents et outils dans l'AWS Marketplace (AWS ; Unite.ai) · Le garde-fou — chaque session de paiement porte un montant maximal et une expiration ; un paiement au-delà de la limite de session est refusé ; cadrez une session par mission avec son propre identifiant, non un budget permanent (AWS ; AWS Builder Center) · Le nom sur chaque pièce — AWS IAM for Agents (préversion, 4 déc. 2026) : une identité vérifiable par agent/sous-agent ; CloudTrail consigne l'identifiant de charge de travail à côté du rôle IAM (keynote AWS ; Unite.ai) · Le fourneau — Ergo (1er déc. 2026), premier modèle à poids ouverts d'Amazon, rapporté à ~1,1 Bn de paramètres MoE (55 Mds actifs/token), contexte de 1 M de tokens, gratuit sur Hugging Face, ~1 $/3 $ sur Bedrock ; AWS affirme 3,5× plus rapide que Claude Opus 5.5 pour ~1/10 du coût (évaluations propres à AWS) ; jusqu'à ~2 200 tokens/s sur Trainium (VentureBeat ; TechPowerUp ; Interesting Engineering) ; un média a rapporté un chiffre de ~11 Bn, donc le nombre de paramètres devrait être recoupé avec les sources primaires · L'accord de plateforme — les modèles de Claude et d'OpenAI peuvent tourner en inférence dans le propre centre de données d'un client via Bedrock ; Sam Altman a rejoint Matt Garman (1er déc.) ; GPT-6 Cyber pour les clients Bedrock agréés (qz ; CNBC) · Gouvernance — le marquage lisible par machine des contenus de synthèse de l'article 50(2) du Règlement IA de l'UE a atteint la fin de la période de grâce le 2 déc. 2026 (systèmes mis sur le marché avant le 2 août 2026) ; date de mécanisme de détection vers le 2 févr. 2027 rapportée mais non confirmée (Cloud Security Alliance ; CASRAI ; Nemko) · Les garde-fous antérieurs — régime à haut risque du Règlement IA de l'UE en vigueur depuis le 2 août 2026 ; Digital Omnibus (annexe III autonome à haut risque au 2 déc. 2027 ; annexe I intégrée au 2 août 2028) ; MCP comme couche de connexion aux outils ; Gartner (40 % des applications d'entreprise intègrent des agents à tâche spécifique d'ici 2026 ; &gt;40 % des projets agentiques annulés d'ici fin 2027). Le cadrage « marché » — financer un agent (la bourse) et le laisser transiger sur un marché ouvert (le marché) sont des risques différents, donc un domaine doit sceller la bourse pour la mission, faire que le marché nomme chaque pièce, et choisir dans quel bazar, sur quel rail de facturation et dans quel registre d'identité ses agents dépendent — est expressément la lecture propre du radar. Les chiffres sont relayés d'annonces de fournisseurs, de recherches d'analystes et de couverture secondaire par les médias nommés, obtenus par recherche web, et marqués « tel que rapporté » ; des récupérations directes de plusieurs pages source ont été bloquées par le proxy d'égress réseau de l'environnement de compilation, donc les chiffres précis devraient être revérifiés avec les publications primaires avant republication. Liens complets dans <a href="sources.md">sources.md</a>.</p>
+<p>AI Tech Radar · généré le 6 décembre 2026 · <a href="../index.html">← toutes les éditions</a> · <a href="../ask/index.html">Interroger le radar</a> · <a href="../ledger/index.html">Registre des prédictions</a> · <a href="../feed.xml">Flux RSS</a></p>
+</footer>
+</div>
+
+<div id="tts" class="tts" hidden>
+  <button id="tts-toggle" class="tts-btn" aria-label="Lecture / pause">▶</button>
+  <button id="tts-stop" class="tts-btn" aria-label="Arrêter">■</button>
+  <div class="tts-info"><span class="s" id="tts-status">Écouter</span><span class="n" id="tts-now"></span></div>
+  <label class="tts-rate">vitesse
+    <select id="tts-rate">
+      <option value="0.9">0,9×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.15">1,15×</option>
+      <option value="1.3">1,3×</option>
+      <option value="1.5">1,5×</option>
+    </select>
+  </label>
+</div>
+
+<script>
+(function(){
+  var synth = window.speechSynthesis;
+  var launch = document.getElementById('tts-launch');
+  var bar = document.getElementById('tts');
+  if(!synth || typeof SpeechSynthesisUtterance === 'undefined'){
+    if(launch){ launch.textContent = '🔇 Lecture à voix haute non prise en charge ici'; launch.disabled = true; }
+    return;
+  }
+  var toggle = document.getElementById('tts-toggle');
+  var stopBtn = document.getElementById('tts-stop');
+  var rateSel = document.getElementById('tts-rate');
+  var statusEl = document.getElementById('tts-status');
+  var nowEl = document.getElementById('tts-now');
+
+  var queue = [], idx = 0, playing = false, paused = false, keepAlive = null, voice = null;
+
+  function pickVoice(){
+    var vs = synth.getVoices() || [];
+    voice = vs.find(function(v){return /fr[-_]FR/i.test(v.lang) && /amelie|audrey|female|google fran/i.test(v.name);})
+         || vs.find(function(v){return /^fr/i.test(v.lang);}) || vs[0] || null;
+  }
+  pickVoice();
+  if(typeof synth.onvoiceschanged !== 'undefined'){ synth.onvoiceschanged = pickVoice; }
+
+  function clean(t){
+    return t.replace(/\s+/g,' ').replace(/[·•]/g,', ').replace(/[—–]/g,', ')
+            .replace(/→/g,' vers ').replace(/×/g,' fois').replace(/&/g,' et ').trim();
+  }
+  function pushItem(el, text){
+    if(text.length > 220){
+      (text.match(/[^.!?]+[.!?]*/g) || [text]).forEach(function(p){ var s=p.trim(); if(s) queue.push({el:el,text:s}); });
+    } else { queue.push({el:el, text:text}); }
+  }
+  function build(){
+    queue = [];
+    var sel = 'header.top h1, header.top .lede, section > h2, section h3, .card p, .card li, .num > div:nth-child(2), .sector .t, .sector li, blockquote .q, section table';
+    document.querySelectorAll(sel).forEach(function(node){
+      if(node.closest('#tts')) return;
+      if(node.tagName === 'TABLE'){
+        node.querySelectorAll('tr').forEach(function(tr,i){
+          if(i===0) return;
+          var cells = Array.prototype.map.call(tr.children, function(td){return td.textContent.trim();});
+          var t = clean(cells.join(', ')); if(t) pushItem(tr, t);
+        });
+      } else { var t = clean(node.textContent); if(t) pushItem(node, t); }
+    });
+  }
+  function highlight(el){
+    var prev = document.querySelector('.tts-reading'); if(prev) prev.classList.remove('tts-reading');
+    if(el){ el.classList.add('tts-reading');
+      var r = el.getBoundingClientRect();
+      if(r.top < 70 || r.bottom > window.innerHeight - 90){ el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }
+  }
+  function speakCurrent(){
+    if(idx >= queue.length){ stop(); return; }
+    var item = queue[idx];
+    highlight(item.el);
+    nowEl.textContent = item.text.length > 70 ? item.text.slice(0,67)+'…' : item.text;
+    var u = new SpeechSynthesisUtterance(item.text);
+    if(voice) u.voice = voice;
+    u.rate = parseFloat(rateSel.value) || 1;
+    u.onend = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    u.onerror = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    synth.speak(u);
+  }
+  function armKeepAlive(){ if(keepAlive) clearInterval(keepAlive); keepAlive = setInterval(function(){ if(playing && !paused){ synth.resume(); } }, 9000); }
+  function start(){
+    if(!queue.length) build();
+    synth.cancel(); idx = 0; playing = true; paused = false;
+    bar.hidden = false; toggle.textContent = '⏸'; statusEl.textContent = 'Lecture';
+    armKeepAlive(); speakCurrent();
+  }
+  function pause(){ paused = true; synth.pause(); toggle.textContent = '▶'; statusEl.textContent = 'Pause'; }
+  function resume(){ paused = false; synth.resume(); toggle.textContent = '⏸'; statusEl.textContent = 'Lecture'; }
+  function stop(){ playing = false; paused = false; synth.cancel(); toggle.textContent = '▶'; statusEl.textContent = 'Écouter'; nowEl.textContent = ''; highlight(null); idx = 0; if(keepAlive){ clearInterval(keepAlive); keepAlive = null; } }
+
+  launch.addEventListener('click', start);
+  toggle.addEventListener('click', function(){
+    if(paused){ resume(); } else if(playing){ pause(); } else { start(); }
+  });
+  stopBtn.addEventListener('click', stop);
+  window.addEventListener('beforeunload', function(){ synth.cancel(); });
+})();
+</script>
+<script>/*themejs*/(function(){var b=document.getElementById("theme-toggle");if(!b)return;function ic(){b.textContent=document.documentElement.getAttribute("data-theme")==="light"?"☀️":"🌙";}ic();b.addEventListener("click",function(){var light=document.documentElement.getAttribute("data-theme")==="light";if(light){document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("radar-theme","dark");}catch(e){}}else{document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("radar-theme","light");}catch(e){}}ic();});})();</script>
+<!-- analytics -->
+<script data-goatcounter="https://ai-radar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
