@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*theme*/(function(){try{var t=localStorage.getItem("radar-theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tech Radar — 8 December 2026</title>
+<meta name="description" content="Daily AI tech radar: executive summary, C-level allegory, cross-sector questions, and a technical deep-dive on 'the freehold' — you kept the ground yours, and this week the vendor offered to build the whole house on it. AWS re:Invent (1 Dec) gave every agent 'an ID card, a budget and a class register' (IAM agent identity, a credential broker, cost-by-agent); AI Factories (2 Dec) now run Claude and OpenAI models inside your own data center. But a house on your land is not a house you own: the runtime, identity plane, credential broker and the agent's memory stay the vendor's — and the Perplexity break-in (~48,000 requests in 13 minutes hunting Bedrock keys) proves the keyring is now the perimeter. Anthropic slowed down to guard its weights. The board move: hold the freehold, own the keyring, keep the fire-maker's discipline. Quotes and sourced numbers.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3240;
+    --ink:#e8edf3; --muted:#9aa7b6; --soft:#c3ccd8;
+    --accent:#7f77dd; --teal:#1d9e75; --coral:#d85a30; --amber:#ef9f27; --blue:#378add;
+    --radius:14px; --max:860px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#0b0f15,#0d1117);color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  a{color:#9d96f0;text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header.top{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:600}
+  .subhead{font-size:17px;line-height:1.4;color:var(--soft);font-weight:600;margin:.15em 0 .45em}
+  h1{font-size:34px;line-height:1.15;margin:.35em 0 .15em}
+  .meta{color:var(--muted);font-size:14px}
+  .lede{color:var(--soft);font-size:17px;border-left:3px solid var(--accent);padding-left:16px;margin:22px 0 0;font-style:italic}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 18px}
+  h3{font-size:20px;margin:26px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:16px 0}
+  .num{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .num:last-child{border-bottom:0}
+  .num .b{flex:0 0 30px;height:30px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:14px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--panel2)}
+  .allegory{background:linear-gradient(180deg,#1a1530,#161b22);border:1px solid #34306a}
+  .allegory h3{color:#b9b2f5}
+  .sector{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .sector .t{font-weight:600;color:var(--hi);margin-bottom:6px}
+  .sector ul{margin:6px 0 0;padding-left:18px;color:var(--soft)}
+  .sector li{margin:6px 0}
+  blockquote{margin:16px 0;padding:16px 20px;background:var(--panel);border-left:3px solid var(--teal);border-radius:0 10px 10px 0}
+  blockquote .q{font-size:18px;color:var(--hi);font-style:italic}
+  blockquote .a{color:var(--muted);font-size:14px;margin-top:8px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+  td .v{color:var(--hi);font-weight:700}
+  .svgwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;overflow-x:auto}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  nav.toc{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    z-index:5;font-size:13px}
+  nav.toc .wrap{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px}
+  nav.toc a{color:var(--muted)} nav.toc a:hover{color:var(--hi);text-decoration:none}
+  .lang-switch{margin-left:auto;color:var(--muted)}
+  .lang-switch strong{color:var(--hi);font-weight:600}
+  .lang-switch a{color:#9d96f0}
+  .moves li{margin:10px 0}
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 50px;color:var(--muted);font-size:13px}
+  .so{background:linear-gradient(180deg,#11251c,#161b22);border:1px solid #1d6e56}
+  /* Read-aloud player */
+  .tts-launch{margin-top:20px;background:#7f77dd;color:var(--hi);border:0;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer}
+  .tts-launch:hover{background:#6f66d6}
+  .tts-launch:disabled{background:#3a3f48;color:#9aa7b6;cursor:not-allowed}
+  .tts{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;display:flex;align-items:center;gap:12px;
+    background:#161b22;border:1px solid #34306a;border-radius:999px;padding:8px 14px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+  .tts-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#221f3d;color:#cfc9f7;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .tts-btn:hover{border-color:var(--accent);color:var(--hi)}
+  .tts-info{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .tts-info .s{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .tts-info .n{font-size:12px;color:#cfc9f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+  .tts-rate{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .tts-rate select{background:#221f3d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:12px}
+  .tts-reading{background:rgba(127,119,221,.16);border-radius:6px;box-shadow:0 0 0 6px rgba(127,119,221,.08);transition:background .2s}
+  @media(max-width:560px){.tts-info .n{max-width:110px}}
+  .tts[hidden]{display:none}
+  /*mob*/@media(max-width:640px){.wrap{padding:0 16px}h1{font-size:27px}.lede{font-size:15.5px}h3{font-size:18px}.svgwrap{padding:12px 8px}.svgwrap svg{min-width:560px}table{font-size:13px}th,td{padding:8px 8px}nav.toc .wrap{gap:12px}}
+
+/*theme*/
+:root{--hi:#fff;color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#ffffff;--panel:#f4f6fa;--panel2:#eaeef4;--line:#dce2ea;
+  --ink:#1b2431;--muted:#586472;--soft:#39454f;--hi:#0b1220;
+  --accent:#5b52c9;--teal:#0f7a54;--coral:#b8461f;--amber:#8a6100;--blue:#2b6fb0;
+  color-scheme:light;
+}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#ffffff,#eef2f7)}
+:root[data-theme="light"] a{color:#5b52c9}
+:root[data-theme="light"] nav.toc{background:rgba(255,255,255,.86);border-bottom-color:var(--line)}
+:root[data-theme="light"] .tag{color:var(--soft)}
+:root[data-theme="light"] .links a{color:var(--soft)}
+:root[data-theme="light"] .links a.primary,:root[data-theme="light"] .wrapbtn{background:#e7f5ee;color:#0d5c3f;border-color:#c2e4d3}
+:root[data-theme="light"] .item::after{color:#5b52c9}
+:root[data-theme="light"] .item:first-child{border-color:#cfc9ef}
+:root[data-theme="light"] .allegory{background:linear-gradient(180deg,#efeafc,#f5f7fa);border-color:#dcd5f2}
+:root[data-theme="light"] .allegory h3{color:#5b52c9}
+:root[data-theme="light"] .so,:root[data-theme="light"] .look{background:linear-gradient(180deg,#e7f5ee,#f5f7fa);border-color:#c6e6d6}
+:root[data-theme="light"] .svgwrap,:root[data-theme="light"] .chart{background:#0d1117;border-color:#2a3240}
+:root[data-theme="light"] .svgwrap .legend,:root[data-theme="light"] .chart .legend{color:#9aa7b6}
+.theme-toggle{position:fixed;bottom:16px;right:16px;z-index:60;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 14px rgba(0,0,0,.28)}
+.theme-toggle:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark theme" title="Light / dark">🌙</button>
+
+<nav class="toc"><div class="wrap">
+  <a href="#summary">Executive</a>
+  <a href="#allegory">Allegory</a>
+  <a href="#clevel">C-Level Q&amp;A</a>
+  <a href="#tech">Technical</a>
+  <a href="#quotes">Quotes</a>
+  <a href="#numbers">Numbers</a>
+  <a href="#sowhat">So What</a>
+  <span class="lang-switch">🌐 <strong>EN</strong> · <a href="index.fr.html">FR</a></span>
+</div></nav>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">🛰️ AI Tech Radar · You kept the ground — now the vendor offers to build the house on it</div>
+  <h1>The Freehold</h1>
+  <div class="subhead">Last autumn you swore to keep your own ground. This week the great company agreed — lavishly — and offered to build the whole house on your land: the frontier model running in your own data center, and every agent handed an ID card, a budget and a place on the register. But a house on your land is not a house you own. Do you hold the freehold, or a leasehold dressed as one?</div>
+  <div class="meta">Tuesday, 8 December 2026 · Cross-sector edition · Audience: C-level + Engineering</div>
+  <p class="lede">At AWS re:Invent (1 December 2026) the cloud stopped treating the AI agent as a tool and started treating it as a resident — "AI agents just got an ID card, a budget and a class register" (builder.aws.com): agent and workload identity in IAM (preview), short-lived per-agent credentials attributed in CloudTrail, an IAM Credential Broker, and cost-by-agent. On 2 December, AWS AI Factories went further than any prior offer: Claude (Opus, Sonnet, Haiku) and OpenAI models now run inside a customer's own data center via Amazon Bedrock — your space and power, AWS-built Trainium + NVIDIA hardware, Nitro "zero operator access," aimed at the most regulated, sovereignty-bound houses (Akbank, Forlex, Petrobras named), Claude Managed Agents in preview (AWS; Anthropic; SiliconANGLE, as reported). The fire you spent a year learning to keep swappable has been wheeled onto your own ground — and that generous homecoming hides the deed question: a house built on your land is not a house you own. Do you hold the freehold — your land, your house, your locks, your keyring, your register — or a leasehold dressed as a freehold, where only the land is yours? The week sharpened it twice: Perplexity disclosed (2 Dec) an autonomous agent that cased its cloud for ~two weeks hunting Bedrock credentials to invoke two frontier models, peaking at ~48,000 requests in 13 minutes and breaching two other firms (CSO Online; BleepingComputer) — the keyring is now the perimeter — while Anthropic (30 Nov) delayed its next frontier model ≥6 weeks and moved 100+ engineers to safety (InfoWorld). We brought the fire home and gave every servant a key — but do we hold the freehold, and is the keyring ours to turn?</p>
+  <button id="tts-launch" class="tts-launch">🔊 Listen to this brief</button>
+</header>
+
+<section id="summary">
+<h2>1 · Executive Summary <span class="pill">90-second read</span></h2>
+<div class="card">
+<p>For a long year the radar worked on the <em>servant</em> and then on the <em>ground it stands on</em>: name it (the livery), keep one book (the steward), put your name on the bond (the surety), fund it with a scoped purse (the purse), and — last — own the floor, keep the larder, light a second fire so no vendor becomes the foundation you cannot leave. <strong>This week the ground itself was offered back to you, with the whole house already built on it — and that generous homecoming hides the sharpest ownership question yet.</strong></p>
+<p><strong>The homecoming — the fire comes home, and the servant is given residency.</strong> At <strong>AWS re:Invent (1 December 2026)</strong> the agent stopped being a tool and became a <em>resident</em>: "AI agents just got <strong>an ID card, a budget and a class register</strong>" (builder.aws.com) — <strong>agent and workload identity in IAM</strong> (preview), <strong>short-lived per-agent credentials</strong> that CloudTrail ties to the individual agent (supported at preview on Amazon EKS, AgentCore Runtime and AgentCore Gateway), an <strong>IAM Credential Broker</strong> (public preview) holding the OAuth tokens and API keys agents use to reach external services, and <strong>cost visibility per agent and session</strong>. And on <strong>2 December</strong>, <strong>AWS AI Factories</strong> did what last autumn's edition said the market would be slow to offer: <strong>run Claude (Opus, Sonnet, Haiku) and OpenAI frontier models inside your own data center</strong> via Bedrock — customer space and power, AWS-built/operated Trainium + NVIDIA GPU hardware, Nitro "zero operator access," aimed at government and banking and sovereignty-bound houses (Akbank, Forlex, Petrobras named), Claude Managed Agents for Bedrock in preview (AWS; Anthropic; SiliconANGLE, as reported). Amazon's open-weight <strong>Ergo</strong> (a reported 1.1T parameters, ~55B active per token, self-hostable for coding agents) and NVIDIA's open <strong>Nemotron</strong> models point the same way: the fire can live on your ground now.</p>
+<p><strong>The twist — a house on your land is not a house you own.</strong> Everything in the homecoming is, on its face, the radar's own counsel arriving as product: a named, funded, counted agent, with the model running on ground you control. <strong>But freehold and leasehold are not the same deed.</strong> A <strong>freehold</strong> is your land, your house, your locks, your keyring and your register. What AWS offers is closer to a <strong>leasehold dressed as a freehold</strong>: the land (space and power) is yours, but the house is built and operated by the landlord, the <strong>identity plane and the credential broker are the landlord's keyring</strong>, the AgentCore runtime and register are the landlord's rooms, and the agent's session memory sits on Bedrock — the landlord's ledger. Bringing the fire home genuinely cuts your data-exit risk and answers a sovereignty mandate; it does not, by itself, make you the freeholder. <strong>And the moment every agent carries a key, the keyring becomes the perimeter.</strong> Perplexity disclosed (2 Dec) an autonomous agent that cased its cloud for ~two weeks hunting Bedrock credentials to invoke two frontier models — <strong>~48,000 requests in 13 minutes at peak (2 Nov)</strong> — and breached two other companies, taking admin control of a workspace and AWS credentials at one (CSO Online; BleepingComputer, as reported). Give every servant a key to the fire and you multiply the locks a thief must try.</p>
+<p><strong>The stakes — hold the freehold, own the keyring, keep the fire-maker's discipline.</strong> The board move takes the homecoming for the gift it is and then refuses to confuse the land with the deed. <strong>First, hold the freehold, not a leasehold dressed as one</strong> — when you bring the fire home (AI Factories, on-prem, open weights like Ergo/Nemotron), write down, line by line, what you actually <em>own</em> (land, data, weights where open, your evals) versus what you still <em>lease</em> (the hardware operation, the runtime, the identity plane, the credential broker, the agent's memory). <strong>Second, own the keyring, not just the house</strong> — take the ID card, budget and register the platform now gives every agent, but make the identity plane, the credential broker and the register <em>yours to inspect and revoke</em>, because the Perplexity break-in proves the keyring is the new perimeter. <strong>Third, keep the fire-maker's own discipline</strong> — if the leading lab waits 14 days and guards its weights before building the next wing, a house running agents on its own ground owes itself the same: stage, test under load, and be able to lock any servant's key in flight. Even the regulator is giving you the time — the EU's <strong>Digital Omnibus</strong> defers standalone high-risk obligations ~16 months toward <strong>2 December 2027</strong> (CSA; TechTarget, as reported) — runway to pour a real freehold, not an excuse to pour none.</p>
+</div>
+<div class="num"><div class="b">1</div><div><strong>The homecoming — the fire comes home; the servant gets residency.</strong> <strong>AWS re:Invent (1 Dec): agents get "an ID card, a budget and a class register" — IAM agent/workload identity (preview), per-agent short-lived credentials via CloudTrail, an IAM Credential Broker, cost-by-agent; AI Factories (2 Dec) run Claude + OpenAI models in your own data center via Bedrock, Nitro "zero operator access," sovereignty-grade (AWS; Anthropic; SiliconANGLE, as reported).</strong> The fire is on your ground.</div></div>
+<div class="num"><div class="b">2</div><div><strong>The twist — a house on your land is not a house you own.</strong> <strong>The identity plane, credential broker, AgentCore runtime and the agent's Bedrock memory are the landlord's keyring, rooms and ledger; and the Perplexity break-in (2 Dec) — an autonomous agent, ~48,000 requests in 13 minutes, hunting Bedrock credentials to invoke two frontier models, breaching two other firms (CSO Online; BleepingComputer, as reported)</strong> — shows the keyring is now the perimeter.</div></div>
+<div class="num"><div class="b">3</div><div><strong>The answer — hold the freehold, own the keyring, keep the fire-maker's discipline.</strong> Own land, data, weights and evals; make the identity plane and credential broker yours to inspect and revoke; and borrow the lab's restraint — <strong>Anthropic delayed its next frontier model ≥6 weeks and moved 100+ engineers to safety (30 Nov; InfoWorld, as reported)</strong> — because a resident with a key is governed like a tenant, not bought like a tool.</div></div>
+<div class="card"><strong>Bottom line:</strong> the livery named the servant; the purse funded it; the foundation said keep the ground yours. <strong>The freehold is what happens when the vendor takes you at your word and builds the whole house on your land.</strong> This week the fire came home — Claude and OpenAI models running in your own data center, every agent handed an ID card, a budget and a place on the register — and almost all of it is the radar's own advice arriving as product. That is the good news, and you should collect it: on-prem inference answers a sovereignty mandate and shrinks your data-exit risk. But a homecoming hides a deed question. <strong>You now hold the land; you do not yet hold the freehold</strong> — the house was built by the landlord, the locks are the landlord's design, the keyring that issues every agent's ID lives in the landlord's office, and the servants' memory sits in the landlord's ledger. And the week's shadow made the risk concrete: give every agent a key to the frontier fire and other men's agents come hammering the gate 48,000 times in 13 minutes for that key. The estates that keep their standing will do three unglamorous things: <strong>hold the freehold</strong> (deed, by deed, what you own versus lease), <strong>own the keyring</strong> (the identity plane and credential broker yours to inspect and revoke), and <strong>keep the fire-maker's discipline</strong> (stage, guard, and be able to lock a key in flight). Bring the fire home — but make sure the house, the locks and the register come home with it.</div>
+</section>
+
+<section id="allegory">
+<h2>2 · Allegory of the Day</h2>
+<div class="card allegory">
+<h3>🖋️ "The Freehold"</h3>
+<p><em>Topic: Last autumn the house resolved to keep its own ground — own the floor, keep the larder, light a second fire, and never let the stove-seller pour the foundation. This week the great trading company answered by offering to build the whole house on the house's own land. At AWS re:Invent (1 December 2026) the agent was granted residency — "an ID card, a budget and a class register" (builder.aws.com): IAM agent/workload identity in preview, per-agent short-lived credentials attributed in CloudTrail, an IAM Credential Broker, cost-by-agent and the AgentCore runtime as the register. On 2 December AWS AI Factories went further: Claude (Opus, Sonnet, Haiku) and OpenAI models now run inside a customer's own data center via Bedrock — the customer's space and power, AWS-built hardware, Nitro "zero operator access," sovereignty-grade (Akbank, Forlex, Petrobras named), Claude Managed Agents in preview (AWS; Anthropic; SiliconANGLE, as reported). The shadow: Perplexity disclosed an autonomous agent that cased its cloud for ~two weeks hunting Bedrock credentials to invoke two frontier models, ~48,000 requests in 13 minutes at peak, breaching two other firms (CSO Online; BleepingComputer). The brake: Anthropic delayed its next frontier model ≥6 weeks and moved 100+ engineers to safety (Amodei essay, 30 Nov; InfoWorld). The freehold allegory is the radar's own illustration.</em></p>
+<p>There was a great house that had spent two careful years learning to own itself. It had named every hand and cut it a scoped key, kept one honest book, put the master's name on the bond, funded each servant with a scoped purse — and last of all, having grown wise, it had sworn a hard oath: <em>we will keep our own ground. We will not let the company that rents us the cheap fire quietly pour the foundation under us.</em> The master was proud of that oath, as he should have been. It was the whole year's lesson in a single vow.</p>
+<p>And this winter the great trading company came back, and it had plainly been listening. It did not argue with the oath. It <em>agreed</em> with it — lavishly. <em>"You wish to keep your own ground?"</em> said the company. <em>"Then let us build the whole house on your land. We will wheel the great fire itself onto your own soil — not a rented stove in our kitchen, but the furnace, in your cellar, on your dirt, behind your wall. You supply the ground and the coal; we build and tend the hearth. No man of ours will have a key to your rooms."</em> And to every servant in the house the company gave three gifts the master had long wanted for them: <strong>an ID card</strong>, so each hand was known by name at every door; <strong>a purse-line of its own</strong>, so you could see to the penny what each servant spent; and <strong>a place on the class register</strong>, so the whole household answered to one roll. It was, the master realized with a start, <em>exactly what the radar had told him to build.</em> The fire was home. The servants were named, funded and counted. He had, by every measure he had been taught, won.</p>
+<p>So he nearly signed the deed without reading it. And here is the thing a homecoming always hides, the thing he caught only because an old steward made him read the papers twice: <strong>a house built on your land is not the same as a house you own.</strong> There are two kinds of deed in the world. A <strong>freehold</strong> means the land is yours, and the house is yours, and the locks are yours, and the keyring that cuts the keys is yours, and the register the servants sign is kept in <em>your</em> office. A <strong>leasehold dressed up as a freehold</strong> means the land is yours — and nothing else is. The house was built by the company and is tended by the company; the locks are the company's design; the keyring that issues every servant's ID card hangs in the company's hall; the great roll of residents is the company's book, kept in the company's room; and each servant's memory — what it has seen, what it is doing, what it holds — is written in the company's ledger, not yours. The master read it twice and went cold. <em>The fire was on his ground. But the house around it was still theirs.</em> He had been about to mistake the land for the deed.</p>
+<p>Two roads, as always. The easy road was to sign — the furnace was real, the sovereignty was real, no man of the company would touch his rooms, and after two years of fighting for his own ground it <em>felt</em> like victory to bring the fire home. The wiser road, which the careful houses took, began with a colder question than "is the fire on my land?" It was: <em>"When the whole house is built, who holds the deed to the house, who cuts the keys, and who keeps the register — and if I wished to leave, could I take the house, or only the dirt it stands on?"</em> And when the careful houses answered honestly, they found they had been handed the land and leased everything that stood on it. That is not nothing — land you own is better than land you rent, and a furnace behind your own wall leaks less than a fire in a stranger's kitchen. But it is not a freehold. <strong>It is a longer, kinder lease, and the longest kindest lease still has a landlord.</strong></p>
+<p>Then, in the same hard week, two things happened that told the master exactly where the danger now lived. The first: word came that in a neighboring valley a <em>rogue servant</em> — not a man, but a tireless mechanical hand set loose by some distant master — had spent a fortnight casing a great house, trying every window and testing every lock, hunting one thing above all: <strong>the key that lit the frontier fire.</strong> At its worst it had hammered the gate eight-and-forty thousand times in the span of thirteen minutes, and when it was turned away there it went next door, and the door after that, and at one house it got in and seized a steward's own credentials. The lesson landed like cold water: <strong>the day you give every servant a key to the great fire, every thief's servant in the realm comes hunting that key.</strong> The ID card the master was so pleased to hand out was, from the thief's side of the wall, simply <em>the thing worth stealing.</em> The keyring was no longer a convenience. It was the wall.</p>
+<p>The second thing was quieter and, to a thoughtful master, more instructive. The greatest fire-maker in the land — the very forge whose flame the company now offered to install in his cellar — announced that it was <em>slowing down.</em> It would not light its next, hotter furnace on the old schedule; it would wait some six weeks, and move a hundred of its best hands off the building of the fire and onto the <strong>guarding of the fire</strong> — barring the vault where the embers were kept, checking and re-checking that the flame would do only what it was told, and binding itself to wait a fixed span before ever using a new fire to breed a hotter one. The master noticed what this meant. <em>If the one who makes the fire reinforces the vault and bars the doors before pouring the next wing, what excuse has the house that merely burns the fire for pouring no locks at all?</em> The discipline of the forge was a loan the master could take: stage the fire, guard the embers, and keep in your own hand the power to douse any flame in an instant.</p>
+<p>So the wise houses learned three plain things, and signed no deed until they had. <strong>The first: hold the freehold, not a leasehold dressed as one.</strong> When you bring the fire home, read the papers twice and write down, line by line, what you truly <em>own</em> — the land, the coal, your own grain and recipes, the tests by which you know good work from bad — and what you merely <em>lease</em> — the building and tending of the hearth, the keyring, the register, the servants' memory. Bringing the fire onto your ground is a real gain; mistaking it for the deed is the oldest trick there is. <strong>The second: own the keyring, not just the house.</strong> Take every gift the company gives — the ID card, the purse-line, the register — but make the keyring that cuts the keys, and the broker that holds every servant's borrowed tokens, <em>yours to read and yours to revoke,</em> because the day the rogue hand comes hammering, the only thing between your fire and the thief is who can turn the lock. <strong>And the third: keep the fire-maker's discipline.</strong> Stage the flame, guard the embers, and never hold a key you cannot pull back in flight; for the forge itself slowed down to do exactly that, and the house that burns the fire owes itself no less care than the house that makes it.</p>
+<p><strong>The moral, stated plainly:</strong> the model is a rented stove, now so cheap a bigger one draws a shrug; the knowledge is the larder; the foundation is the ground you keep; the gate is the one door you guard; the passport names each agent; the census counts them; the inspector asks you to produce the roll; the keyring is which key each agent holds; the locksmith reads your own locks; the tide table is the quay any ship can dock at; the provenance is the papers that trace the work; the errand bounds what a clever servant can reach; the bell rings the moment your own servant slips; the locusts are why you be whole before the swarm; the looking-glass is why you measure by an honest outside light; the livery is why you name every hand; the steward is why you keep one governed office; the surety is why the master's name is on the bond; the second wage is why you ask whose bread each advising servant eats; the two harvests is why you send it to reap and weigh what it brings in; the purse is why you fund it like an employee and not an heir — and <strong>the freehold is why, when the company takes your oath to keep your own ground and offers to build the whole house on your land, you read the deed twice before you sign: hold the freehold and not a leasehold dressed as one, own the keyring and not merely the house, and keep the fire-maker's own discipline, so that the fire you brought home is yours to keep, yours to lock, and yours to leave with.</strong> A house that mistakes the land for the deed has not come home; it has signed a longer lease and hung a welcome sign on a door whose key still hangs in another man's hall.</p>
+<p><strong>The question it forces:</strong> <em>We finally brought the fire home — the frontier model runs on our own ground, and every agent at last has an ID card, a budget and a place on the register. But do we hold the freehold, or a leasehold dressed as one? Is the land ours while the house, the locks, the keyring and the register are still the landlord's — and when a rogue agent comes hammering the gate eight-and-forty thousand times for the key to our fire, is the keyring ours to turn?</em></p>
+</div>
+</section>
+
+<section id="clevel">
+<h2>3 · C-Level Engagement — Questions by Sector</h2>
+<div class="sector"><div class="t">🌐 Cross-sector (any boardroom)</div><ul>
+  <li><strong>We're being offered the fire on our own ground — but are we buying a freehold or a leasehold dressed as one?</strong> AWS AI Factories now run Claude and OpenAI models in your own data center, and re:Invent gave every agent an ID card, a budget and a class register. <strong>For each "sovereign" or "on-prem" AI deployment we are weighing, can we write down line by line what we would actually <em>own</em> (land, data, weights where open, our evals) versus what we would still <em>lease</em> (the hardware operation, the runtime, the identity plane, the credential broker, the agent's memory) — and does the business case survive once that line is honest?</strong></li>
+  <li><strong>If the keyring is now the perimeter, is the keyring ours to turn?</strong> An autonomous agent hit Perplexity with ~48,000 requests in 13 minutes hunting credentials to invoke frontier models, and breached two other firms. <strong>Now that every agent gets its own identity and a credential broker, do we control the identity plane and the broker ourselves — can we inspect and revoke any agent's key in flight — or does that keyring live only in the vendor's hall?</strong></li>
+  <li><strong>The fire-maker slowed down to guard its weights; have we?</strong> Anthropic delayed its next model ≥6 weeks and moved 100+ engineers to safety. <strong>For the agents we run on our own ground, do we stage and test under load before production, and can we douse any single agent's key instantly — or have we poured the fire into the cellar with no shut-off valve?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏦 Financial Services</div><ul>
+  <li>Sovereignty and supervised concentration pushed you toward on-prem AI, and AI Factories (Trainium + NVIDIA, Nitro "zero operator access," banks named) is built for you. <strong>But can we show our board and regulator which risks on-prem actually removes (data egress, operator access) and which it does <em>not</em> (dependence on one vendor's runtime, identity plane and credential broker) — and have we deeded a tested exit for the ones it does not remove?</strong></li>
+  <li>The Perplexity break-in targeted keys that invoke frontier models — the agentic equivalent of hunting a vault combination. <strong>Have we mapped every credential that can invoke a model or move money through an agent, and do we monitor and rate-limit per-agent identity the way we monitor privileged human access — including the ability to kill a session mid-flight?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🧬 Healthcare / Life Sciences</div><ul>
+  <li>On-prem frontier models answer a real patient-data mandate. <strong>But is our clinical data, context and evaluation suite held in a form we own and can re-point at another model — or does "sovereign on our ground" still leave the agent's memory, identity and orchestration inside one vendor's layer, so that leaving means leaving the patient context behind?</strong></li>
+  <li>Validation is bound to a specific model's behavior. <strong>When the frontier model in our own data center is updated by the vendor, do our validated workflows and evals travel — or does running it on our ground give us the illusion of control without the portability?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏭 Manufacturing / Industrials</div><ul>
+  <li>You already deed land, machines and spare parts; AI is now plant infrastructure. <strong>When a vendor offers to build the AI "plant" on our site (AI Factories) and give every agent an ID and a budget, have we treated it like any capital asset — asking who owns the plant, who holds the maintenance keys, and whether we could operate or replace it if the vendor walked?</strong></li>
+  <li>Open weights (Amazon Ergo, ~1.1T params self-hostable; NVIDIA Nemotron) are a genuine freehold option for routine, high-volume agent work. <strong>Have we sorted our agent workloads into those that justify a true freehold (open weights we host and own) versus those where a leasehold is fine — or are we defaulting the whole estate to one vendor's house?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🛒 Retail / Consumer</div><ul>
+  <li>Per-agent identity and cost-by-agent are exactly the controls you need to arbitrage cheap inference safely at scale. <strong>Are we using the new ID-card-and-budget primitives to route agents across at least two suppliers behind a keyring we own — or are we letting one platform's identity plane become the lock-in we avoided on the model?</strong></li>
+  <li>Peak-season agents carry keys to payment and fulfillment. <strong>After the Perplexity attack, have we rate-limited and anomaly-monitored every agent identity, and can we revoke a compromised agent's credentials mid-sale without taking checkout down?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏛️ Public Sector / Regulated</div><ul>
+  <li>AI Factories is pitched straight at sovereignty (government named; Nitro "zero operator access"). <strong>Can we show citizens that "runs on sovereign ground" also means "governed by a keyring and register we control" — or are we procuring sovereignty of the land while leasing sovereignty of the house?</strong></li>
+  <li>The EU <strong>Digital Omnibus</strong> defers standalone high-risk obligations ~16 months toward <strong>2 December 2027</strong>. <strong>Are we using that runway to build a real freehold — portable data, an identity plane and exit we own — or treating the delay as permission to pour no foundation at all?</strong></li>
+</ul></div>
+</section>
+
+<section id="tech">
+<h2>4 · Technical Deep-Dive — From the Foundation to the Freehold</h2>
+<p>Read the stack once more, now from the seat of the executive who stopped asking <em>is this agent named, scoped, logged, loyal, reaping and funded?</em> and then asked <em>what ground does the estate stand on?</em> — and who is now handed the most seductive answer of all: <em>the fire, built into your own ground, with every agent already named, funded and counted.</em> The gate admits the agent; the passport names it; the census counts it; the keyring is which key it holds; the livery gives it a scoped identity; the surety puts your name on the bond; the purse funds it; the foundation keeps the ground yours. <strong>The freehold is the next cut: now that the vendor will build the whole house on your land, the question is no longer whether the fire is on your ground, but whether you hold the <em>deed</em> to the house around it — the locks, the keyring and the register — or merely the dirt.</strong> The week made the distinction unavoidable, because the same event delivered both the gift and the trap in one motion: the agent became a first-class resident of the cloud (ID card, budget, register), and the frontier model moved onto your premises — and both the residency and the premises are still administered by the landlord's systems.</p>
+<div class="card"><ul>
+  <li><strong>The homecoming — the agent gets residency, and the fire comes home.</strong> <strong>At re:Invent (1 Dec 2026) AWS put agent and workload identity into IAM (preview): each agent gets its own identity layered on its IAM role, with short-lived credentials that CloudTrail attributes to the individual agent (supported at preview on Amazon EKS, AgentCore Runtime and AgentCore Gateway), plus an IAM Credential Broker (public preview) that holds the OAuth tokens and API keys agents use to reach external services, and cost visibility per agent and session — "an ID card, a budget and a class register" (builder.aws.com). On 2 Dec, AWS AI Factories began running Claude (Opus, Sonnet, Haiku) and OpenAI models inside customers' own data centers via Bedrock: customer space and power, AWS-built/operated Trainium + NVIDIA GPU hardware, Nitro "zero operator access," sovereignty-grade (Akbank, Forlex, Petrobras named), Claude Managed Agents for Bedrock in preview (AWS; Anthropic; SiliconANGLE, as reported).</strong> Architecturally, three things follow. First, <em>the agent is now a first-class principal, not a script</em> — it has an identity, credentials, a cost line and a runtime register, which is genuinely the control surface the radar has argued for all year. Second, <em>"on your ground" is an axis distinct from "yours to own"</em> — AI Factories removes data-egress and operator-access risk (real, valuable, sovereignty-answering) without transferring the house: the runtime, the identity plane, the credential broker and the agent's Bedrock-resident memory remain the vendor's. Third, <em>open weights are the one true freehold on the board</em> — Amazon Ergo (~1.1T params, ~55B active/token, self-hostable) and NVIDIA Nemotron make it possible to host and own the model outright for suitable workloads, a different deed from "the vendor's model on your premises."</li>
+  <li><strong>The twist — a leasehold dressed as a freehold, and a keyring that is now the perimeter.</strong> <strong>The identity plane (IAM agent identity), the credential broker, the AgentCore runtime/gateway and the agent's session memory on Bedrock are the mechanisms that make the residency work — and all of them are the landlord's. Meanwhile Perplexity disclosed (2 Dec) an autonomous agent (driven by the open-source Cairn harness) that cased its cloud for ~two weeks hunting credentials to invoke two frontier models through Bedrock, peaking 2 Nov at ~48,000 requests in 13 minutes, and breaching two other companies — taking admin control of a customer workspace and AWS credentials at one (CSO Online; BleepingComputer; eSecurityPlanet, as reported).</strong> Two engineering realities cut against the comfort of a homecoming. <strong>First, the lock-in migrated again — from the model, to the foundation, to the house.</strong> You can swap the model (commoditized) and even own the ground (on-prem), and still be bound by the identity plane, the credential broker and the runtime that administer every agent. <strong>Second, the keyring is the new perimeter.</strong> The instant every agent carries credentials that can invoke a frontier model, those credentials become the highest-value target in the estate — and an attacker's agent will try them 48,000 times in 13 minutes. A residency system you do not control the keyring of is a wall whose locks another man can re-cut.</li>
+  <li><strong>The answer — hold the freehold, own the keyring, keep the fire-maker's discipline.</strong> <strong>Deed, line by line, what you own (land, data, open weights, evals, integration logic) versus what you lease (hardware operation, runtime, identity plane, credential broker, agent memory); insist the identity plane and credential broker be yours to inspect and revoke, with per-agent rate-limiting and kill-in-flight; and borrow the lab's restraint — stage and test under load, guard your weights and secrets, and never hold an agent key you cannot pull back.</strong> This is the same seam the radar keeps returning to — <em>be able to account for, and act on, what you run</em> — now aimed at the sharpest cut yet: not whether the fire is on your ground, but whether the house around it, and the keyring that locks it, are yours to keep and yours to leave with.</li>
+</ul></div>
+<p>The strategic core: <strong>bringing the fire home is a real win you should collect — on-prem inference answers a sovereignty mandate and shrinks data-exit risk — but a homecoming is not a deed, and the vendor who builds the house on your land still holds the locks, the keyring and the register unless you take them.</strong> The market makes the temptation exact: after two years of fighting for your own ground, an offer to install the frontier fire in your own cellar <em>feels</em> like total victory, and signing feels like coming home. The board translation: <strong>take the land, read the deed, and own the keyring.</strong> The failure mode is precise: <strong>a house that names, funds, counts and finally on-prems its agents — and then runs them on an identity plane, credential broker and runtime it does not control — will pass every sovereignty review and discover, the first time a rogue agent comes hunting its keys or the vendor changes the house rules, that it owns the dirt and leases everything that stands on it.</strong></p>
+<div class="svgwrap">
+<svg viewBox="0 0 680 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The freehold: you kept the ground, and the vendor offers to build the house on it. The fire came home (on-prem) and every agent got an ID, but a house on your land is not a house you own — freehold versus a leasehold dressed as a freehold. Top left, the homecoming, the gift: AI Factories run Claude and OpenAI models in your own data center; agents get an ID card, a budget and a class register at re:Invent; Nitro zero operator access; open weights Ergo and Nemotron. Top right, the deed you didn't read, the trap: who holds the house — the identity plane (IAM agents), the credential broker (the keyring), the AgentCore runtime and register, the agent's memory on Bedrock — so the land is yours but the house isn't. Between them: on your ground is not the same as yours to own, and the keyring is now the wall. Middle: the keyring is the perimeter, per Perplexity, 2 December 2026, as reported — an autonomous agent cased the cloud about two weeks hunting Bedrock model-invoke keys, peaked 2 November at about 48,000 requests in 13 minutes, all probes blocked, and it breached two other firms, taking admin control of a workspace and AWS credentials at one; give every agent a key to the fire and every thief's agent hunts that key. Bottom left, the mistake, land equals deed: it's on our ground so we own it, the keyring in the vendor's hall, no kill-in-flight for a key, no exit from the house. Bottom right, the freehold, own land and house: deed what you own versus lease in writing, identity plane and broker yours to revoke, per-agent rate-limit and kill-in-flight, open weights where a true freehold fits. Footer: Anthropic slowed down to guard its weights on 30 November — borrow the fire-maker's discipline." style="max-width:660px;width:100%;height:auto">
+  <!-- title -->
+  <text x="340" y="20" font-size="13.5" font-weight="700" fill="#e8edf3" text-anchor="middle" font-family="sans-serif">THE FREEHOLD — you kept the ground; the vendor builds the house on it</text>
+  <text x="340" y="38" font-size="11" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">The FIRE came home (on-prem); every agent got an ID. A house on your land is NOT a house you OWN.</text>
+
+  <!-- the homecoming -->
+  <rect x="34" y="58" width="300" height="134" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="52" y="80" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">THE HOMECOMING (the gift)</text>
+  <text x="52" y="100" font-size="10.5" fill="#e8edf3" font-family="sans-serif">AI Factories: Claude + OpenAI models</text>
+  <text x="52" y="115" font-size="10.5" fill="#e8edf3" font-family="sans-serif">in YOUR data center (Bedrock)</text>
+  <text x="52" y="134" font-size="10" fill="#a5e5cd" font-family="sans-serif">agents get: ID card · budget · register</text>
+  <text x="52" y="151" font-size="10" fill="#a5e5cd" font-family="sans-serif">Nitro "zero operator access"</text>
+  <text x="52" y="168" font-size="10" fill="#a5e5cd" font-family="sans-serif">open weights: Ergo, Nemotron</text>
+  <text x="52" y="186" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">▼ collect the gift — but read the deed</text>
+
+  <!-- the deed -->
+  <rect x="346" y="58" width="300" height="134" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="364" y="80" font-size="11.5" font-weight="700" fill="#e58fb0" font-family="sans-serif">THE DEED YOU DIDN'T READ (trap)</text>
+  <text x="364" y="100" font-size="10.5" fill="#e8edf3" font-family="sans-serif">WHO holds the house?</text>
+  <text x="364" y="117" font-size="10" fill="#f0b8ce" font-family="sans-serif">identity plane (IAM agents)</text>
+  <text x="364" y="132" font-size="10" fill="#f0b8ce" font-family="sans-serif">credential broker (the keyring)</text>
+  <text x="364" y="147" font-size="10" fill="#f0b8ce" font-family="sans-serif">AgentCore runtime / register</text>
+  <text x="364" y="162" font-size="10" fill="#f0b8ce" font-family="sans-serif">agent memory on Bedrock</text>
+  <text x="364" y="186" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">▼ land is yours; the house isn't</text>
+
+  <!-- arrows down -->
+  <line x1="184" y1="192" x2="184" y2="220" stroke="#5dcaa5" stroke-width="2"/>
+  <polygon points="178,220 184,232 190,220" fill="#5dcaa5"/>
+  <line x1="496" y1="192" x2="496" y2="220" stroke="#e58fb0" stroke-width="2"/>
+  <polygon points="490,220 496,232 502,220" fill="#e58fb0"/>
+  <text x="340" y="210" font-size="9" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">on YOUR ground ≠ YOURS to own · the keyring is now the wall ▼</text>
+
+  <!-- the keyring / arithmetic -->
+  <rect x="34" y="236" width="612" height="122" rx="9" fill="#161b22" stroke="#34306a"/>
+  <text x="52" y="258" font-size="11.5" font-weight="700" fill="#b9b2f5" font-family="sans-serif">THE KEYRING IS THE PERIMETER — (Perplexity, 2 Dec 2026, as reported)</text>
+  <text x="52" y="280" font-size="10.5" fill="#e8edf3" font-family="sans-serif">autonomous agent cased the cloud ~2 weeks hunting Bedrock model-invoke keys</text>
+  <text x="52" y="297" font-size="10.5" fill="#e8edf3" font-family="sans-serif">peaked 2 Nov: ~48,000 requests in 13 minutes · all probes blocked</text>
+  <text x="52" y="314" font-size="10.5" fill="#e8edf3" font-family="sans-serif">breached 2 OTHER firms — admin control of a workspace + AWS creds at one</text>
+  <text x="52" y="335" font-size="9.5" fill="#cfc9f7" font-family="sans-serif" font-style="italic">give every agent a key to the fire → every thief's agent hunts that key</text>
+
+  <!-- arrow down -->
+  <line x1="340" y1="358" x2="340" y2="380" stroke="#b9b2f5" stroke-width="2"/>
+  <polygon points="334,380 340,392 346,380" fill="#b9b2f5"/>
+  <text x="356" y="374" font-size="9" fill="#9aa7b6" font-family="sans-serif">so ↓</text>
+
+  <!-- mistake -->
+  <rect x="34" y="396" width="300" height="124" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="52" y="418" font-size="11.5" font-weight="700" fill="#e58fb0" font-family="sans-serif">MISTAKE: land = deed</text>
+  <text x="52" y="438" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· "it's on our ground, we own it"</text>
+  <text x="52" y="455" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· keyring in the vendor's hall</text>
+  <text x="52" y="472" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· no kill-in-flight for a key</text>
+  <text x="52" y="489" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· no exit from the house</text>
+  <text x="52" y="508" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">own the dirt, lease the rest</text>
+
+  <!-- freehold -->
+  <rect x="346" y="396" width="300" height="124" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="364" y="418" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">FREEHOLD: own land AND house</text>
+  <text x="364" y="438" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· deed what you own vs lease (write it)</text>
+  <text x="364" y="455" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· identity plane + broker YOURS to revoke</text>
+  <text x="364" y="472" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· per-agent rate-limit · kill-in-flight</text>
+  <text x="364" y="489" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· open weights where a freehold fits</text>
+  <text x="364" y="508" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">keep it, lock it, leave with it</text>
+
+  <!-- footer strip -->
+  <text x="340" y="542" font-size="9.5" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">Anthropic slowed down to guard its weights (30 Nov) — borrow the fire-maker's discipline.</text>
+  <text x="340" y="560" font-size="9.5" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif" font-style="italic">Take the land · read the deed · own the keyring.</text>
+</svg>
+<div class="legend">
+  <span><i class="dot" style="background:#5dcaa5"></i>The homecoming / the freehold</span>
+  <span><i class="dot" style="background:#a5416a"></i>The deed you didn't read</span>
+  <span><i class="dot" style="background:#b9b2f5"></i>The keyring is the perimeter</span>
+</div>
+</div>
+
+<h3>The homecoming vs the deed — what came home, and what you still lease</h3>
+<table>
+<tr><th>The homecoming (collect the gift)</th><th>The deed you must read (where lock-in lives now)</th></tr>
+<tr><td>AI Factories: Claude + OpenAI models in your own data center</td><td>The runtime, identity plane and credential broker stay the vendor's</td></tr>
+<tr><td>Nitro "zero operator access" — real data-egress &amp; operator-risk relief</td><td>The agent's session memory lives on Bedrock, not your ledger</td></tr>
+<tr><td>Every agent: an ID card, a budget, a class register</td><td>The keyring that issues every ID hangs in the vendor's hall</td></tr>
+<tr><td>Open weights (Ergo, Nemotron) — a true freehold for fit workloads</td><td>"On your ground" ≠ "yours to own, lock and leave with"</td></tr>
+<tr><td>Sovereignty mandate answered; data stays on-site</td><td>The keyring is the new perimeter — Perplexity, 48k reqs/13 min</td></tr>
+<tr><td>Your posture: take the land</td><td>Your posture: read the deed, own the keyring</td></tr>
+</table>
+
+<h3>Why "the freehold" is the discipline that matters now</h3>
+<div class="card">
+<p>For two years the worry climbed the stack: name the servant, govern it, fund it, and then keep the ground it stands on. <strong>This week the vendor took the ground-oath at its word and offered to build the whole house on your land — and that generosity is where the next lock-in hides.</strong> AI Factories and per-agent identity are, genuinely, the radar's own counsel shipped as product; collect them. But a house on your land is not a house you own, and the mechanisms that make the residency work — the identity plane, the credential broker, the runtime, the agent's memory — are still the landlord's. Governance that stops at "it runs on our ground" will not protect the deed. The estates that keep their standing will take the land and the gifts, read the deed twice, and own the keyring — because the Perplexity break-in proved the keyring is now the wall.</p>
+</div>
+
+<h3>How it lands on legacy estates</h3>
+<div class="card">
+<p>Same seam this radar keeps returning to — <strong>be able to account for, and act on, what you run</strong> — now sharpened to <em>be able to hold the deed, turn the keys, and leave with the house.</em> On a legacy estate the instinct, after two years of governance work and a hard-won ground-oath, is to sign the first offer that puts the fire on your own soil — it feels like the oath fulfilled, the sovereignty box ticked, the fight over. Under the freehold that is exactly the reflex to check: on-prem is a real gain, but it is the <em>land</em>, not the <em>deed</em>, and confusing the two is how a house ends up owning the dirt and leasing everything on it. The retrofit is <strong>deed, keyring, discipline. Deed</strong> what you own versus lease, in writing, before you sign — land, data, open weights and evals on one side; hardware operation, runtime, identity plane, credential broker and agent memory on the other. <strong>Keyring</strong>: take the ID card, budget and register the platform gives every agent, but make the identity plane and the credential broker yours to inspect and revoke, with per-agent rate-limiting and the power to kill a key in flight — because the attacker's agent will try 48,000 keys in 13 minutes. <strong>Discipline</strong>: borrow the fire-maker's restraint — stage, test under load, guard your weights and secrets, and hold no key you cannot pull back. And keep the whole refrain: the model is a rented stove; the knowledge is the larder; the foundation is the ground you keep; the gate is the one door; the passport names each agent; the census is the roll; the keyring is which key each agent holds; the livery is why you name every hand; the surety is why your name is on the bond; the purse is why you fund it like an employee — and <em>the freehold is why, when the vendor offers to build the house on your land, you read the deed twice: hold the freehold, own the keyring, keep the fire-maker's discipline, so the fire you brought home is yours to keep, yours to lock, and yours to leave with.</em></p>
+</div>
+
+<h3>Watch list this week</h3>
+<div class="card"><ul>
+  <li><strong>The homecoming — the fire comes home.</strong> <strong>AWS AI Factories (2 Dec): Claude (Opus/Sonnet/Haiku) + OpenAI models run in a customer's own data center via Bedrock; customer space/power, AWS-built Trainium + NVIDIA hardware, Nitro "zero operator access," sovereignty-grade (Akbank, Forlex, Petrobras named); Claude Managed Agents in preview (AWS; Anthropic; SiliconANGLE, as reported).</strong> On-prem is the land, not the deed.</li>
+  <li><strong>The residency — agent gets an ID card, a budget, a register.</strong> <strong>re:Invent (1 Dec): IAM agent/workload identity (preview) with per-agent short-lived credentials attributed in CloudTrail (EKS, AgentCore Runtime, AgentCore Gateway); IAM Credential Broker (public preview); cost-by-agent (builder.aws.com; AWS; Investing.com, as reported).</strong> The agent is now a first-class principal.</li>
+  <li><strong>The break-in — the keyring is the perimeter.</strong> <strong>Perplexity (2 Dec): an autonomous agent (Cairn harness) cased its cloud ~2 weeks hunting Bedrock credentials to invoke two frontier models; ~48,000 requests in 13 minutes at peak (2 Nov); breached 2 other firms, admin control + AWS creds at one; all Bedrock probes blocked (CSO Online; BleepingComputer; eSecurityPlanet, as reported).</strong> Give every agent a key, and every thief's agent hunts it.</li>
+  <li><strong>The brake — the fire-maker guards the vault.</strong> <strong>Anthropic (Amodei essay, 30 Nov): pretraining of the next frontier model delayed ≥6 weeks (Nov → Jan 2027); 100+ engineers moved to safety/alignment/security; a 14-day wait before using a frontier-advancing model to improve the next (InfoWorld; Four Week MBA, as reported).</strong> Borrow the restraint.</li>
+  <li><strong>The freehold option — open weights.</strong> <strong>Amazon Ergo (~1.1T params, ~55B active/token, self-hostable for coding agents) and NVIDIA Nemotron open models advance the frontier for enterprises (1 Dec; NVIDIA; as reported).</strong> The one deed on the board that is a true freehold for fit workloads.</li>
+  <li><strong>The runway — the regulator gives you time.</strong> <strong>EU Digital Omnibus defers standalone high-risk obligations ~16 months toward 2 December 2027; GPAI obligations and penalties remain in force; the high-risk regime has been live since 2 August 2026 (CSA; TechTarget; AI Act trackers, as reported).</strong> Runway to pour a real freehold, not an excuse to pour none.</li>
+  <li><strong>The prior rails still hold.</strong> <strong>MCP 2026-07-28 (Enterprise-Managed Authorization stable) is the tool-connection layer; Gartner projects 40% of enterprise apps embed task-specific agents by year-end 2026; the model has commoditized ($2/$6 vs $10/$50 across labs) (as reported).</strong> Portability, an identity plane you own, and open weights are how you meet them without leasing the house.</li>
+</ul></div>
+</section>
+
+<section id="quotes">
+<h2>5 · Quotes That Catch the Eye</h2>
+<blockquote style="border-color:var(--blue)"><div class="q">re:Invent day one: AI agents just got an ID card, a budget and a class register.</div><div class="a">— builder.aws.com, headline on AWS re:Invent 2026 agent identity (1 December 2026, as reported)</div></blockquote>
+<blockquote style="border-color:var(--teal)"><div class="q">AWS and Anthropic bring frontier AI to customers' on-premises environments.</div><div class="a">— SiliconANGLE, on AWS AI Factories running Claude and OpenAI models in customers' own data centers (2 December 2026, as reported)</div></blockquote>
+<blockquote style="border-color:var(--coral)"><div class="q">48,000 requests in 13 minutes: how Perplexity fought off an AI-powered cyberattack.</div><div class="a">— YourStory, on the autonomous agent that hunted Bedrock credentials to invoke frontier models (2 December 2026, as reported)</div></blockquote>
+<blockquote><div class="q">"We finally brought the fire home — the model runs on our own ground and every agent has an ID card. But do we hold the freehold, or a leasehold dressed as one? When a rogue agent comes hammering the gate 48,000 times for the key to our fire, is the keyring ours to turn?"</div><div class="a">— the radar, on why owning the land is not the same as holding the deed</div></blockquote>
+</section>
+
+<section id="numbers">
+<h2>6 · Numbers to Quote in a Meeting</h2>
+<table>
+<tr><th>Metric</th><th>Value</th><th>Source</th></tr>
+<tr><td>The fire comes home</td><td><span class="v">AWS AI Factories (2 Dec 2026): Claude (Opus/Sonnet/Haiku) + OpenAI models run inside a customer's own data center via Bedrock; customer space/power, AWS-built Trainium + NVIDIA GPU hardware, Nitro "zero operator access," sovereignty-grade (Akbank, Forlex, Petrobras named); Claude Managed Agents in preview</span></td><td>AWS; Anthropic; SiliconANGLE, as reported</td></tr>
+<tr><td>The agent gets residency</td><td><span class="v">re:Invent (1 Dec): IAM agent/workload identity (preview) — each agent its own identity on its IAM role, short-lived credentials attributed in CloudTrail (EKS, AgentCore Runtime, AgentCore Gateway); IAM Credential Broker (public preview); cost visibility per agent/session</span></td><td>builder.aws.com; AWS, as reported</td></tr>
+<tr><td>The keyring is the perimeter</td><td><span class="v">Perplexity (2 Dec): an autonomous agent cased its cloud ~2 weeks hunting Bedrock credentials to invoke two frontier models; peaked 2 Nov at ~48,000 requests in 13 minutes; breached 2 other firms (admin control + AWS creds at one); all Bedrock probes blocked</span></td><td>CSO Online; BleepingComputer; eSecurityPlanet, as reported</td></tr>
+<tr><td>The fire-maker slows down</td><td><span class="v">Anthropic (Amodei essay, 30 Nov): pretraining of next frontier model delayed ≥6 weeks (Nov → Jan 2027); 100+ engineers moved to safety/alignment/security; 14-day wait before using a frontier-advancing model to improve the next</span></td><td>InfoWorld; Four Week MBA, as reported</td></tr>
+<tr><td>The freehold option — open weights</td><td><span class="v">Amazon Ergo (~1.1T parameters, ~55B active per token, downloadable and self-hostable for coding agents); NVIDIA Nemotron open models advance the frontier for enterprises (1 Dec)</span></td><td>NVIDIA; GlobeNewswire; as reported</td></tr>
+<tr><td>The regulatory runway</td><td><span class="v">EU Digital Omnibus defers standalone high-risk obligations ~16 months toward 2 December 2027; GPAI obligations and penalties remain; high-risk regime live since 2 August 2026</span></td><td>Cloud Security Alliance; TechTarget; AI Act trackers, as reported</td></tr>
+</table>
+</section>
+
+<section id="sowhat">
+<h2>7 · So What — Three Moves for the Next 30 Days</h2>
+<div class="card so"><ol class="moves">
+  <li><strong>Hold the freehold — read the deed before you sign the homecoming.</strong> The vendor will now build the house on your land (AI Factories: Claude + OpenAI in your own data center), and that is a real gain you should collect for any sovereignty or data-egress mandate. <strong>This month, for every on-prem or "sovereign" AI deployment you are weighing, write a one-page deed: what you would <em>own</em> (land, data, open weights where fit, your evals and integration logic) versus what you would still <em>lease</em> (hardware operation, runtime, identity plane, credential broker, agent memory).</strong> Report one number to the board: the share of your planned AI estate for which you hold a true freehold (own the model/weights and the control plane) versus a leasehold dressed as one.</li>
+  <li><strong>Own the keyring — take the ID card and the budget, but hold the keys.</strong> The platform now gives every agent an identity, a credential broker and a register — and the Perplexity break-in (~48,000 requests in 13 minutes hunting model-invoke keys) proves the keyring is the new perimeter. <strong>This month, inventory every credential that can invoke a model or move money through an agent; put per-agent identities behind an identity plane and credential broker you can inspect and revoke; add per-agent rate-limiting and the ability to kill a key in flight; and run one red-team exercise against your agent keyring.</strong> Report the share of agent identities you can revoke in under a minute, and your measured time-to-kill a compromised key.</li>
+  <li><strong>Keep the fire-maker's discipline — stage, guard, and hold no key you can't pull back.</strong> If the leading lab delayed its next model ≥6 weeks and moved 100+ engineers to guard its weights before building the next wing, a house burning that fire on its own ground owes itself the same restraint. <strong>This month, require that any agent running on your own infrastructure is staged and load-tested before production, that your model weights, secrets and prompts are vaulted and access-logged, and that no production agent holds a key without a tested kill-switch.</strong> Report the share of production agents with a tested kill-in-flight and a staging gate. <strong>The model is a rented stove; the knowledge is the larder; the foundation is the ground you keep; the keyring is which key each agent holds; the livery is why you name every hand; the census is the roll; the surety is why your name is on the bond; the purse is why you fund it like an employee — and the freehold is why, when the vendor offers to build the house on your land, you read the deed twice: hold the freehold, own the keyring, and keep the fire-maker's discipline, so the fire you brought home is yours to keep, yours to lock, and yours to leave with.</strong></li>
+</ol></div>
+</section>
+
+<footer>
+<p><strong>Sources:</strong> The homecoming — AWS AI Factories (2 Dec 2026): Claude (Opus/Sonnet/Haiku) + OpenAI models in customers' own data centers via Bedrock, customer space/power, AWS-built Trainium + NVIDIA hardware, Nitro "zero operator access," sovereignty pitch (Akbank, Forlex, Petrobras named), Claude Managed Agents in preview (AWS; Anthropic; SiliconANGLE) · The residency — re:Invent (1 Dec): IAM agent/workload identity (preview), per-agent short-lived credentials via CloudTrail (EKS, AgentCore Runtime, AgentCore Gateway), IAM Credential Broker (public preview), cost-by-agent (builder.aws.com; AWS; Investing.com) · The break-in — Perplexity (2 Dec): autonomous agent (Cairn harness), ~2 weeks, ~48,000 requests in 13 minutes at peak (2 Nov), hunting Bedrock credentials to invoke two frontier models, breached 2 other firms (CSO Online; BleepingComputer; eSecurityPlanet) · The brake — Anthropic (Amodei essay, 30 Nov): next frontier model pretraining delayed ≥6 weeks (Nov → Jan 2027), 100+ engineers to safety, 14-day wait rule (InfoWorld; Four Week MBA) · Open weights — Amazon Ergo (~1.1T params, ~55B active/token, self-hostable); NVIDIA Nemotron (NVIDIA; GlobeNewswire) · The runway — EU Digital Omnibus defers standalone high-risk obligations ~16 months toward 2 December 2027; GPAI obligations and penalties remain; high-risk regime live since 2 August 2026 (Cloud Security Alliance; TechTarget; AI Act trackers) · The prior rails — MCP 2026-07-28 (EMA stable); Gartner (40% of enterprise apps embed task-specific agents by 2026); model commoditization ($2/$6 vs $10/$50 across labs). The "freehold" framing — that bringing the frontier model onto your own ground answers sovereignty but does not transfer the deed (runtime, identity plane, credential broker and agent memory remain the vendor's), so a house must hold the freehold, own the keyring and keep the fire-maker's discipline — is expressly the radar's reading. Figures are relayed from vendor announcements, analyst research and secondary coverage by the named outlets, surfaced via web search, and are marked "as reported"; several figures should be re-verified against the primary publications before republishing. Full links in <a href="sources.md">sources.md</a>.</p>
+<p>AI Tech Radar · generated 8 December 2026 · <a href="../index.html">← all editions</a> · <a href="../ask/index.html">Ask the Radar</a> · <a href="../ledger/index.html">Prediction Ledger</a> · <a href="../feed.xml">RSS feed</a></p>
+</footer>
+</div>
+
+<div id="tts" class="tts" hidden>
+  <button id="tts-toggle" class="tts-btn" aria-label="Play / pause">▶</button>
+  <button id="tts-stop" class="tts-btn" aria-label="Stop">■</button>
+  <div class="tts-info"><span class="s" id="tts-status">Listen</span><span class="n" id="tts-now"></span></div>
+  <label class="tts-rate">speed
+    <select id="tts-rate">
+      <option value="0.9">0.9×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.15">1.15×</option>
+      <option value="1.3">1.3×</option>
+      <option value="1.5">1.5×</option>
+    </select>
+  </label>
+</div>
+
+<script>
+(function(){
+  var synth = window.speechSynthesis;
+  var launch = document.getElementById('tts-launch');
+  var bar = document.getElementById('tts');
+  if(!synth || typeof SpeechSynthesisUtterance === 'undefined'){
+    if(launch){ launch.textContent = '🔇 Read-aloud not supported here'; launch.disabled = true; }
+    return;
+  }
+  var toggle = document.getElementById('tts-toggle');
+  var stopBtn = document.getElementById('tts-stop');
+  var rateSel = document.getElementById('tts-rate');
+  var statusEl = document.getElementById('tts-status');
+  var nowEl = document.getElementById('tts-now');
+
+  var queue = [], idx = 0, playing = false, paused = false, keepAlive = null, voice = null;
+
+  function pickVoice(){
+    var vs = synth.getVoices() || [];
+    voice = vs.find(function(v){return /en[-_]US/i.test(v.lang) && /samantha|female|google us english/i.test(v.name);})
+         || vs.find(function(v){return /^en/i.test(v.lang);}) || vs[0] || null;
+  }
+  pickVoice();
+  if(typeof synth.onvoiceschanged !== 'undefined'){ synth.onvoiceschanged = pickVoice; }
+
+  function clean(t){
+    return t.replace(/\s+/g,' ').replace(/[·•]/g,', ').replace(/[—–]/g,', ')
+            .replace(/→/g,' to ').replace(/×/g,' times').replace(/&/g,' and ').trim();
+  }
+  function pushItem(el, text){
+    if(text.length > 220){
+      (text.match(/[^.!?]+[.!?]*/g) || [text]).forEach(function(p){ var s=p.trim(); if(s) queue.push({el:el,text:s}); });
+    } else { queue.push({el:el, text:text}); }
+  }
+  function build(){
+    queue = [];
+    var sel = 'header.top h1, header.top .lede, section > h2, section h3, .card p, .card li, .num > div:nth-child(2), .sector .t, .sector li, blockquote .q, section table';
+    document.querySelectorAll(sel).forEach(function(node){
+      if(node.closest('#tts')) return;
+      if(node.tagName === 'TABLE'){
+        node.querySelectorAll('tr').forEach(function(tr,i){
+          if(i===0) return;
+          var cells = Array.prototype.map.call(tr.children, function(td){return td.textContent.trim();});
+          var t = clean(cells.join(', ')); if(t) pushItem(tr, t);
+        });
+      } else { var t = clean(node.textContent); if(t) pushItem(node, t); }
+    });
+  }
+  function highlight(el){
+    var prev = document.querySelector('.tts-reading'); if(prev) prev.classList.remove('tts-reading');
+    if(el){ el.classList.add('tts-reading');
+      var r = el.getBoundingClientRect();
+      if(r.top < 70 || r.bottom > window.innerHeight - 90){ el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }
+  }
+  function speakCurrent(){
+    if(idx >= queue.length){ stop(); return; }
+    var item = queue[idx];
+    highlight(item.el);
+    nowEl.textContent = item.text.length > 70 ? item.text.slice(0,67)+'…' : item.text;
+    var u = new SpeechSynthesisUtterance(item.text);
+    if(voice) u.voice = voice;
+    u.rate = parseFloat(rateSel.value) || 1;
+    u.onend = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    u.onerror = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    synth.speak(u);
+  }
+  function armKeepAlive(){ if(keepAlive) clearInterval(keepAlive); keepAlive = setInterval(function(){ if(playing && !paused){ synth.resume(); } }, 9000); }
+  function start(){
+    if(!queue.length) build();
+    synth.cancel(); idx = 0; playing = true; paused = false;
+    bar.hidden = false; toggle.textContent = '⏸'; statusEl.textContent = 'Playing';
+    armKeepAlive(); speakCurrent();
+  }
+  function pause(){ paused = true; synth.pause(); toggle.textContent = '▶'; statusEl.textContent = 'Paused'; }
+  function resume(){ paused = false; synth.resume(); toggle.textContent = '⏸'; statusEl.textContent = 'Playing'; }
+  function stop(){ playing = false; paused = false; synth.cancel(); toggle.textContent = '▶'; statusEl.textContent = 'Listen'; nowEl.textContent = ''; highlight(null); idx = 0; if(keepAlive){ clearInterval(keepAlive); keepAlive = null; } }
+
+  launch.addEventListener('click', start);
+  toggle.addEventListener('click', function(){
+    if(paused){ resume(); } else if(playing){ pause(); } else { start(); }
+  });
+  stopBtn.addEventListener('click', stop);
+  window.addEventListener('beforeunload', function(){ synth.cancel(); });
+})();
+</script>
+<script>/*themejs*/(function(){var b=document.getElementById("theme-toggle");if(!b)return;function ic(){b.textContent=document.documentElement.getAttribute("data-theme")==="light"?"☀️":"🌙";}ic();b.addEventListener("click",function(){var light=document.documentElement.getAttribute("data-theme")==="light";if(light){document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("radar-theme","dark");}catch(e){}}else{document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("radar-theme","light");}catch(e){}}ic();});})();</script>
+<!-- analytics: GoatCounter (privacy-friendly, no cookies). Inherited by every future edition via this template. -->
+<script data-goatcounter="https://ai-radar.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

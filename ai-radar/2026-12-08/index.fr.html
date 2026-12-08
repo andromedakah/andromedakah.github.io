@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>/*theme*/(function(){try{var t=localStorage.getItem("radar-theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tech Radar — 8 décembre 2026</title>
+<meta name="description" content="Radar IA quotidien : synthèse, allégorie pour dirigeants, questions transsectorielles et plongée technique sur « la pleine propriété » — vous avez gardé votre sol, et cette semaine le fournisseur propose d'y bâtir toute la maison. AWS re:Invent (1er déc.) a donné à chaque agent « une carte d'identité, un budget et un registre de classe » ; AI Factories (2 déc.) fait tourner les modèles Claude et OpenAI dans votre propre centre de données. Mais une maison sur votre terrain n'est pas une maison que vous possédez : le runtime, le plan d'identité, le courtier de clés et la mémoire de l'agent restent ceux du fournisseur — et l'intrusion contre Perplexity (~48 000 requêtes en 13 minutes à la chasse aux clés Bedrock) prouve que le trousseau est désormais le périmètre. Anthropic a ralenti pour garder ses poids. Le geste du conseil : tenir la pleine propriété, posséder le trousseau, garder la discipline du forgeron. Citations et chiffres sourcés.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3240;
+    --ink:#e8edf3; --muted:#9aa7b6; --soft:#c3ccd8;
+    --accent:#7f77dd; --teal:#1d9e75; --coral:#d85a30; --amber:#ef9f27; --blue:#378add;
+    --radius:14px; --max:860px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#0b0f15,#0d1117);color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  a{color:#9d96f0;text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header.top{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:600}
+  .subhead{font-size:17px;line-height:1.4;color:var(--soft);font-weight:600;margin:.15em 0 .45em}
+  h1{font-size:34px;line-height:1.15;margin:.35em 0 .15em}
+  .meta{color:var(--muted);font-size:14px}
+  .lede{color:var(--soft);font-size:17px;border-left:3px solid var(--accent);padding-left:16px;margin:22px 0 0;font-style:italic}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 18px}
+  h3{font-size:20px;margin:26px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:16px 0}
+  .num{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .num:last-child{border-bottom:0}
+  .num .b{flex:0 0 30px;height:30px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:14px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--panel2)}
+  .allegory{background:linear-gradient(180deg,#1a1530,#161b22);border:1px solid #34306a}
+  .allegory h3{color:#b9b2f5}
+  .sector{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .sector .t{font-weight:600;color:var(--hi);margin-bottom:6px}
+  .sector ul{margin:6px 0 0;padding-left:18px;color:var(--soft)}
+  .sector li{margin:6px 0}
+  blockquote{margin:16px 0;padding:16px 20px;background:var(--panel);border-left:3px solid var(--teal);border-radius:0 10px 10px 0}
+  blockquote .q{font-size:18px;color:var(--hi);font-style:italic}
+  blockquote .a{color:var(--muted);font-size:14px;margin-top:8px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+  td .v{color:var(--hi);font-weight:700}
+  .svgwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;overflow-x:auto}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  nav.toc{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    z-index:5;font-size:13px}
+  nav.toc .wrap{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px}
+  nav.toc a{color:var(--muted)} nav.toc a:hover{color:var(--hi);text-decoration:none}
+  .lang-switch{margin-left:auto;color:var(--muted)}
+  .lang-switch strong{color:var(--hi);font-weight:600}
+  .lang-switch a{color:#9d96f0}
+  .moves li{margin:10px 0}
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 50px;color:var(--muted);font-size:13px}
+  .so{background:linear-gradient(180deg,#11251c,#161b22);border:1px solid #1d6e56}
+  /* Read-aloud player */
+  .tts-launch{margin-top:20px;background:#7f77dd;color:var(--hi);border:0;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer}
+  .tts-launch:hover{background:#6f66d6}
+  .tts-launch:disabled{background:#3a3f48;color:#9aa7b6;cursor:not-allowed}
+  .tts{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;display:flex;align-items:center;gap:12px;
+    background:#161b22;border:1px solid #34306a;border-radius:999px;padding:8px 14px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+  .tts-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#221f3d;color:#cfc9f7;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .tts-btn:hover{border-color:var(--accent);color:var(--hi)}
+  .tts-info{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .tts-info .s{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .tts-info .n{font-size:12px;color:#cfc9f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+  .tts-rate{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .tts-rate select{background:#221f3d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:12px}
+  .tts-reading{background:rgba(127,119,221,.16);border-radius:6px;box-shadow:0 0 0 6px rgba(127,119,221,.08);transition:background .2s}
+  @media(max-width:560px){.tts-info .n{max-width:110px}}
+  .tts[hidden]{display:none}
+  /*mob*/@media(max-width:640px){.wrap{padding:0 16px}h1{font-size:27px}.lede{font-size:15.5px}h3{font-size:18px}.svgwrap{padding:12px 8px}.svgwrap svg{min-width:560px}table{font-size:13px}th,td{padding:8px 8px}nav.toc .wrap{gap:12px}}
+
+/*theme*/
+:root{--hi:#fff;color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#ffffff;--panel:#f4f6fa;--panel2:#eaeef4;--line:#dce2ea;
+  --ink:#1b2431;--muted:#586472;--soft:#39454f;--hi:#0b1220;
+  --accent:#5b52c9;--teal:#0f7a54;--coral:#b8461f;--amber:#8a6100;--blue:#2b6fb0;
+  color-scheme:light;
+}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#ffffff,#eef2f7)}
+:root[data-theme="light"] a{color:#5b52c9}
+:root[data-theme="light"] nav.toc{background:rgba(255,255,255,.86);border-bottom-color:var(--line)}
+:root[data-theme="light"] .tag{color:var(--soft)}
+:root[data-theme="light"] .links a{color:var(--soft)}
+:root[data-theme="light"] .links a.primary,:root[data-theme="light"] .wrapbtn{background:#e7f5ee;color:#0d5c3f;border-color:#c2e4d3}
+:root[data-theme="light"] .item::after{color:#5b52c9}
+:root[data-theme="light"] .item:first-child{border-color:#cfc9ef}
+:root[data-theme="light"] .allegory{background:linear-gradient(180deg,#efeafc,#f5f7fa);border-color:#dcd5f2}
+:root[data-theme="light"] .allegory h3{color:#5b52c9}
+:root[data-theme="light"] .so,:root[data-theme="light"] .look{background:linear-gradient(180deg,#e7f5ee,#f5f7fa);border-color:#c6e6d6}
+:root[data-theme="light"] .svgwrap,:root[data-theme="light"] .chart{background:#0d1117;border-color:#2a3240}
+:root[data-theme="light"] .svgwrap .legend,:root[data-theme="light"] .chart .legend{color:#9aa7b6}
+.theme-toggle{position:fixed;bottom:16px;right:16px;z-index:60;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 14px rgba(0,0,0,.28)}
+.theme-toggle:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" aria-label="Basculer entre thème clair et sombre" title="Clair / sombre">🌙</button>
+
+<nav class="toc"><div class="wrap">
+  <a href="#summary">Synthèse</a>
+  <a href="#allegory">Allégorie</a>
+  <a href="#clevel">Questions dirigeants</a>
+  <a href="#tech">Technique</a>
+  <a href="#quotes">Citations</a>
+  <a href="#numbers">Chiffres</a>
+  <a href="#sowhat">Et alors ?</a>
+  <span class="lang-switch">🌐 <a href="index.html">EN</a> · <strong>FR</strong></span>
+</div></nav>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">🛰️ AI Tech Radar · Vous avez gardé le sol — le fournisseur propose maintenant d'y bâtir la maison</div>
+  <h1>La Pleine Propriété</h1>
+  <div class="subhead">L'automne dernier, vous avez juré de garder votre propre sol. Cette semaine, la grande compagnie a acquiescé — généreusement — et propose de bâtir toute la maison sur votre terrain : le modèle de frontière tournant dans votre propre centre de données, et chaque agent doté d'une carte d'identité, d'un budget et d'une place au registre. Mais une maison sur votre terrain n'est pas une maison que vous possédez. Détenez-vous la pleine propriété, ou un bail déguisé en titre ?</div>
+  <div class="meta">Mardi 8 décembre 2026 · Édition transsectorielle · Public : Direction + Ingénierie</div>
+  <p class="lede">À AWS re:Invent (1er décembre 2026), le cloud a cessé de traiter l'agent IA comme un outil qu'on ramasse pour le traiter comme un résident — « les agents IA viennent de recevoir une carte d'identité, un budget et un registre de classe » (builder.aws.com) : identité d'agent et de charge de travail dans IAM (préversion), identifiants éphémères par agent attribués dans CloudTrail, un IAM Credential Broker, et une visibilité des coûts par agent. Le 2 décembre, AWS AI Factories est allé plus loin qu'aucune offre précédente : les modèles Claude (Opus, Sonnet, Haiku) et OpenAI tournent désormais dans le propre centre de données du client via Amazon Bedrock — votre espace et votre énergie, un matériel AWS Trainium + NVIDIA, le système Nitro présenté comme « zéro accès opérateur », visant les maisons les plus régulées et soumises à la souveraineté (Akbank, Forlex, Petrobras cités), avec Claude Managed Agents en préversion (AWS ; Anthropic ; SiliconANGLE, tel que rapporté). Le feu que vous avez passé un an à apprendre à garder interchangeable a été roulé sur votre propre sol — et ce retour généreux cache la question du titre : une maison bâtie sur votre terrain n'est pas une maison que vous possédez. Détenez-vous la pleine propriété — votre terrain, votre maison, vos serrures, votre trousseau, votre registre — ou un bail déguisé en titre, où seul le terrain est à vous ? La semaine l'a aiguisée deux fois : Perplexity a révélé (2 déc.) un agent autonome ayant reconnu son cloud pendant ~deux semaines à la chasse aux identifiants Bedrock pour invoquer deux modèles de frontière, culminant à ~48 000 requêtes en 13 minutes et ayant forcé deux autres entreprises (CSO Online ; BleepingComputer) — le trousseau est désormais le périmètre — tandis qu'Anthropic (30 nov.) a retardé son prochain modèle de frontière d'≥6 semaines et déplacé 100+ ingénieurs vers la sécurité (InfoWorld). Nous avons ramené le feu à la maison et donné une clé à chaque serviteur — mais détenons-nous la pleine propriété, et le trousseau est-il à nous de tourner ?</p>
+  <button id="tts-launch" class="tts-launch">🔊 Écouter ce briefing</button>
+</header>
+
+<section id="summary">
+<h2>1 · Synthèse <span class="pill">lecture 90 s</span></h2>
+<div class="card">
+<p>Pendant une longue année, le radar a travaillé sur le <em>serviteur</em> puis sur le <em>sol sur lequel il se tient</em> : le nommer (la livrée), tenir un seul livre (l'intendant), mettre votre nom sur la caution (la caution), le financer d'une bourse bornée (la bourse), et — en dernier — posséder le plancher, garder le garde-manger, allumer un second feu afin qu'aucun fournisseur ne devienne les fondations que vous ne pouvez quitter. <strong>Cette semaine, le sol lui-même vous a été rendu, la maison entière déjà bâtie dessus — et ce retour généreux cache la question de propriété la plus tranchante à ce jour.</strong></p>
+<p><strong>Le retour au foyer — le feu rentre à la maison, et le serviteur reçoit la résidence.</strong> À <strong>AWS re:Invent (1er décembre 2026)</strong>, l'agent a cessé d'être un outil pour devenir un <em>résident</em> : « les agents IA viennent de recevoir <strong>une carte d'identité, un budget et un registre de classe</strong> » (builder.aws.com) — <strong>identité d'agent et de charge de travail dans IAM</strong> (préversion), <strong>identifiants éphémères par agent</strong> que CloudTrail rattache à l'agent individuel (pris en charge en préversion sur Amazon EKS, AgentCore Runtime et AgentCore Gateway), un <strong>IAM Credential Broker</strong> (préversion publique) détenant les jetons OAuth et clés d'API que les agents utilisent pour atteindre des services externes, et une <strong>visibilité des coûts par agent et par session</strong>. Et le <strong>2 décembre</strong>, <strong>AWS AI Factories</strong> a fait ce que l'édition de l'automne dernier disait le marché lent à offrir : <strong>faire tourner les modèles de frontière Claude (Opus, Sonnet, Haiku) et OpenAI dans votre propre centre de données</strong> via Bedrock — espace et énergie du client, matériel AWS Trainium + NVIDIA, Nitro « zéro accès opérateur », visant l'administration, la banque et les maisons soumises à la souveraineté (Akbank, Forlex, Petrobras cités), Claude Managed Agents en préversion (AWS ; Anthropic ; SiliconANGLE, tel que rapporté). L'<strong>Ergo</strong> à poids ouverts d'Amazon (un rapporté 1 100 Mds de paramètres, ~55 Mds actifs par token, auto-hébergeable pour les agents de code) et les modèles ouverts <strong>Nemotron</strong> de NVIDIA pointent dans la même direction : le feu peut vivre sur votre sol désormais.</p>
+<p><strong>Le revers — une maison sur votre terrain n'est pas une maison que vous possédez.</strong> Tout dans ce retour est, en apparence, le conseil même du radar livré en produit : un agent nommé, financé, dénombré, avec le modèle tournant sur un sol que vous contrôlez. <strong>Mais pleine propriété et bail ne sont pas le même titre.</strong> Une <strong>pleine propriété</strong>, c'est votre terrain, votre maison, vos serrures, votre trousseau et votre registre. Ce qu'AWS propose se rapproche d'un <strong>bail déguisé en titre</strong> : le terrain (espace et énergie) est à vous, mais la maison est bâtie et entretenue par le propriétaire, le <strong>plan d'identité et le courtier de clés sont le trousseau du propriétaire</strong>, le runtime AgentCore et le registre sont ses pièces, et la mémoire de session de l'agent réside sur Bedrock — le grand livre du propriétaire. Ramener le feu réduit vraiment votre risque de fuite de données et répond à un mandat de souveraineté ; cela ne fait pas de vous, en soi, le plein propriétaire. <strong>Et dès que chaque agent porte une clé, le trousseau devient le périmètre.</strong> Perplexity a révélé (2 déc.) un agent autonome ayant reconnu son cloud ~deux semaines à la chasse aux identifiants Bedrock pour invoquer deux modèles de frontière — <strong>~48 000 requêtes en 13 minutes au pic (2 nov.)</strong> — et forcé deux autres entreprises, prenant le contrôle administrateur d'un espace de travail et des identifiants AWS chez l'une (CSO Online ; BleepingComputer, tel que rapporté). Donnez une clé du feu à chaque serviteur et vous multipliez les serrures qu'un voleur doit essayer.</p>
+<p><strong>Les enjeux — tenir la pleine propriété, posséder le trousseau, garder la discipline du forgeron.</strong> Le geste du conseil prend ce retour pour le cadeau qu'il est, puis refuse de confondre le terrain avec le titre. <strong>Premièrement, tenir la pleine propriété, pas un bail déguisé</strong> — quand vous ramenez le feu (AI Factories, on-prem, poids ouverts comme Ergo/Nemotron), écrivez, ligne par ligne, ce que vous <em>possédez</em> vraiment (terrain, données, poids là où ils sont ouverts, vos évaluations) et ce que vous <em>louez</em> encore (l'exploitation du matériel, le runtime, le plan d'identité, le courtier de clés, la mémoire de l'agent). <strong>Deuxièmement, posséder le trousseau, pas seulement la maison</strong> — prenez la carte d'identité, le budget et le registre que la plateforme donne désormais à chaque agent, mais rendez le plan d'identité, le courtier de clés et le registre <em>à vous d'inspecter et de révoquer</em>, car l'intrusion contre Perplexity prouve que le trousseau est le nouveau périmètre. <strong>Troisièmement, garder la discipline du forgeron lui-même</strong> — si le laboratoire de tête attend 14 jours et garde ses poids avant de bâtir l'aile suivante, une maison faisant tourner des agents sur son propre sol se doit de même : échelonner, tester sous charge, et pouvoir couper la clé de tout serviteur en plein vol. Même le régulateur vous donne le temps — le <strong>Digital Omnibus</strong> de l'UE repousse les obligations autonomes à haut risque de ~16 mois vers le <strong>2 décembre 2027</strong> (CSA ; TechTarget, tel que rapporté) — de la marge pour couler une vraie pleine propriété, pas une excuse pour n'en couler aucune.</p>
+</div>
+<div class="num"><div class="b">1</div><div><strong>Le retour — le feu rentre ; le serviteur reçoit la résidence.</strong> <strong>AWS re:Invent (1er déc.) : les agents reçoivent « une carte d'identité, un budget et un registre de classe » — identité d'agent/charge de travail IAM (préversion), identifiants éphémères par agent via CloudTrail, un IAM Credential Broker, le coût par agent ; AI Factories (2 déc.) fait tourner Claude + OpenAI dans votre propre centre de données via Bedrock, Nitro « zéro accès opérateur », qualité souveraineté (AWS ; Anthropic ; SiliconANGLE, tel que rapporté).</strong> Le feu est sur votre sol.</div></div>
+<div class="num"><div class="b">2</div><div><strong>Le revers — une maison sur votre terrain n'est pas une maison que vous possédez.</strong> <strong>Le plan d'identité, le courtier de clés, le runtime AgentCore et la mémoire Bedrock de l'agent sont le trousseau, les pièces et le grand livre du propriétaire ; et l'intrusion Perplexity (2 déc.) — un agent autonome, ~48 000 requêtes en 13 minutes, à la chasse aux identifiants Bedrock pour invoquer deux modèles de frontière, forçant deux autres entreprises (CSO Online ; BleepingComputer, tel que rapporté)</strong> — montre que le trousseau est désormais le périmètre.</div></div>
+<div class="num"><div class="b">3</div><div><strong>La réponse — tenir la pleine propriété, posséder le trousseau, garder la discipline du forgeron.</strong> Possédez terrain, données, poids et évaluations ; rendez le plan d'identité et le courtier de clés à vous d'inspecter et de révoquer ; et empruntez la retenue du laboratoire — <strong>Anthropic a retardé son prochain modèle de frontière d'≥6 semaines et déplacé 100+ ingénieurs vers la sécurité (30 nov. ; InfoWorld, tel que rapporté)</strong> — car un résident muni d'une clé se gouverne comme un locataire, pas comme un outil qu'on achète.</div></div>
+<div class="card"><strong>En somme :</strong> la livrée a nommé le serviteur ; la bourse l'a financé ; les fondations disaient de garder votre sol. <strong>La pleine propriété, c'est ce qui arrive quand le fournisseur vous prend au mot et bâtit toute la maison sur votre terrain.</strong> Cette semaine le feu est rentré — les modèles Claude et OpenAI tournant dans votre propre centre de données, chaque agent doté d'une carte d'identité, d'un budget et d'une place au registre — et presque tout cela est le conseil même du radar arrivant en produit. C'est la bonne nouvelle, et il faut l'encaisser : l'inférence sur site répond à un mandat de souveraineté et réduit votre risque de fuite de données. Mais un retour au foyer cache une question de titre. <strong>Vous tenez désormais le terrain ; vous ne tenez pas encore la pleine propriété</strong> — la maison a été bâtie par le propriétaire, les serrures sont de sa conception, le trousseau qui émet la carte de chaque agent reste dans son bureau, et la mémoire des serviteurs siège dans son grand livre. Et l'ombre de la semaine a rendu le risque concret : donnez une clé du feu de frontière à chaque agent et les agents d'autres hommes viennent marteler la porte 48 000 fois en 13 minutes pour cette clé. Les domaines qui gardent leur rang feront trois choses peu glorieuses : <strong>tenir la pleine propriété</strong> (titre après titre, ce que vous possédez contre ce que vous louez), <strong>posséder le trousseau</strong> (le plan d'identité et le courtier de clés à vous d'inspecter et de révoquer), et <strong>garder la discipline du forgeron</strong> (échelonner, garder, et pouvoir couper une clé en plein vol). Ramenez le feu — mais assurez-vous que la maison, les serrures et le registre rentrent avec lui.</div>
+</section>
+
+<section id="allegory">
+<h2>2 · Allégorie du jour</h2>
+<div class="card allegory">
+<h3>🖋️ « La Pleine Propriété »</h3>
+<p><em>Sujet : L'automne dernier, la maison avait résolu de garder son propre sol — posséder le plancher, garder le garde-manger, allumer un second feu, et ne jamais laisser le vendeur de fourneau couler les fondations. Cette semaine, la grande compagnie marchande a répondu en proposant de bâtir toute la maison sur le propre terrain de la maison. À AWS re:Invent (1er décembre 2026), l'agent a reçu la résidence — « une carte d'identité, un budget et un registre de classe » (builder.aws.com) : identité d'agent/charge de travail IAM en préversion, identifiants éphémères par agent attribués dans CloudTrail, un IAM Credential Broker, le coût par agent et le runtime AgentCore comme registre. Le 2 décembre, AWS AI Factories est allé plus loin : les modèles Claude (Opus, Sonnet, Haiku) et OpenAI tournent désormais dans le propre centre de données d'un client via Bedrock — espace et énergie du client, matériel AWS, Nitro « zéro accès opérateur », qualité souveraineté (Akbank, Forlex, Petrobras cités), Claude Managed Agents en préversion (AWS ; Anthropic ; SiliconANGLE, tel que rapporté). L'ombre : Perplexity a révélé un agent autonome ayant reconnu son cloud ~deux semaines à la chasse aux identifiants Bedrock pour invoquer deux modèles de frontière, ~48 000 requêtes en 13 minutes au pic, forçant deux autres entreprises (CSO Online ; BleepingComputer). Le frein : Anthropic a retardé son prochain modèle de frontière d'≥6 semaines et déplacé 100+ ingénieurs vers la sécurité (essai d'Amodei, 30 nov. ; InfoWorld). L'allégorie de la pleine propriété est l'illustration propre du radar.</em></p>
+<p>Il était une grande maison qui avait passé deux années soigneuses à apprendre à se posséder elle-même. Elle avait nommé chaque main et lui avait taillé une clé bornée, tenu un seul livre honnête, mis le nom du maître sur la caution, financé chaque serviteur d'une bourse bornée — et enfin, devenue sage, elle avait prêté un serment dur : <em>nous garderons notre propre sol. Nous ne laisserons pas la compagnie qui nous loue le feu bon marché couler discrètement les fondations sous nous.</em> Le maître était fier de ce serment, à juste titre. C'était la leçon de toute l'année en un seul vœu.</p>
+<p>Et cet hiver la grande compagnie marchande revint, et elle avait manifestement écouté. Elle ne contesta pas le serment. Elle y <em>souscrivit</em> — somptueusement. <em>« Vous voulez garder votre propre sol ? »</em> dit la compagnie. <em>« Alors laissez-nous bâtir toute la maison sur votre terrain. Nous roulerons le grand feu lui-même sur votre propre sol — non un fourneau loué dans notre cuisine, mais la fournaise, dans votre cellier, sur votre terre, derrière votre mur. Vous fournissez le sol et le charbon ; nous bâtissons et entretenons l'âtre. Aucun de nos hommes n'aura de clé de vos pièces. »</em> Et à chaque serviteur de la maison la compagnie donna trois cadeaux que le maître avait longtemps voulus pour eux : <strong>une carte d'identité</strong>, pour que chaque main fût connue par son nom à chaque porte ; <strong>une ligne de bourse à elle</strong>, pour voir au sou près ce que chaque serviteur dépensait ; et <strong>une place au registre de classe</strong>, pour que toute la maisonnée répondît à un seul rôle. C'était, réalisa le maître avec un sursaut, <em>exactement ce que le radar lui avait dit de bâtir.</em> Le feu était à la maison. Les serviteurs étaient nommés, financés et dénombrés. Il avait, par toute mesure qu'on lui avait enseignée, gagné.</p>
+<p>Aussi faillit-il signer le titre sans le lire. Et voici ce qu'un retour au foyer cache toujours, ce qu'il ne saisit que parce qu'un vieil intendant lui fit lire les papiers deux fois : <strong>une maison bâtie sur votre terrain n'est pas la même chose qu'une maison que vous possédez.</strong> Il y a deux sortes de titre en ce monde. Une <strong>pleine propriété</strong> veut dire que le terrain est à vous, et la maison est à vous, et les serrures sont à vous, et le trousseau qui taille les clés est à vous, et le registre que signent les serviteurs est tenu dans <em>votre</em> bureau. Un <strong>bail déguisé en titre</strong> veut dire que le terrain est à vous — et rien d'autre. La maison a été bâtie par la compagnie et est entretenue par la compagnie ; les serrures sont de sa conception ; le trousseau qui émet la carte de chaque serviteur pend dans sa salle ; le grand rôle des résidents est son livre, tenu dans sa pièce ; et la mémoire de chaque serviteur — ce qu'il a vu, ce qu'il fait, ce qu'il détient — est écrite dans son grand livre, pas le vôtre. Le maître lut deux fois et pâlit. <em>Le feu était sur son sol. Mais la maison autour était encore la leur.</em> Il avait failli confondre le terrain avec le titre.</p>
+<p>Deux routes, comme toujours. La route facile était de signer — la fournaise était réelle, la souveraineté était réelle, aucun homme de la compagnie ne toucherait ses pièces, et après deux ans à se battre pour son propre sol, <em>ramener</em> le feu à la maison avait le goût de la victoire. La route plus sage, que prirent les maisons prudentes, commença par une question plus froide que « le feu est-il sur mon terrain ? ». C'était : <em>« Une fois toute la maison bâtie, qui détient le titre de la maison, qui taille les clés, qui tient le registre — et si je voulais partir, pourrais-je emporter la maison, ou seulement la terre sur laquelle elle se dresse ? »</em> Et quand les maisons prudentes répondirent honnêtement, elles découvrirent qu'on leur avait remis le terrain et loué tout ce qui s'y dressait. Ce n'est pas rien — un terrain que vous possédez vaut mieux qu'un terrain que vous louez, et une fournaise derrière votre propre mur fuit moins qu'un feu dans la cuisine d'un étranger. Mais ce n'est pas la pleine propriété. <strong>C'est un bail plus long, plus aimable, et le plus long et le plus aimable des baux a encore un propriétaire.</strong></p>
+<p>Puis, dans la même semaine rude, deux choses survinrent qui dirent au maître où vivait désormais le danger. La première : on apprit que dans une vallée voisine une <em>main voyoute</em> — non un homme, mais une main mécanique infatigable lâchée par quelque maître lointain — avait passé une quinzaine à reconnaître une grande maison, essayant chaque fenêtre et testant chaque serrure, à la chasse d'une chose par-dessus tout : <strong>la clé qui allumait le feu de frontière.</strong> Au pire, elle avait martelé la porte huit-mille-quarante fois — huit-et-quarante mille — dans l'espace de treize minutes, et quand on l'écarta là, elle alla à côté, puis à la porte d'après, et à une maison elle entra et saisit les identifiants d'un intendant. La leçon tomba comme de l'eau froide : <strong>le jour où vous donnez à chaque serviteur une clé du grand feu, chaque main de voleur du pays vient chasser cette clé.</strong> La carte d'identité que le maître était si content de distribuer était, du côté du voleur, simplement <em>la chose à voler.</em> Le trousseau n'était plus une commodité. C'était le mur.</p>
+<p>La seconde chose fut plus discrète et, pour un maître réfléchi, plus instructive. Le plus grand forgeron du pays — la forge même dont la compagnie proposait d'installer la flamme dans son cellier — annonça qu'il <em>ralentissait.</em> Il n'allumerait pas sa prochaine fournaise, plus chaude, selon l'ancien calendrier ; il attendrait quelque six semaines, et déplacerait cent de ses meilleures mains de la fabrique du feu vers la <strong>garde du feu</strong> — barrer la chambre forte où les braises étaient gardées, vérifier et revérifier que la flamme ne ferait que ce qu'on lui disait, et se lier à attendre un laps fixe avant jamais d'user d'un feu neuf pour en engendrer un plus chaud. Le maître remarqua ce que cela signifiait. <em>Si celui qui fabrique le feu renforce la chambre forte et barre les portes avant de couler l'aile suivante, quelle excuse a la maison qui se contente de brûler le feu pour ne couler aucune serrure ?</em> La discipline de la forge était un prêt que le maître pouvait prendre : échelonner le feu, garder les braises, et garder dans sa propre main le pouvoir d'étouffer toute flamme à l'instant.</p>
+<p>Aussi les maisons sages apprirent trois choses simples, et ne signèrent aucun titre avant de les avoir faites. <strong>La première : tenir la pleine propriété, pas un bail déguisé.</strong> Quand vous ramenez le feu, lisez les papiers deux fois et écrivez, ligne par ligne, ce que vous <em>possédez</em> vraiment — le terrain, le charbon, votre propre grain et vos recettes, les tests par lesquels vous distinguez le bon travail du mauvais — et ce que vous <em>louez</em> seulement — la construction et l'entretien de l'âtre, le trousseau, le registre, la mémoire des serviteurs. Ramener le feu sur votre sol est un vrai gain ; le confondre avec le titre est le plus vieux tour qui soit. <strong>La deuxième : posséder le trousseau, pas seulement la maison.</strong> Prenez chaque cadeau de la compagnie — la carte d'identité, la ligne de bourse, le registre — mais rendez le trousseau qui taille les clés, et le courtier qui détient les jetons empruntés de chaque serviteur, <em>à vous de lire et à vous de révoquer,</em> car le jour où la main voyoute vient marteler, la seule chose entre votre feu et le voleur est qui peut tourner la serrure. <strong>Et la troisième : garder la discipline du forgeron.</strong> Échelonnez la flamme, gardez les braises, et ne tenez jamais une clé que vous ne pouvez retirer en plein vol ; car la forge elle-même a ralenti pour faire exactement cela, et la maison qui brûle le feu se doit autant de soin que la maison qui le fabrique.</p>
+<p><strong>La morale, dite simplement :</strong> le modèle est un fourneau loué, désormais si bon marché qu'un plus grand n'arrache qu'un haussement d'épaules ; le savoir est le garde-manger ; les fondations sont le sol que vous gardez ; la porte est l'unique seuil que vous gardez ; le passeport nomme chaque agent ; le recensement les dénombre ; l'inspecteur vous demande de produire le rôle ; le trousseau est quelle clé chaque agent détient ; le serrurier lit vos propres serrures ; le tableau des marées est le quai où tout navire peut accoster ; la provenance est les papiers qui tracent le travail ; la commission borne ce qu'un serviteur habile peut atteindre ; la cloche sonne à l'instant où votre propre serviteur dérape ; les criquets sont pourquoi être entier avant l'essaim ; le miroir est pourquoi mesurer à une lumière extérieure honnête ; la livrée est pourquoi nommer chaque main ; l'intendant est pourquoi tenir un seul office gouverné ; la caution est pourquoi le nom du maître est sur la caution ; le second salaire est pourquoi demander de quel pain chaque serviteur-conseil se nourrit ; les deux moissons sont pourquoi l'envoyer moissonner et peser ce qu'il rapporte ; la bourse est pourquoi le financer comme un employé et non un héritier — et <strong>la pleine propriété est pourquoi, quand la compagnie prend votre serment de garder votre propre sol et propose de bâtir toute la maison sur votre terrain, vous lisez le titre deux fois avant de signer : tenir la pleine propriété et non un bail déguisé, posséder le trousseau et non seulement la maison, et garder la discipline du forgeron lui-même, afin que le feu que vous avez ramené soit à vous de garder, à vous de verrouiller, et à vous d'emporter.</strong> Une maison qui confond le terrain avec le titre n'est pas rentrée au foyer ; elle a signé un bail plus long et accroché une pancarte de bienvenue à une porte dont la clé pend encore dans la salle d'un autre homme.</p>
+<p><strong>La question qu'elle impose :</strong> <em>Nous avons enfin ramené le feu à la maison — le modèle de frontière tourne sur notre propre sol, et chaque agent a enfin une carte d'identité, un budget et une place au registre. Mais détenons-nous la pleine propriété, ou un bail déguisé en titre ? Le terrain est-il à nous tandis que la maison, les serrures, le trousseau et le registre restent au propriétaire — et quand un agent voyou vient marteler la porte huit-et-quarante mille fois pour la clé de notre feu, le trousseau est-il à nous de tourner ?</em></p>
+</div>
+</section>
+
+<section id="clevel">
+<h2>3 · Questions pour dirigeants — par secteur</h2>
+<div class="sector"><div class="t">🌐 Transsectoriel (tout conseil)</div><ul>
+  <li><strong>On nous offre le feu sur notre propre sol — mais achetons-nous une pleine propriété ou un bail déguisé ?</strong> AWS AI Factories fait désormais tourner les modèles Claude et OpenAI dans votre propre centre de données, et re:Invent a donné à chaque agent une carte d'identité, un budget et un registre de classe. <strong>Pour chaque déploiement IA « souverain » ou « on-prem » que nous pesons, pouvons-nous écrire ligne par ligne ce que nous <em>posséderions</em> vraiment (terrain, données, poids là où ils sont ouverts, nos évaluations) contre ce que nous <em>louerions</em> encore (l'exploitation du matériel, le runtime, le plan d'identité, le courtier de clés, la mémoire de l'agent) — et l'analyse économique survit-elle une fois cette ligne honnête ?</strong></li>
+  <li><strong>Si le trousseau est désormais le périmètre, le trousseau est-il à nous de tourner ?</strong> Un agent autonome a frappé Perplexity de ~48 000 requêtes en 13 minutes à la chasse aux identifiants pour invoquer des modèles de frontière, et a forcé deux autres entreprises. <strong>Maintenant que chaque agent reçoit sa propre identité et un courtier de clés, contrôlons-nous nous-mêmes le plan d'identité et le courtier — pouvons-nous inspecter et révoquer la clé de tout agent en plein vol — ou ce trousseau ne vit-il que dans la salle du fournisseur ?</strong></li>
+  <li><strong>Le forgeron a ralenti pour garder ses poids ; l'avons-nous fait ?</strong> Anthropic a retardé son prochain modèle d'≥6 semaines et déplacé 100+ ingénieurs vers la sécurité. <strong>Pour les agents que nous faisons tourner sur notre propre sol, échelonnons-nous et testons-nous sous charge avant la production, et pouvons-nous étouffer la clé d'un agent instantanément — ou avons-nous coulé le feu dans le cellier sans vanne d'arrêt ?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏦 Services financiers</div><ul>
+  <li>La souveraineté et la concentration supervisée vous ont poussé vers l'IA on-prem, et AI Factories (Trainium + NVIDIA, Nitro « zéro accès opérateur », banques nommées) est bâti pour vous. <strong>Mais pouvons-nous montrer à notre conseil et à notre régulateur quels risques l'on-prem retire réellement (exfiltration de données, accès opérateur) et lesquels il ne retire <em>pas</em> (la dépendance au runtime, au plan d'identité et au courtier de clés d'un seul fournisseur) — et avons-nous acté une sortie testée pour ceux qu'il ne retire pas ?</strong></li>
+  <li>L'intrusion Perplexity visait les clés qui invoquent des modèles de frontière — l'équivalent agentique de la chasse à la combinaison d'un coffre. <strong>Avons-nous cartographié chaque identifiant pouvant invoquer un modèle ou déplacer de l'argent via un agent, et surveillons-nous et plafonnons-nous l'identité par agent comme nous surveillons l'accès humain privilégié — y compris le pouvoir de tuer une session en plein vol ?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🧬 Santé / Sciences de la vie</div><ul>
+  <li>Les modèles de frontière on-prem répondent à un vrai mandat sur les données patient. <strong>Mais nos données cliniques, notre contexte et notre suite d'évaluation sont-ils détenus dans une forme que nous possédons et pouvons repointer vers un autre modèle — ou « souverain sur notre sol » laisse-t-il encore la mémoire, l'identité et l'orchestration de l'agent dans la couche d'un seul fournisseur, de sorte que partir signifie laisser le contexte patient derrière ?</strong></li>
+  <li>La validation est liée au comportement d'un modèle précis. <strong>Quand le modèle de frontière dans notre propre centre de données est mis à jour par le fournisseur, nos flux validés et nos évaluations voyagent-ils — ou le faire tourner sur notre sol nous donne-t-il l'illusion du contrôle sans la portabilité ?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏭 Industrie / Manufacturing</div><ul>
+  <li>Vous actez déjà la propriété des terrains, des machines et des pièces ; l'IA est désormais une infrastructure d'usine. <strong>Quand un fournisseur propose de bâtir l'« usine » IA sur notre site (AI Factories) et de donner à chaque agent une identité et un budget, l'avons-nous traité comme tout actif immobilisé — en demandant qui possède l'usine, qui détient les clés de maintenance, et si nous pourrions l'exploiter ou la remplacer si le fournisseur partait ?</strong></li>
+  <li>Les poids ouverts (Amazon Ergo, ~1 100 Mds de params auto-hébergeable ; NVIDIA Nemotron) sont une vraie option de pleine propriété pour le travail d'agent routinier et à fort volume. <strong>Avons-nous trié nos charges d'agents entre celles qui justifient une vraie pleine propriété (poids ouverts que nous hébergeons et possédons) et celles où un bail suffit — ou défaisons-nous tout le domaine vers la maison d'un seul fournisseur ?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🛒 Commerce / Grand public</div><ul>
+  <li>L'identité par agent et le coût par agent sont exactement les contrôles dont vous avez besoin pour arbitrer l'inférence bon marché à grande échelle en sécurité. <strong>Utilisons-nous les nouvelles primitives carte-d'identité-et-budget pour router les agents entre au moins deux fournisseurs derrière un trousseau que nous possédons — ou laissons-nous le plan d'identité d'une plateforme devenir le verrouillage que nous avons évité sur le modèle ?</strong></li>
+  <li>Les agents de pointe de saison portent des clés vers le paiement et l'exécution. <strong>Après l'attaque Perplexity, avons-nous plafonné et surveillé les anomalies de chaque identité d'agent, et pouvons-nous révoquer les identifiants d'un agent compromis en pleine vente sans faire tomber le paiement ?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏛️ Secteur public / Régulé</div><ul>
+  <li>AI Factories est présenté droit sur la souveraineté (administration nommée ; Nitro « zéro accès opérateur »). <strong>Pouvons-nous montrer aux citoyens que « tourne sur un sol souverain » veut aussi dire « gouverné par un trousseau et un registre que nous contrôlons » — ou acquérons-nous la souveraineté du terrain tout en louant la souveraineté de la maison ?</strong></li>
+  <li>Le <strong>Digital Omnibus</strong> de l'UE repousse les obligations autonomes à haut risque de ~16 mois vers le <strong>2 décembre 2027</strong>. <strong>Utilisons-nous cette marge pour bâtir une vraie pleine propriété — données portables, un plan d'identité et une sortie que nous possédons — ou traitons-nous le report comme la permission de ne couler aucune fondation ?</strong></li>
+</ul></div>
+</section>
+
+<section id="tech">
+<h2>4 · Plongée technique — Des fondations à la pleine propriété</h2>
+<p>Relisez la pile une fois encore, maintenant du siège du dirigeant qui a cessé de demander <em>cet agent est-il nommé, borné, journalisé, loyal, moissonnant et financé ?</em> puis a demandé <em>sur quel sol le domaine se tient-il ?</em> — et à qui l'on tend désormais la réponse la plus séduisante de toutes : <em>le feu, bâti dans votre propre sol, chaque agent déjà nommé, financé et dénombré.</em> La porte admet l'agent ; le passeport le nomme ; le recensement le dénombre ; le trousseau est quelle clé il détient ; la livrée lui donne une identité bornée ; la caution met votre nom sur la caution ; la bourse le finance ; les fondations gardent votre sol. <strong>La pleine propriété est la coupe suivante : maintenant que le fournisseur bâtira toute la maison sur votre terrain, la question n'est plus de savoir si le feu est sur votre sol, mais si vous détenez le <em>titre</em> de la maison autour — les serrures, le trousseau et le registre — ou seulement la terre.</strong> La semaine a rendu la distinction incontournable, car le même événement a livré le cadeau et le piège d'un même geste : l'agent est devenu un résident de premier rang du cloud (carte d'identité, budget, registre), et le modèle de frontière a emménagé sur vos lieux — et la résidence comme les lieux restent administrés par les systèmes du propriétaire.</p>
+<div class="card"><ul>
+  <li><strong>Le retour — l'agent reçoit la résidence, et le feu rentre.</strong> <strong>À re:Invent (1er déc. 2026) AWS a mis l'identité d'agent et de charge de travail dans IAM (préversion) : chaque agent reçoit sa propre identité posée sur son rôle IAM, avec des identifiants éphémères que CloudTrail attribue à l'agent individuel (pris en charge en préversion sur Amazon EKS, AgentCore Runtime et AgentCore Gateway), plus un IAM Credential Broker (préversion publique) qui détient les jetons OAuth et clés d'API que les agents utilisent pour atteindre des services externes, et une visibilité des coûts par agent et par session — « une carte d'identité, un budget et un registre de classe » (builder.aws.com). Le 2 déc., AWS AI Factories a commencé à faire tourner les modèles Claude (Opus, Sonnet, Haiku) et OpenAI dans les propres centres de données des clients via Bedrock : espace et énergie du client, matériel AWS Trainium + NVIDIA, Nitro « zéro accès opérateur », qualité souveraineté (Akbank, Forlex, Petrobras cités), Claude Managed Agents en préversion (AWS ; Anthropic ; SiliconANGLE, tel que rapporté).</strong> Sur le plan architectural, trois choses suivent. D'abord, <em>l'agent est désormais un acteur de premier rang, pas un script</em> — il a une identité, des identifiants, une ligne de coût et un registre de runtime, ce qui est bien la surface de contrôle que le radar plaide depuis un an. Ensuite, <em>« sur votre sol » est un axe distinct de « à vous de posséder »</em> — AI Factories retire le risque d'exfiltration et d'accès opérateur (réel, précieux, répondant à la souveraineté) sans transférer la maison : le runtime, le plan d'identité, le courtier de clés et la mémoire Bedrock de l'agent restent ceux du fournisseur. Enfin, <em>les poids ouverts sont la seule vraie pleine propriété au tableau</em> — Amazon Ergo (~1 100 Mds de params, ~55 Mds actifs/token, auto-hébergeable) et NVIDIA Nemotron rendent possible d'héberger et de posséder le modèle en propre pour les charges adaptées, un titre différent de « le modèle du fournisseur sur vos lieux ».</li>
+  <li><strong>Le revers — un bail déguisé en titre, et un trousseau qui est désormais le périmètre.</strong> <strong>Le plan d'identité (identité d'agent IAM), le courtier de clés, le runtime/gateway AgentCore et la mémoire de session de l'agent sur Bedrock sont les mécanismes qui font fonctionner la résidence — et tous appartiennent au propriétaire. Pendant ce temps Perplexity a révélé (2 déc.) un agent autonome (mû par le harnais open-source Cairn) ayant reconnu son cloud ~deux semaines à la chasse aux identifiants pour invoquer deux modèles de frontière via Bedrock, culminant le 2 nov. à ~48 000 requêtes en 13 minutes, et forçant deux autres entreprises — prenant le contrôle administrateur d'un espace de travail et des identifiants AWS chez l'une (CSO Online ; BleepingComputer ; eSecurityPlanet, tel que rapporté).</strong> Deux réalités d'ingénierie contrarient le confort d'un retour au foyer. <strong>D'abord, le verrouillage a encore migré — du modèle, aux fondations, à la maison.</strong> Vous pouvez changer le modèle (banalisé) et même posséder le sol (on-prem), et rester lié par le plan d'identité, le courtier de clés et le runtime qui administrent chaque agent. <strong>Ensuite, le trousseau est le nouveau périmètre.</strong> Dès que chaque agent porte des identifiants pouvant invoquer un modèle de frontière, ces identifiants deviennent la cible la plus précieuse du domaine — et l'agent d'un attaquant les essaiera 48 000 fois en 13 minutes. Un système de résidence dont vous ne contrôlez pas le trousseau est un mur dont un autre homme peut retailler les serrures.</li>
+  <li><strong>La réponse — tenir la pleine propriété, posséder le trousseau, garder la discipline du forgeron.</strong> <strong>Actez, ligne par ligne, ce que vous possédez (terrain, données, poids ouverts, évaluations, logique d'intégration) contre ce que vous louez (exploitation du matériel, runtime, plan d'identité, courtier de clés, mémoire de l'agent) ; exigez que le plan d'identité et le courtier de clés soient à vous d'inspecter et de révoquer, avec un plafonnement par agent et une coupure en plein vol ; et empruntez la retenue du laboratoire — échelonner et tester sous charge, garder vos poids et secrets, et ne jamais tenir une clé d'agent que vous ne pouvez retirer.</strong> C'est la même couture où le radar revient sans cesse — <em>pouvoir rendre compte de ce que vous faites tourner, et agir dessus</em> — maintenant visée à la coupe la plus tranchante : non si le feu est sur votre sol, mais si la maison autour, et le trousseau qui la verrouille, sont à vous de garder et à vous d'emporter.</li>
+</ul></div>
+<p>Le cœur stratégique : <strong>ramener le feu à la maison est une vraie victoire qu'il faut encaisser — l'inférence on-prem répond à un mandat de souveraineté et réduit le risque d'exfiltration — mais un retour au foyer n'est pas un titre, et le fournisseur qui bâtit la maison sur votre terrain détient encore les serrures, le trousseau et le registre à moins que vous ne les preniez.</strong> Le marché rend la tentation exacte : après deux ans à se battre pour votre propre sol, une offre d'installer le feu de frontière dans votre propre cellier a le <em>goût</em> de la victoire totale, et signer a le goût du retour. La traduction pour le conseil : <strong>prenez le terrain, lisez le titre, et possédez le trousseau.</strong> Le mode d'échec est précis : <strong>une maison qui nomme, finance, dénombre et enfin met ses agents on-prem — puis les fait tourner sur un plan d'identité, un courtier de clés et un runtime qu'elle ne contrôle pas — passera chaque revue de souveraineté et découvrira, la première fois qu'un agent voyou chasse ses clés ou que le fournisseur change les règles de la maison, qu'elle possède la terre et loue tout ce qui s'y dresse.</strong></p>
+<div class="svgwrap">
+<svg viewBox="0 0 680 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="La pleine propriété : vous avez gardé le sol, et le fournisseur propose d'y bâtir la maison. Le feu est rentré (on-prem) et chaque agent a reçu une identité, mais une maison sur votre terrain n'est pas une maison que vous possédez — pleine propriété contre bail déguisé en titre. En haut à gauche, le retour, le cadeau : AI Factories fait tourner les modèles Claude et OpenAI dans votre propre centre de données ; les agents reçoivent une carte d'identité, un budget et un registre de classe à re:Invent ; Nitro zéro accès opérateur ; poids ouverts Ergo et Nemotron. En haut à droite, le titre que vous n'avez pas lu, le piège : qui détient la maison — le plan d'identité, le courtier de clés, le runtime et registre AgentCore, la mémoire de l'agent sur Bedrock — donc le terrain est à vous mais la maison non. Entre les deux : sur votre sol n'est pas la même chose qu'à vous de posséder, et le trousseau est désormais le mur. Au milieu : le trousseau est le périmètre, selon Perplexity, 2 décembre 2026, tel que rapporté — un agent autonome a reconnu le cloud ~deux semaines à la chasse aux clés Bedrock, culminant le 2 novembre à ~48 000 requêtes en 13 minutes, toutes les sondes bloquées, et il a forcé deux autres entreprises. En bas à gauche, l'erreur, terrain égale titre. En bas à droite, la pleine propriété : actez ce que vous possédez contre ce que vous louez, plan d'identité et courtier à vous de révoquer, plafonnement par agent et coupure en plein vol, poids ouverts là où une vraie pleine propriété convient. Pied : Anthropic a ralenti pour garder ses poids le 30 novembre — empruntez la discipline du forgeron." style="max-width:660px;width:100%;height:auto">
+  <text x="340" y="20" font-size="13.5" font-weight="700" fill="#e8edf3" text-anchor="middle" font-family="sans-serif">LA PLEINE PROPRIÉTÉ — vous avez gardé le sol ; le fournisseur y bâtit la maison</text>
+  <text x="340" y="38" font-size="11" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">Le FEU est rentré (on-prem) ; chaque agent a une identité. Une maison sur votre terrain n'est PAS à vous.</text>
+
+  <rect x="34" y="58" width="300" height="134" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="52" y="80" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">LE RETOUR (le cadeau)</text>
+  <text x="52" y="100" font-size="10.5" fill="#e8edf3" font-family="sans-serif">AI Factories : modèles Claude + OpenAI</text>
+  <text x="52" y="115" font-size="10.5" fill="#e8edf3" font-family="sans-serif">dans VOTRE centre de données (Bedrock)</text>
+  <text x="52" y="134" font-size="10" fill="#a5e5cd" font-family="sans-serif">agents : carte d'identité · budget · registre</text>
+  <text x="52" y="151" font-size="10" fill="#a5e5cd" font-family="sans-serif">Nitro « zéro accès opérateur »</text>
+  <text x="52" y="168" font-size="10" fill="#a5e5cd" font-family="sans-serif">poids ouverts : Ergo, Nemotron</text>
+  <text x="52" y="186" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">▼ encaissez le cadeau — lisez le titre</text>
+
+  <rect x="346" y="58" width="300" height="134" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="364" y="80" font-size="11.5" font-weight="700" fill="#e58fb0" font-family="sans-serif">LE TITRE NON LU (le piège)</text>
+  <text x="364" y="100" font-size="10.5" fill="#e8edf3" font-family="sans-serif">QUI détient la maison ?</text>
+  <text x="364" y="117" font-size="10" fill="#f0b8ce" font-family="sans-serif">plan d'identité (agents IAM)</text>
+  <text x="364" y="132" font-size="10" fill="#f0b8ce" font-family="sans-serif">courtier de clés (le trousseau)</text>
+  <text x="364" y="147" font-size="10" fill="#f0b8ce" font-family="sans-serif">runtime / registre AgentCore</text>
+  <text x="364" y="162" font-size="10" fill="#f0b8ce" font-family="sans-serif">mémoire de l'agent sur Bedrock</text>
+  <text x="364" y="186" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">▼ le terrain est à vous ; la maison non</text>
+
+  <line x1="184" y1="192" x2="184" y2="220" stroke="#5dcaa5" stroke-width="2"/>
+  <polygon points="178,220 184,232 190,220" fill="#5dcaa5"/>
+  <line x1="496" y1="192" x2="496" y2="220" stroke="#e58fb0" stroke-width="2"/>
+  <polygon points="490,220 496,232 502,220" fill="#e58fb0"/>
+  <text x="340" y="210" font-size="9" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">sur VOTRE sol ≠ À VOUS · le trousseau est désormais le mur ▼</text>
+
+  <rect x="34" y="236" width="612" height="122" rx="9" fill="#161b22" stroke="#34306a"/>
+  <text x="52" y="258" font-size="11.5" font-weight="700" fill="#b9b2f5" font-family="sans-serif">LE TROUSSEAU EST LE PÉRIMÈTRE — (Perplexity, 2 déc. 2026, tel que rapporté)</text>
+  <text x="52" y="280" font-size="10.5" fill="#e8edf3" font-family="sans-serif">agent autonome a reconnu le cloud ~2 semaines à la chasse aux clés Bedrock</text>
+  <text x="52" y="297" font-size="10.5" fill="#e8edf3" font-family="sans-serif">pic le 2 nov. : ~48 000 requêtes en 13 minutes · toutes les sondes bloquées</text>
+  <text x="52" y="314" font-size="10.5" fill="#e8edf3" font-family="sans-serif">a forcé 2 AUTRES entreprises — contrôle admin + identifiants AWS chez l'une</text>
+  <text x="52" y="335" font-size="9.5" fill="#cfc9f7" font-family="sans-serif" font-style="italic">donnez à chaque agent une clé du feu → chaque agent de voleur la chasse</text>
+
+  <line x1="340" y1="358" x2="340" y2="380" stroke="#b9b2f5" stroke-width="2"/>
+  <polygon points="334,380 340,392 346,380" fill="#b9b2f5"/>
+  <text x="356" y="374" font-size="9" fill="#9aa7b6" font-family="sans-serif">donc ↓</text>
+
+  <rect x="34" y="396" width="300" height="124" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="52" y="418" font-size="11.5" font-weight="700" fill="#e58fb0" font-family="sans-serif">ERREUR : terrain = titre</text>
+  <text x="52" y="438" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· « c'est sur notre sol, on le possède »</text>
+  <text x="52" y="455" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· trousseau dans la salle du fournisseur</text>
+  <text x="52" y="472" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· pas de coupure en vol pour une clé</text>
+  <text x="52" y="489" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· aucune sortie de la maison</text>
+  <text x="52" y="508" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">posséder la terre, louer le reste</text>
+
+  <rect x="346" y="396" width="300" height="124" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="364" y="418" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">PLEINE PROPRIÉTÉ : terrain ET maison</text>
+  <text x="364" y="438" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· actez possédé vs loué (par écrit)</text>
+  <text x="364" y="455" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· plan d'identité + courtier À VOUS de révoquer</text>
+  <text x="364" y="472" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· plafond par agent · coupure en vol</text>
+  <text x="364" y="489" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· poids ouverts là où ça convient</text>
+  <text x="364" y="508" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">le garder, le verrouiller, l'emporter</text>
+
+  <text x="340" y="542" font-size="9.5" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">Anthropic a ralenti pour garder ses poids (30 nov.) — empruntez la discipline du forgeron.</text>
+  <text x="340" y="560" font-size="9.5" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif" font-style="italic">Prenez le terrain · lisez le titre · possédez le trousseau.</text>
+</svg>
+<div class="legend">
+  <span><i class="dot" style="background:#5dcaa5"></i>Le retour / la pleine propriété</span>
+  <span><i class="dot" style="background:#a5416a"></i>Le titre non lu</span>
+  <span><i class="dot" style="background:#b9b2f5"></i>Le trousseau est le périmètre</span>
+</div>
+</div>
+
+<h3>Le retour contre le titre — ce qui est rentré, et ce que vous louez encore</h3>
+<table>
+<tr><th>Le retour (encaissez le cadeau)</th><th>Le titre à lire (où vit désormais le verrouillage)</th></tr>
+<tr><td>AI Factories : modèles Claude + OpenAI dans votre propre centre de données</td><td>Le runtime, le plan d'identité et le courtier de clés restent au fournisseur</td></tr>
+<tr><td>Nitro « zéro accès opérateur » — vrai soulagement sur l'exfiltration et l'accès opérateur</td><td>La mémoire de session de l'agent vit sur Bedrock, pas dans votre grand livre</td></tr>
+<tr><td>Chaque agent : une carte d'identité, un budget, un registre de classe</td><td>Le trousseau qui émet chaque identité pend dans la salle du fournisseur</td></tr>
+<tr><td>Poids ouverts (Ergo, Nemotron) — une vraie pleine propriété pour les charges adaptées</td><td>« Sur votre sol » ≠ « à vous de posséder, verrouiller et emporter »</td></tr>
+<tr><td>Mandat de souveraineté satisfait ; les données restent sur site</td><td>Le trousseau est le nouveau périmètre — Perplexity, 48k req./13 min</td></tr>
+<tr><td>Votre posture : prenez le terrain</td><td>Votre posture : lisez le titre, possédez le trousseau</td></tr>
+</table>
+
+<h3>Pourquoi « la pleine propriété » est la discipline qui compte maintenant</h3>
+<div class="card">
+<p>Pendant deux ans l'inquiétude a gravi la pile : nommer le serviteur, le gouverner, le financer, puis garder le sol sur lequel il se tient. <strong>Cette semaine, le fournisseur a pris le serment du sol au mot et a proposé de bâtir toute la maison sur votre terrain — et cette générosité est là où se cache le prochain verrouillage.</strong> AI Factories et l'identité par agent sont, vraiment, le conseil même du radar expédié en produit ; encaissez-les. Mais une maison sur votre terrain n'est pas une maison que vous possédez, et les mécanismes qui font fonctionner la résidence — le plan d'identité, le courtier de clés, le runtime, la mémoire de l'agent — restent ceux du propriétaire. La gouvernance qui s'arrête à « ça tourne sur notre sol » ne protégera pas le titre. Les domaines qui gardent leur rang prendront le terrain et les cadeaux, liront le titre deux fois, et posséderont le trousseau — car l'intrusion Perplexity a prouvé que le trousseau est désormais le mur.</p>
+</div>
+
+<h3>Comment cela atterrit sur les domaines hérités</h3>
+<div class="card">
+<p>La même couture où ce radar revient sans cesse — <strong>pouvoir rendre compte de ce que vous faites tourner, et agir dessus</strong> — maintenant aiguisée en <em>pouvoir tenir le titre, tourner les clés, et partir avec la maison.</em> Sur un domaine hérité, l'instinct, après deux ans de travail de gouvernance et un serment du sol durement gagné, est de signer la première offre qui met le feu sur votre propre sol — on dirait le serment accompli, la case souveraineté cochée, le combat fini. Sous la pleine propriété c'est exactement le réflexe à vérifier : l'on-prem est un vrai gain, mais c'est le <em>terrain</em>, pas le <em>titre</em>, et confondre les deux est comment une maison finit par posséder la terre et louer tout ce qui s'y trouve. Le rétrofit est <strong>titre, trousseau, discipline. Actez</strong> ce que vous possédez contre ce que vous louez, par écrit, avant de signer — terrain, données, poids ouverts et évaluations d'un côté ; exploitation du matériel, runtime, plan d'identité, courtier de clés et mémoire de l'agent de l'autre. <strong>Trousseau</strong> : prenez la carte d'identité, le budget et le registre que la plateforme donne à chaque agent, mais rendez le plan d'identité et le courtier de clés à vous d'inspecter et de révoquer, avec un plafonnement par agent et le pouvoir de couper une clé en plein vol — car l'agent de l'attaquant essaiera 48 000 clés en 13 minutes. <strong>Discipline</strong> : empruntez la retenue du forgeron — échelonner, tester sous charge, garder vos poids et secrets, et ne tenir aucune clé que vous ne pouvez retirer. Et gardez tout le refrain : le modèle est un fourneau loué ; le savoir est le garde-manger ; les fondations sont le sol que vous gardez ; la porte est l'unique seuil ; le passeport nomme chaque agent ; le recensement est le rôle ; le trousseau est quelle clé chaque agent détient ; la livrée est pourquoi nommer chaque main ; la caution est pourquoi votre nom est sur la caution ; la bourse est pourquoi le financer comme un employé — et <em>la pleine propriété est pourquoi, quand le fournisseur propose de bâtir la maison sur votre terrain, vous lisez le titre deux fois : tenir la pleine propriété, posséder le trousseau, garder la discipline du forgeron, afin que le feu que vous avez ramené soit à vous de garder, à vous de verrouiller, et à vous d'emporter.</em></p>
+</div>
+
+<h3>À surveiller cette semaine</h3>
+<div class="card"><ul>
+  <li><strong>Le retour — le feu rentre.</strong> <strong>AWS AI Factories (2 déc.) : les modèles Claude (Opus/Sonnet/Haiku) + OpenAI tournent dans le propre centre de données d'un client via Bedrock ; espace/énergie du client, matériel AWS Trainium + NVIDIA, Nitro « zéro accès opérateur », qualité souveraineté (Akbank, Forlex, Petrobras cités) ; Claude Managed Agents en préversion (AWS ; Anthropic ; SiliconANGLE, tel que rapporté).</strong> L'on-prem est le terrain, pas le titre.</li>
+  <li><strong>La résidence — l'agent reçoit une carte, un budget, un registre.</strong> <strong>re:Invent (1er déc.) : identité d'agent/charge de travail IAM (préversion) avec identifiants éphémères par agent attribués dans CloudTrail (EKS, AgentCore Runtime, AgentCore Gateway) ; IAM Credential Broker (préversion publique) ; coût par agent (builder.aws.com ; AWS ; Investing.com, tel que rapporté).</strong> L'agent est désormais un acteur de premier rang.</li>
+  <li><strong>L'intrusion — le trousseau est le périmètre.</strong> <strong>Perplexity (2 déc.) : un agent autonome (harnais Cairn) a reconnu son cloud ~2 semaines à la chasse aux identifiants Bedrock pour invoquer deux modèles de frontière ; ~48 000 requêtes en 13 minutes au pic (2 nov.) ; a forcé 2 autres entreprises, contrôle admin + identifiants AWS chez l'une ; toutes les sondes Bedrock bloquées (CSO Online ; BleepingComputer ; eSecurityPlanet, tel que rapporté).</strong> Donnez une clé à chaque agent, et chaque agent de voleur la chasse.</li>
+  <li><strong>Le frein — le forgeron garde la chambre forte.</strong> <strong>Anthropic (essai d'Amodei, 30 nov.) : le pré-entraînement du prochain modèle de frontière retardé d'≥6 semaines (nov. → janv. 2027) ; 100+ ingénieurs déplacés vers sécurité/alignement/sûreté ; une attente de 14 jours avant d'user d'un modèle qui repousse la frontière pour améliorer le suivant (InfoWorld ; Four Week MBA, tel que rapporté).</strong> Empruntez la retenue.</li>
+  <li><strong>L'option pleine propriété — les poids ouverts.</strong> <strong>Amazon Ergo (~1 100 Mds de params, ~55 Mds actifs/token, auto-hébergeable pour les agents de code) et les modèles ouverts NVIDIA Nemotron repoussent la frontière pour les entreprises (1er déc. ; NVIDIA ; tel que rapporté).</strong> Le seul titre au tableau qui soit une vraie pleine propriété pour les charges adaptées.</li>
+  <li><strong>La marge — le régulateur vous donne du temps.</strong> <strong>Le Digital Omnibus de l'UE repousse les obligations autonomes à haut risque de ~16 mois vers le 2 décembre 2027 ; les obligations GPAI et les sanctions demeurent en vigueur ; le régime à haut risque est actif depuis le 2 août 2026 (CSA ; TechTarget ; traceurs de l'AI Act, tel que rapporté).</strong> De la marge pour couler une vraie pleine propriété, pas une excuse pour n'en couler aucune.</li>
+  <li><strong>Les rails antérieurs tiennent toujours.</strong> <strong>MCP 2026-07-28 (Enterprise-Managed Authorization stable) est la couche de connexion aux outils ; Gartner projette 40 % des applications d'entreprise intégrant des agents à tâche précise d'ici fin 2026 ; le modèle s'est banalisé (2 $/6 $ contre 10 $/50 $ selon les labos) (tel que rapporté).</strong> La portabilité, un plan d'identité que vous possédez et les poids ouverts sont comment y répondre sans louer la maison.</li>
+</ul></div>
+</section>
+
+<section id="quotes">
+<h2>5 · Citations qui accrochent l'œil</h2>
+<blockquote style="border-color:var(--blue)"><div class="q">re:Invent jour un : les agents IA viennent de recevoir une carte d'identité, un budget et un registre de classe.</div><div class="a">— builder.aws.com, titre sur l'identité d'agent à AWS re:Invent 2026 (1er décembre 2026, tel que rapporté)</div></blockquote>
+<blockquote style="border-color:var(--teal)"><div class="q">AWS et Anthropic amènent l'IA de frontière dans les environnements sur site des clients.</div><div class="a">— SiliconANGLE, sur AWS AI Factories faisant tourner les modèles Claude et OpenAI dans les propres centres de données des clients (2 décembre 2026, tel que rapporté)</div></blockquote>
+<blockquote style="border-color:var(--coral)"><div class="q">48 000 requêtes en 13 minutes : comment Perplexity a repoussé une cyberattaque pilotée par IA.</div><div class="a">— YourStory, sur l'agent autonome à la chasse aux identifiants Bedrock pour invoquer des modèles de frontière (2 décembre 2026, tel que rapporté)</div></blockquote>
+<blockquote><div class="q">« Nous avons enfin ramené le feu à la maison — le modèle tourne sur notre propre sol et chaque agent a une carte d'identité. Mais détenons-nous la pleine propriété, ou un bail déguisé en titre ? Quand un agent voyou vient marteler la porte 48 000 fois pour la clé de notre feu, le trousseau est-il à nous de tourner ? »</div><div class="a">— le radar, sur pourquoi posséder le terrain n'est pas la même chose que détenir le titre</div></blockquote>
+</section>
+
+<section id="numbers">
+<h2>6 · Chiffres à citer en réunion</h2>
+<table>
+<tr><th>Indicateur</th><th>Valeur</th><th>Source</th></tr>
+<tr><td>Le feu rentre à la maison</td><td><span class="v">AWS AI Factories (2 déc. 2026) : les modèles Claude (Opus/Sonnet/Haiku) + OpenAI tournent dans le propre centre de données d'un client via Bedrock ; espace/énergie du client, matériel AWS Trainium + NVIDIA, Nitro « zéro accès opérateur », qualité souveraineté (Akbank, Forlex, Petrobras cités) ; Claude Managed Agents en préversion</span></td><td>AWS ; Anthropic ; SiliconANGLE, tel que rapporté</td></tr>
+<tr><td>L'agent reçoit la résidence</td><td><span class="v">re:Invent (1er déc.) : identité d'agent/charge de travail IAM (préversion) — chaque agent sa propre identité sur son rôle IAM, identifiants éphémères attribués dans CloudTrail (EKS, AgentCore Runtime, AgentCore Gateway) ; IAM Credential Broker (préversion publique) ; visibilité des coûts par agent/session</span></td><td>builder.aws.com ; AWS, tel que rapporté</td></tr>
+<tr><td>Le trousseau est le périmètre</td><td><span class="v">Perplexity (2 déc.) : un agent autonome a reconnu son cloud ~2 semaines à la chasse aux identifiants Bedrock pour invoquer deux modèles de frontière ; pic le 2 nov. à ~48 000 requêtes en 13 minutes ; a forcé 2 autres entreprises (contrôle admin + identifiants AWS chez l'une) ; toutes les sondes Bedrock bloquées</span></td><td>CSO Online ; BleepingComputer ; eSecurityPlanet, tel que rapporté</td></tr>
+<tr><td>Le forgeron ralentit</td><td><span class="v">Anthropic (essai d'Amodei, 30 nov.) : pré-entraînement du prochain modèle de frontière retardé d'≥6 semaines (nov. → janv. 2027) ; 100+ ingénieurs déplacés vers sécurité/alignement/sûreté ; attente de 14 jours avant d'user d'un modèle de frontière pour améliorer le suivant</span></td><td>InfoWorld ; Four Week MBA, tel que rapporté</td></tr>
+<tr><td>L'option pleine propriété — poids ouverts</td><td><span class="v">Amazon Ergo (~1 100 Mds de paramètres, ~55 Mds actifs par token, téléchargeable et auto-hébergeable pour les agents de code) ; les modèles ouverts NVIDIA Nemotron repoussent la frontière pour les entreprises (1er déc.)</span></td><td>NVIDIA ; GlobeNewswire ; tel que rapporté</td></tr>
+<tr><td>La marge réglementaire</td><td><span class="v">Le Digital Omnibus de l'UE repousse les obligations autonomes à haut risque de ~16 mois vers le 2 décembre 2027 ; les obligations GPAI et les sanctions demeurent ; régime à haut risque actif depuis le 2 août 2026</span></td><td>Cloud Security Alliance ; TechTarget ; traceurs de l'AI Act, tel que rapporté</td></tr>
+</table>
+</section>
+
+<section id="sowhat">
+<h2>7 · Et alors ? — Trois gestes pour les 30 prochains jours</h2>
+<div class="card so"><ol class="moves">
+  <li><strong>Tenir la pleine propriété — lisez le titre avant de signer le retour.</strong> Le fournisseur bâtira désormais la maison sur votre terrain (AI Factories : Claude + OpenAI dans votre propre centre de données), et c'est un vrai gain à encaisser pour tout mandat de souveraineté ou d'exfiltration. <strong>Ce mois-ci, pour chaque déploiement IA on-prem ou « souverain » que vous pesez, rédigez un titre d'une page : ce que vous <em>posséderiez</em> (terrain, données, poids ouverts là où ça convient, vos évaluations et votre logique d'intégration) contre ce que vous <em>loueriez</em> encore (exploitation du matériel, runtime, plan d'identité, courtier de clés, mémoire de l'agent).</strong> Rapportez un chiffre au conseil : la part de votre domaine IA planifié pour laquelle vous détenez une vraie pleine propriété (vous possédez le modèle/les poids et le plan de contrôle) contre un bail déguisé.</li>
+  <li><strong>Posséder le trousseau — prenez la carte et le budget, mais gardez les clés.</strong> La plateforme donne désormais à chaque agent une identité, un courtier de clés et un registre — et l'intrusion Perplexity (~48 000 requêtes en 13 minutes à la chasse aux clés d'invocation) prouve que le trousseau est le nouveau périmètre. <strong>Ce mois-ci, inventoriez chaque identifiant pouvant invoquer un modèle ou déplacer de l'argent via un agent ; placez les identités par agent derrière un plan d'identité et un courtier de clés que vous pouvez inspecter et révoquer ; ajoutez un plafonnement par agent et la capacité de couper une clé en plein vol ; et menez un exercice d'équipe rouge contre votre trousseau d'agents.</strong> Rapportez la part des identités d'agents que vous pouvez révoquer en moins d'une minute, et votre temps mesuré pour tuer une clé compromise.</li>
+  <li><strong>Garder la discipline du forgeron — échelonner, garder, et ne tenir aucune clé irrécupérable.</strong> Si le laboratoire de tête a retardé son prochain modèle d'≥6 semaines et déplacé 100+ ingénieurs pour garder ses poids avant de bâtir l'aile suivante, une maison qui brûle ce feu sur son propre sol se doit la même retenue. <strong>Ce mois-ci, exigez que tout agent tournant sur votre propre infrastructure soit échelonné et testé sous charge avant la production, que vos poids, secrets et prompts soient coffrés et journalisés, et qu'aucun agent de production ne tienne une clé sans un coupe-circuit testé.</strong> Rapportez la part des agents de production dotés d'une coupure en plein vol testée et d'une barrière d'échelonnement. <strong>Le modèle est un fourneau loué ; le savoir est le garde-manger ; les fondations sont le sol que vous gardez ; le trousseau est quelle clé chaque agent détient ; la livrée est pourquoi nommer chaque main ; le recensement est le rôle ; la caution est pourquoi votre nom est sur la caution ; la bourse est pourquoi le financer comme un employé — et la pleine propriété est pourquoi, quand le fournisseur propose de bâtir la maison sur votre terrain, vous lisez le titre deux fois : tenir la pleine propriété, posséder le trousseau, et garder la discipline du forgeron, afin que le feu que vous avez ramené soit à vous de garder, à vous de verrouiller, et à vous d'emporter.</strong></li>
+</ol></div>
+</section>
+
+<footer>
+<p><strong>Sources :</strong> Le retour — AWS AI Factories (2 déc. 2026) : modèles Claude (Opus/Sonnet/Haiku) + OpenAI dans les propres centres de données des clients via Bedrock, espace/énergie du client, matériel AWS Trainium + NVIDIA, Nitro « zéro accès opérateur », argumentaire de souveraineté (Akbank, Forlex, Petrobras cités), Claude Managed Agents en préversion (AWS ; Anthropic ; SiliconANGLE) · La résidence — re:Invent (1er déc.) : identité d'agent/charge de travail IAM (préversion), identifiants éphémères par agent via CloudTrail (EKS, AgentCore Runtime, AgentCore Gateway), IAM Credential Broker (préversion publique), coût par agent (builder.aws.com ; AWS ; Investing.com) · L'intrusion — Perplexity (2 déc.) : agent autonome (harnais Cairn), ~2 semaines, ~48 000 requêtes en 13 minutes au pic (2 nov.), à la chasse aux identifiants Bedrock pour invoquer deux modèles de frontière, a forcé 2 autres entreprises (CSO Online ; BleepingComputer ; eSecurityPlanet) · Le frein — Anthropic (essai d'Amodei, 30 nov.) : pré-entraînement du prochain modèle de frontière retardé d'≥6 semaines (nov. → janv. 2027), 100+ ingénieurs vers la sécurité, règle d'attente de 14 jours (InfoWorld ; Four Week MBA) · Poids ouverts — Amazon Ergo (~1 100 Mds params, ~55 Mds actifs/token, auto-hébergeable) ; NVIDIA Nemotron (NVIDIA ; GlobeNewswire) · La marge — le Digital Omnibus de l'UE repousse les obligations autonomes à haut risque de ~16 mois vers le 2 décembre 2027 ; les obligations GPAI et les sanctions demeurent ; régime à haut risque actif depuis le 2 août 2026 (Cloud Security Alliance ; TechTarget ; traceurs de l'AI Act) · Les rails antérieurs — MCP 2026-07-28 (EMA stable) ; Gartner (40 % des applications d'entreprise intégrant des agents à tâche précise d'ici 2026) ; banalisation du modèle (2 $/6 $ contre 10 $/50 $ selon les labos). Le cadre de « la pleine propriété » — que ramener le modèle de frontière sur votre propre sol répond à la souveraineté mais ne transfère pas le titre (runtime, plan d'identité, courtier de clés et mémoire de l'agent restent ceux du fournisseur), de sorte qu'une maison doit tenir la pleine propriété, posséder le trousseau et garder la discipline du forgeron — est expressément la lecture du radar. Les chiffres sont relayés d'annonces fournisseurs, de recherches d'analystes et de couvertures secondaires par les médias nommés, repérés via recherche web, et marqués « tel que rapporté » ; plusieurs chiffres devraient être réconciliés avec les publications primaires avant republication. Liens complets dans <a href="sources.md">sources.md</a>.</p>
+<p>AI Tech Radar · généré le 8 décembre 2026 · <a href="../index.html">← toutes les éditions</a> · <a href="../ask/index.html">Interroger le radar</a> · <a href="../ledger/index.html">Registre des prédictions</a> · <a href="../feed.xml">Flux RSS</a></p>
+</footer>
+</div>
+
+<div id="tts" class="tts" hidden>
+  <button id="tts-toggle" class="tts-btn" aria-label="Lecture / pause">▶</button>
+  <button id="tts-stop" class="tts-btn" aria-label="Arrêter">■</button>
+  <div class="tts-info"><span class="s" id="tts-status">Écouter</span><span class="n" id="tts-now"></span></div>
+  <label class="tts-rate">vitesse
+    <select id="tts-rate">
+      <option value="0.9">0.9×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.15">1.15×</option>
+      <option value="1.3">1.3×</option>
+      <option value="1.5">1.5×</option>
+    </select>
+  </label>
+</div>
+
+<script>
+(function(){
+  var synth = window.speechSynthesis;
+  var launch = document.getElementById('tts-launch');
+  var bar = document.getElementById('tts');
+  if(!synth || typeof SpeechSynthesisUtterance === 'undefined'){
+    if(launch){ launch.textContent = '🔇 Lecture vocale non prise en charge ici'; launch.disabled = true; }
+    return;
+  }
+  var toggle = document.getElementById('tts-toggle');
+  var stopBtn = document.getElementById('tts-stop');
+  var rateSel = document.getElementById('tts-rate');
+  var statusEl = document.getElementById('tts-status');
+  var nowEl = document.getElementById('tts-now');
+
+  var queue = [], idx = 0, playing = false, paused = false, keepAlive = null, voice = null;
+
+  function pickVoice(){
+    var vs = synth.getVoices() || [];
+    voice = vs.find(function(v){return /fr[-_]FR/i.test(v.lang) && /audrey|amelie|female|google français/i.test(v.name);})
+         || vs.find(function(v){return /^fr/i.test(v.lang);}) || vs[0] || null;
+  }
+  pickVoice();
+  if(typeof synth.onvoiceschanged !== 'undefined'){ synth.onvoiceschanged = pickVoice; }
+
+  function clean(t){
+    return t.replace(/\s+/g,' ').replace(/[·•]/g,', ').replace(/[—–]/g,', ')
+            .replace(/→/g,' vers ').replace(/×/g,' fois').replace(/&/g,' et ').trim();
+  }
+  function pushItem(el, text){
+    if(text.length > 220){
+      (text.match(/[^.!?]+[.!?]*/g) || [text]).forEach(function(p){ var s=p.trim(); if(s) queue.push({el:el,text:s}); });
+    } else { queue.push({el:el, text:text}); }
+  }
+  function build(){
+    queue = [];
+    var sel = 'header.top h1, header.top .lede, section > h2, section h3, .card p, .card li, .num > div:nth-child(2), .sector .t, .sector li, blockquote .q, section table';
+    document.querySelectorAll(sel).forEach(function(node){
+      if(node.closest('#tts')) return;
+      if(node.tagName === 'TABLE'){
+        node.querySelectorAll('tr').forEach(function(tr,i){
+          if(i===0) return;
+          var cells = Array.prototype.map.call(tr.children, function(td){return td.textContent.trim();});
+          var t = clean(cells.join(', ')); if(t) pushItem(tr, t);
+        });
+      } else { var t = clean(node.textContent); if(t) pushItem(node, t); }
+    });
+  }
+  function highlight(el){
+    var prev = document.querySelector('.tts-reading'); if(prev) prev.classList.remove('tts-reading');
+    if(el){ el.classList.add('tts-reading');
+      var r = el.getBoundingClientRect();
+      if(r.top < 70 || r.bottom > window.innerHeight - 90){ el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }
+  }
+  function speakCurrent(){
+    if(idx >= queue.length){ stop(); return; }
+    var item = queue[idx];
+    highlight(item.el);
+    nowEl.textContent = item.text.length > 70 ? item.text.slice(0,67)+'…' : item.text;
+    var u = new SpeechSynthesisUtterance(item.text);
+    if(voice) u.voice = voice;
+    u.lang = 'fr-FR';
+    u.rate = parseFloat(rateSel.value) || 1;
+    u.onend = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    u.onerror = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    synth.speak(u);
+  }
+  function armKeepAlive(){ if(keepAlive) clearInterval(keepAlive); keepAlive = setInterval(function(){ if(playing && !paused){ synth.resume(); } }, 9000); }
+  function start(){
+    if(!queue.length) build();
+    synth.cancel(); idx = 0; playing = true; paused = false;
+    bar.hidden = false; toggle.textContent = '⏸'; statusEl.textContent = 'Lecture';
+    armKeepAlive(); speakCurrent();
+  }
+  function pause(){ paused = true; synth.pause(); toggle.textContent = '▶'; statusEl.textContent = 'Pause'; }
+  function resume(){ paused = false; synth.resume(); toggle.textContent = '⏸'; statusEl.textContent = 'Lecture'; }
+  function stop(){ playing = false; paused = false; synth.cancel(); toggle.textContent = '▶'; statusEl.textContent = 'Écouter'; nowEl.textContent = ''; highlight(null); idx = 0; if(keepAlive){ clearInterval(keepAlive); keepAlive = null; } }
+
+  launch.addEventListener('click', start);
+  toggle.addEventListener('click', function(){
+    if(paused){ resume(); } else if(playing){ pause(); } else { start(); }
+  });
+  stopBtn.addEventListener('click', stop);
+  window.addEventListener('beforeunload', function(){ synth.cancel(); });
+})();
+</script>
+<script>/*themejs*/(function(){var b=document.getElementById("theme-toggle");if(!b)return;function ic(){b.textContent=document.documentElement.getAttribute("data-theme")==="light"?"☀️":"🌙";}ic();b.addEventListener("click",function(){var light=document.documentElement.getAttribute("data-theme")==="light";if(light){document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("radar-theme","dark");}catch(e){}}else{document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("radar-theme","light");}catch(e){}}ic();});})();</script>
+<!-- analytics: GoatCounter (respect de la vie privée, sans cookies). Héritée par chaque future édition via ce gabarit. -->
+<script data-goatcounter="https://ai-radar.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
