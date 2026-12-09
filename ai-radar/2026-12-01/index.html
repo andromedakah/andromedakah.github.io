@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*theme*/(function(){try{var t=localStorage.getItem("radar-theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tech Radar — 1 December 2026</title>
+<meta name="description" content="Daily AI tech radar: executive summary, C-level allegory, cross-sector questions, and a technical deep-dive on 'the governor' — the pace of AI is now governed from two directions at once. On 30 November 2026 Anthropic's Dario Amodei ('We Must Pace the Frontier, Part 2') delayed its next frontier model's pretraining by at least six weeks, proactively, moved 100+ engineers to safety, and asked for a legislated 60–90 day wait between model generations; the same week, the EU AI Act's 2 December marking deadline (tomorrow) forces machine-readable marking on legacy generative-AI output and switches on NCII/CSAM prohibitions. The board move: fit your own governor (a deliberate pace you control), stamp your output (machine-readable provenance), and keep the magistrate's calendar on your wall. Quotes and sourced numbers.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3240;
+    --ink:#e8edf3; --muted:#9aa7b6; --soft:#c3ccd8;
+    --accent:#7f77dd; --teal:#1d9e75; --coral:#d85a30; --amber:#ef9f27; --blue:#378add;
+    --radius:14px; --max:860px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#0b0f15,#0d1117);color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  a{color:#9d96f0;text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header.top{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:600}
+  .subhead{font-size:17px;line-height:1.4;color:var(--soft);font-weight:600;margin:.15em 0 .45em}
+  h1{font-size:34px;line-height:1.15;margin:.35em 0 .15em}
+  .meta{color:var(--muted);font-size:14px}
+  .lede{color:var(--soft);font-size:17px;border-left:3px solid var(--accent);padding-left:16px;margin:22px 0 0;font-style:italic}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 18px}
+  h3{font-size:20px;margin:26px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:16px 0}
+  .num{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .num:last-child{border-bottom:0}
+  .num .b{flex:0 0 30px;height:30px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:14px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--panel2)}
+  .allegory{background:linear-gradient(180deg,#1a1530,#161b22);border:1px solid #34306a}
+  .allegory h3{color:#b9b2f5}
+  .sector{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .sector .t{font-weight:600;color:var(--hi);margin-bottom:6px}
+  .sector ul{margin:6px 0 0;padding-left:18px;color:var(--soft)}
+  .sector li{margin:6px 0}
+  blockquote{margin:16px 0;padding:16px 20px;background:var(--panel);border-left:3px solid var(--teal);border-radius:0 10px 10px 0}
+  blockquote .q{font-size:18px;color:var(--hi);font-style:italic}
+  blockquote .a{color:var(--muted);font-size:14px;margin-top:8px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+  td .v{color:var(--hi);font-weight:700}
+  .svgwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;overflow-x:auto}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  nav.toc{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    z-index:5;font-size:13px}
+  nav.toc .wrap{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px}
+  nav.toc a{color:var(--muted)} nav.toc a:hover{color:var(--hi);text-decoration:none}
+  .lang-switch{margin-left:auto;color:var(--muted)}
+  .lang-switch strong{color:var(--hi);font-weight:600}
+  .lang-switch a{color:#9d96f0}
+  .moves li{margin:10px 0}
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 50px;color:var(--muted);font-size:13px}
+  .so{background:linear-gradient(180deg,#11251c,#161b22);border:1px solid #1d6e56}
+  /* Read-aloud player */
+  .tts-launch{margin-top:20px;background:#7f77dd;color:var(--hi);border:0;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer}
+  .tts-launch:hover{background:#6f66d6}
+  .tts-launch:disabled{background:#3a3f48;color:#9aa7b6;cursor:not-allowed}
+  .tts{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;display:flex;align-items:center;gap:12px;
+    background:#161b22;border:1px solid #34306a;border-radius:999px;padding:8px 14px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+  .tts-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#221f3d;color:#cfc9f7;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .tts-btn:hover{border-color:var(--accent);color:var(--hi)}
+  .tts-info{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .tts-info .s{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .tts-info .n{font-size:12px;color:#cfc9f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+  .tts-rate{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .tts-rate select{background:#221f3d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:12px}
+  .tts-reading{background:rgba(127,119,221,.16);border-radius:6px;box-shadow:0 0 0 6px rgba(127,119,221,.08);transition:background .2s}
+  @media(max-width:560px){.tts-info .n{max-width:110px}}
+  .tts[hidden]{display:none}
+  /*mob*/@media(max-width:640px){.wrap{padding:0 16px}h1{font-size:27px}.lede{font-size:15.5px}h3{font-size:18px}.svgwrap{padding:12px 8px}.svgwrap svg{min-width:560px}table{font-size:13px}th,td{padding:8px 8px}nav.toc .wrap{gap:12px}}
+
+/*theme*/
+:root{--hi:#fff;color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#ffffff;--panel:#f4f6fa;--panel2:#eaeef4;--line:#dce2ea;
+  --ink:#1b2431;--muted:#586472;--soft:#39454f;--hi:#0b1220;
+  --accent:#5b52c9;--teal:#0f7a54;--coral:#b8461f;--amber:#8a6100;--blue:#2b6fb0;
+  color-scheme:light;
+}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#ffffff,#eef2f7)}
+:root[data-theme="light"] a{color:#5b52c9}
+:root[data-theme="light"] nav.toc{background:rgba(255,255,255,.86);border-bottom-color:var(--line)}
+:root[data-theme="light"] .tag{color:var(--soft)}
+:root[data-theme="light"] .links a{color:var(--soft)}
+:root[data-theme="light"] .links a.primary,:root[data-theme="light"] .wrapbtn{background:#e7f5ee;color:#0d5c3f;border-color:#c2e4d3}
+:root[data-theme="light"] .item::after{color:#5b52c9}
+:root[data-theme="light"] .item:first-child{border-color:#cfc9ef}
+:root[data-theme="light"] .allegory{background:linear-gradient(180deg,#efeafc,#f5f7fa);border-color:#dcd5f2}
+:root[data-theme="light"] .allegory h3{color:#5b52c9}
+:root[data-theme="light"] .so,:root[data-theme="light"] .look{background:linear-gradient(180deg,#e7f5ee,#f5f7fa);border-color:#c6e6d6}
+:root[data-theme="light"] .svgwrap,:root[data-theme="light"] .chart{background:#0d1117;border-color:#2a3240}
+:root[data-theme="light"] .svgwrap .legend,:root[data-theme="light"] .chart .legend{color:#9aa7b6}
+.theme-toggle{position:fixed;bottom:16px;right:16px;z-index:60;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 14px rgba(0,0,0,.28)}
+.theme-toggle:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark theme" title="Light / dark">🌙</button>
+
+<nav class="toc"><div class="wrap">
+  <a href="#summary">Executive</a>
+  <a href="#allegory">Allegory</a>
+  <a href="#clevel">C-Level Q&amp;A</a>
+  <a href="#tech">Technical</a>
+  <a href="#quotes">Quotes</a>
+  <a href="#numbers">Numbers</a>
+  <a href="#sowhat">So What</a>
+  <span class="lang-switch">🌐 <strong>EN</strong> · <a href="index.fr.html">FR</a></span>
+</div></nav>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">🛰️ AI Tech Radar · You governed what the servant is — now govern how fast you let it go</div>
+  <h1>The Governor</h1>
+  <div class="subhead">A year of controls went into what the agent is and does. This morning the frame turns to the one dial none of them touch — the pace. In the same week, the fastest builder in the valley fitted a governor on its own engine, and the law bolted one onto everyone's, on a date that falls tomorrow.</div>
+  <div class="meta">Monday, 1 December 2026 · Cross-sector edition · Audience: C-level + Engineering</div>
+  <p class="lede">Yesterday, 30 November 2026, Anthropic's Dario Amodei published "We Must Pace the Frontier, Part 2" and did the thing the industry had been told was impossible — the fastest builder put a <em>governor on its own engine</em>: delaying pretraining of its next frontier model by at least six weeks, into January 2027, <em>proactively, not in response to any incident</em>, moving more than 100 capability engineers to safety and weight-security work, adopting a 14-day rule (no capabilities use of a newly trained frontier-advancing model), and calling for legislation forcing a 60–90 day wait before a model helps build its successor (VentureBeat; The Decoder; Yahoo Tech, as reported). In the same week the magistrate bolts a governor onto everyone's engine: tomorrow, 2 December 2026, the EU AI Act's marking deadline falls — every generative-AI system placed on the EU market before 2 August 2026 must add machine-readable marking to its output, and new prohibitions on AI that generates non-consensual intimate imagery and CSAM take effect the same day (Reed Smith; Usercentrics; Cooley, as reported; ~190 orgs signed the voluntary labelling code). Two governors in one week — one by the builder's own hand, one by the law — both saying the pace is now a thing to be held, not merely maxed. The board question flips: not <em>how fast can we ship AI?</em> but <em>do we have a governor on our own engine — and can we prove what it made?</em></p>
+  <button id="tts-launch" class="tts-launch">🔊 Listen to this brief</button>
+</header>
+
+<section id="summary">
+<h2>1 · Executive Summary <span class="pill">90-second read</span></h2>
+<div class="card">
+<p>For a year the radar worked outward from the agent — name it, count it, scope it, log it, fund it, and finally look down at the ground it stands on (the foundation). Every one of those disciplines governs <em>what the servant is and does</em>. <strong>This morning the axis turns to the one variable none of them touch: how fast you go.</strong> Two developments in the same week — one voluntary, one statutory — converge on the same unglamorous verdict, and they arrived from the two parties you would least expect to agree.</p>
+<p><strong>The signal — the fastest builder fitted a governor on its own engine.</strong> On <strong>30 November 2026</strong> Dario Amodei published <strong>"We Must Pace the Frontier, Part 2,"</strong> and Anthropic announced it is <strong>delaying pretraining of its next frontier model by at least six weeks, into January 2027</strong> — stressed as <strong>proactive, not a response to any safety or security incident</strong> — to buy time for stronger weight security and alignment. It has <strong>reassigned more than 100 capability engineers to safety and weight-security work</strong>, committed to a <strong>14-day rule</strong> (no capabilities-research use of a newly trained frontier-advancing model for 14 days, a window it says it may extend), and called on lawmakers to require a <strong>60–90 day wait</strong> before a powerful new model helps build its successor (VentureBeat; The Decoder; Yahoo Tech, as reported; the next model's name and date remain undisclosed). The signal underneath is larger than the delay: when the lab with the most to gain from speed deliberately slows, <strong>"ship as fast as possible" is no longer the consensus even among the fastest</strong> — and a governor, by definition, is a limiter you fit <em>before</em> the engine shakes the mill apart.</p>
+<p><strong>The collision — the law bolts the same governor onto every engine, on a hard date.</strong> In the same week, <strong>tomorrow, 2 December 2026</strong>, the EU AI Act's <strong>marking deadline</strong> falls: every generative-AI system placed on the EU market <strong>before 2 August 2026</strong> must, by that date, add <strong>machine-readable marking</strong> to the content it produces (Article 50(2)); systems launched on or after 2 August had no grace period. The <strong>same date</strong> switches on new <strong>prohibitions</strong> on AI used to generate <strong>non-consensual intimate imagery (deepfakes) and child sexual abuse material</strong> (Reed Smith; Usercentrics; Goodwin, as reported). Roughly <strong>190 organizations</strong> have signed the Commission's voluntary Code of Practice on labelling ahead of the deadline. Read together with Anthropic's self-governor, the message is unmistakable: <strong>the pace and the output of AI are now governed from two directions at once</strong> — the builder's own restraint and the magistrate's calendar — and the enterprise sits downstream of both.</p>
+<p><strong>The stakes — fit your own governor, or run ungoverned into a wall and a deadline.</strong> The board move reuses the whole year's discipline and points it at the throttle. <strong>First, fit your own governor</strong> — a deliberate deployment cadence <em>you</em> control (staged rollout, canary, a hold/kill you have actually tested), so your pace is a dial you turn, not a throttle stuck open because every new capability shipped the day it landed. <strong>Second, mark your output</strong> — make sure anything your AI generates for the public carries machine-readable provenance, and that you can produce the record, because the marking duty is live tomorrow and provenance is the one control the law now checks directly. <strong>Third, match the magistrate's pace</strong> — map your AI uses against the EU AI Act clock (marking and prohibitions now; standalone high-risk 2 December 2027) and budget for a governed pace, not a sprint, because the discipline is cheaper to fit now than to retrofit after an incident or an audit.</p>
+</div>
+<div class="num"><div class="b">1</div><div><strong>The signal — the fastest builder governed its own pace.</strong> <strong>Anthropic (30 Nov) is delaying its next frontier model's pretraining by ≥6 weeks into January 2027, proactively (no incident), moved 100+ capability engineers to safety, adopted a 14-day no-capabilities-use rule, and asked for a legislated 60–90 day wait before a model helps build its successor (VentureBeat; The Decoder; Yahoo Tech, as reported).</strong> When the fastest builder fits a governor, speed has stopped being the whole game.</div></div>
+<div class="num"><div class="b">2</div><div><strong>The collision — the law fits the same governor, on a date.</strong> <strong>2 December 2026 (tomorrow): legacy generative AI must add machine-readable marking to its output (EU AI Act Art. 50(2)); new prohibitions on NCII/CSAM-generating AI take effect; ~190 orgs signed the voluntary labelling code (Reed Smith; Usercentrics; Cooley, as reported).</strong> Pace and provenance are now governed by the calendar.</div></div>
+<div class="num"><div class="b">3</div><div><strong>The answer — fit your own governor, mark your output, match the clock.</strong> Set a deliberate deployment cadence you control with a tested hold/kill; make what your AI produces carry machine-readable provenance; and map your uses to the EU AI Act clock — because <strong>&gt;40% of agentic projects will be canceled by 2027 and only ~1 in 5 firms has mature agent governance (Gartner; Deloitte, as reported).</strong></div></div>
+<div class="card"><strong>Bottom line:</strong> the livery named the servant, the steward kept the book, the surety put your name on the bond, the second wage checked whose interest it served, the two harvests sent it to reap, the purse funded it, the foundation kept the ground yours — all of it governs <em>what the servant is and does</em>. <strong>The governor is about how fast you let it go.</strong> This week two parties who never agree arrived at the same verdict in the same breath: the fastest builder in the valley voluntarily slowed its own engine and asked the law to slow everyone's, and the law — on a hard date, tomorrow — bolted a limiter and a marking-stamp onto every engine that runs in its jurisdiction. The trap for the enterprise is to hear "slow down" as a story about frontier labs and regulators, nothing to do with you, and to keep running your own engine flat-out — shipping every new model and capability the day it lands, unmarked and unthrottled — until the day it shakes something load-bearing apart or an auditor asks for a stamp you never applied. The estates that keep their standing will do three unglamorous things: <strong>fit their own governor</strong> (a deliberate pace they control, with a hold they have tested), <strong>mark their output</strong> (machine-readable provenance on what the engine produces), and <strong>match the magistrate's pace</strong> (their uses mapped to the clock). A mill that runs its finest new engine at full tilt with no governor and no stamp is not bold; it is one bad run from a torn-apart mill and a fine it could have seen coming on the calendar.</div>
+</section>
+
+<section id="allegory">
+<h2>2 · Allegory of the Day</h2>
+<div class="card allegory">
+<h3>🖋️ "The Governor"</h3>
+<p><em>Topic: This morning the frame turns from what the servant is and does to how fast you let the engine run. On 30 November 2026 Dario Amodei published "We Must Pace the Frontier, Part 2," and Anthropic — the fastest builder in the valley — fitted a governor on its own engine: delaying its next frontier model's pretraining by at least six weeks into January 2027 (proactively, not from any incident), moving 100+ capability engineers to safety, adopting a 14-day no-capabilities-use rule, and asking lawmakers for a legislated 60–90 day wait before a model helps build its successor (VentureBeat; The Decoder; Yahoo Tech, as reported). In the same week the law bolts a governor onto every engine: tomorrow, 2 December 2026, the EU AI Act's marking deadline falls — legacy generative AI must add machine-readable marking to its output — and new prohibitions on NCII- and CSAM-generating AI take effect the same day (Reed Smith; Usercentrics; Cooley, as reported). The governor allegory is the radar's own illustration.</em></p>
+<p>There was a great mill that had spent a long and careful year learning to govern its workers. It had named every hand and cut it a scoped key, kept one honest book, put the master's own name on the bond, asked whose coin each adviser took, sent the governed hands to reap, funded each with a scoped purse, and finally looked down and made sure it owned the very ground the mill stood on. By any fair reckoning it was the best-run mill in the valley, and its new engine — a magnificent thing, the finest fire anyone had yet built — turned the great wheel faster than any mill had ever turned it.</p>
+<p>Now here is a truth every millwright knows and every proud owner forgets: <strong>an engine has no sense of its own speed.</strong> Feed it more fire and it runs faster; run it faster and it makes more flour; and it will keep accelerating, happily, right past the speed at which the wheel's own weight begins to tear the mill apart. The thing that stands between a fast mill and a wrecked one is a small, unglamorous device bolted to the shaft — <strong>the governor</strong>, a pair of iron balls on a spindle that fly outward as the wheel speeds up and, flying out, pinch the fire back. It does not make the engine stronger. It makes the engine <em>survivable</em>. And the whole valley had, for a giddy year, been running their engines with the governors unbolted, because flour was gold and faster was more gold and the wheel had not torn yet.</p>
+<p>And then the thing happened that no one in the valley expected. <strong>The maker of the finest engine of all — the one with the most flour to lose by slowing — walked out to his own great wheel and, with his own hands, bolted a governor onto it.</strong> He did not do it because the wheel had thrown a stone or cracked a beam; he said so plainly — <em>nothing had broken.</em> He did it because he had done the arithmetic of a wheel at full tilt and did not like the answer, and he would rather lose six weeks' flour than lose the mill. He moved his best engine-men off making the fire hotter and put them to work on the governor and the locks. He set himself a rule: when a new engine was built, he would not turn it straight onto the work for a fortnight, but let it idle under watch first. And — this was the part that rang down the whole valley — <strong>he went to the magistrate and asked that every mill be made to fit a governor by law, his own included,</strong> so that no man could win by running ungoverned while his neighbours slowed. The valley was astonished. The fastest miller in the world had just argued for a speed limit.</p>
+<p>He was not alone that week, though the second voice came from the opposite end of the road. <strong>The magistrate, that very season, posted a decree on the mill-house door</strong>: by a fixed day — and the day was <em>tomorrow</em> — every mill must do two things. It must fit a governor, so that no engine could run past the speed that wrecks the works. And it must <strong>stamp every sack it sent to market</strong>, so that any buyer could tell, by a mark pressed into the cloth, what had been milled by engine and what by hand — and certain grinds were forbidden outright, no matter how much a customer might pay. Two governors, then, arriving in the same week from the two parties who never agree: one bolted on by the best builder's own hand, one bolted on by the law — and both saying the same plain thing. <em>The pace is now a thing to be held, not merely maxed; and what the engine makes must carry a mark.</em></p>
+<p>Two roads, as always. The easy road was to hear all this as somebody else's affair — <em>the great builders and the magistrates can argue about speed limits; I have flour to grind</em> — and to keep one's own engine wide open, unbolted and unstamped, shipping every faster grind the day the fire allowed it. The wiser road, which the careful mills took, began with a cold look at their own shaft: <em>not "how fast can this engine go?" but "at what speed does my wheel begin to tear my own mill, and have I fitted the device that holds it there — and can I prove, by a stamp on my own sacks, what my engine made?"</em> And when the careful mills looked honestly, most of them found the governor still in its crate. They had bought the finest engine and never bolted on the one part that made it survivable. They were running, in plain terms, on luck — and luck, unlike a governor, is not a thing you can bolt back on after the wheel throws.</p>
+<p>So the wise mills learned three plain things, and each cost far less to fit early than to retrofit after a wreck or an inspection. <strong>The first: bolt a governor onto your own shaft.</strong> Set a pace <em>you</em> control — a deliberate cadence by which new engines are turned onto real work, idled under watch first, held back when the wheel runs hot — so that your speed is a dial in your own hand and not a throttle jammed open because every faster grind got turned straight onto the millstones the hour it arrived. <strong>The second: stamp your sacks.</strong> Whatever your engine sends to market, press into it a mark that says what it is and where it was ground, and keep the record, because the magistrate now reads the stamp directly, and a mill that cannot show its mark is a mill in the dock. <strong>And the third: keep the magistrate's calendar on your own wall.</strong> Know which grinds are forbidden and which stamps come due on which day — tomorrow's and next year's alike — and set your pace to meet them, rather than discovering a deadline the morning the inspector arrives.</p>
+<p>Here is the part that should keep a miller awake. The easy error is not recklessness; it is <em>pride</em>. A mill that has done everything right — named its hands, kept its book, owned its ground — feels entitled to run its magnificent new engine as hard as it will go, because it has earned the right and the flour is gold. But the governor is precisely the discipline that the proud, well-run mill is most tempted to skip, because it feels like holding back a thoroughbred, and because the wheel has not torn <em>yet</em>. The two governors that arrived this week were a message aimed exactly at that pride: <strong>when the fastest builder in the valley bolts a limiter on by his own hand and the law bolts one on for everyone, a mill still running wide open is not the bold one — it is the one that did not do the arithmetic.</strong></p>
+<p><strong>The moral, stated plainly:</strong> the engine is the model, and it has no sense of its own speed; the governor is the limiter you fit before the wheel tears the mill, not after; the stamp is the mark the law now reads on everything your engine makes; the ground is the foundation you keep yours; the purse is why you fund the servant like an employee; the two harvests is why you send it to reap; the second wage is why you ask whose bread each adviser eats; the surety is why your name is on the bond; the steward is why you keep one governed office; the livery is why you name every hand; and the gate, passport, census, inspector, keyring, locksmith, tide table, provenance, errand, bell, locusts and looking-glass are the controls you fitted all year — and <strong>the governor is why, now that both the fastest builder and the law are bolting a limiter onto the engine in the same week, you must bolt your own: set a deliberate pace you control, stamp what your engine sends to market, keep the magistrate's calendar on your wall, and keep a hold you have actually tested — so that the finest engine you ever built turns the wheel that grinds your flour instead of the one that tears your mill.</strong> A mill that runs its best new engine wide open, unbolted and unstamped, has not been bold; it has mistaken luck for a governor, and called the gamble a strategy.</p>
+<p><strong>The question it forces:</strong> <em>The fastest builder in the valley just fitted a governor on his own engine and asked the law to fit one on everyone's — and the law's own stamp comes due tomorrow. Have we bolted a governor onto our own shaft — a deliberate pace we control, a hold we have tested, a mark pressed into everything our engine sends to market — or are we the proud, well-run mill still running its magnificent new engine wide open, one bad run and one unstamped sack from a torn mill and a fine we could have read on the calendar?</em></p>
+</div>
+</section>
+
+<section id="clevel">
+<h2>3 · C-Level Engagement — Questions by Sector</h2>
+<div class="sector"><div class="t">🌐 Cross-sector (any boardroom)</div><ul>
+  <li><strong>Do we have a governor on our own engine, or are we running on luck?</strong> The fastest builder just slowed itself on purpose (Anthropic, 30 Nov: a ≥6-week pretraining delay, proactive, no incident) and the law bolts a limiter and a marking-stamp onto everyone tomorrow (EU AI Act, 2 Dec). <strong>For our highest-stakes AI uses, can we name the deliberate deployment cadence we control — staged rollout, a hold/kill we have actually tested — or do we ship every new model and capability the day it lands, throttle wide open?</strong></li>
+  <li><strong>Can we produce the stamp?</strong> From tomorrow, legacy generative AI on the EU market must add machine-readable marking to its output, and that is the one control the regulator now checks directly. <strong>For everything our AI generates for customers or the public, can we show machine-readable provenance and the record behind it — or would an auditor asking for the mark find a sack we never stamped?</strong></li>
+  <li><strong>Is the magistrate's calendar on our wall?</strong> Marking and NCII/CSAM prohibitions are live tomorrow; standalone high-risk duties land 2 December 2027. <strong>Have we mapped our AI uses to the EU AI Act clock and set our rollout pace to meet each date — or will we meet the deadlines the morning the inspector arrives?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏦 Financial Services</div><ul>
+  <li>Model risk management already demands staged validation and change control; AI is now your fastest-changing input. <strong>Have we applied a real governor to model and capability rollout — version pinning, canary, a tested rollback — so a vendor's new release does not auto-propagate into production faster than we can validate it, the way we would never allow for a trading system?</strong></li>
+  <li>Pace restraint is now coming from the suppliers themselves (Anthropic's delay, 14-day rule). <strong>Does our vendor-risk framework track each provider's own release and safety cadence as a supervised dependency — and do our critical workflows degrade gracefully if a supplier delays, withdraws or re-paces a model we were counting on?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🧬 Healthcare / Life Sciences</div><ul>
+  <li>Clinical and regulatory validation is tied to a specific model version; an unthrottled upgrade can silently invalidate it. <strong>Do we gate model and capability changes behind a governor — no new version reaches patient-facing or safety work until re-validated — or does our pace of adoption outrun our pace of validation?</strong></li>
+  <li>Provenance is now a legal checkpoint, not a nicety. <strong>Can every AI-generated clinical, patient-facing or marketing output carry machine-readable marking and a reconstructable record of origin, so we meet the 2 December marking duty and can prove what the engine made?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏭 Manufacturing / Industrials</div><ul>
+  <li>You already fit governors, interlocks and safe-operating-speeds to physical machinery as a matter of course. <strong>Have we fitted the same discipline to our AI engines — a deliberate deployment speed, a tested emergency-stop, a documented safe cadence — or is the one machine in the plant we run without a governor the AI one?</strong></li>
+  <li>Embedded AI in products and shop-floor systems will fall under high-risk duties by December 2027. <strong>Are we pacing our AI buildout to land governed and marked by that date, or sprinting now in a way that will need an expensive retrofit when the clock strikes?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🛒 Retail / Consumer</div><ul>
+  <li>Generative AI touches customer-facing content, ads and product imagery at scale. <strong>From tomorrow, does everything our AI generates for the public carry machine-readable marking, and are we certain none of our tools can produce a now-prohibited output — or are we one unstamped campaign from a compliance finding?</strong></li>
+  <li>Peak season rewards speed, but an ungoverned model change on your biggest day is an outage risk. <strong>Do we freeze and govern model/capability changes through peak, with a tested rollback, rather than letting a vendor's new release land unthrottled into checkout, search or support at the worst possible moment?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏛️ Public Sector / Regulated</div><ul>
+  <li>Public accountability makes an ungoverned AI pace a governance failure, not just a risk. <strong>Can we show that no public-facing AI service ships new capability without a deliberate, documented cadence and a tested hold — and that our AI-generated output is marked by design under the duties now live?</strong></li>
+  <li>The signal from the labs and the law both point to restraint. <strong>Are we procuring and deploying AI at a governed pace matched to the EU AI Act clock (marking and prohibitions now; high-risk 2 December 2027) — or committing citizens' services to a speed we have not fitted a governor to hold?</strong></li>
+</ul></div>
+</section>
+
+<section id="tech">
+<h2>4 · Technical Deep-Dive — From the Foundation to the Governor</h2>
+<p>Read the stack once more, now from the seat of the executive who has stopped asking <em>is this agent named, scoped, logged, loyal, reaping, funded and standing on ground I own?</em> and started asking the one question none of those controls touch: <em>how fast am I letting the engine run, and have I fitted the device that holds it to a survivable speed?</em> Every prior control governs <em>what the servant is and does</em>. <strong>The governor is about the throttle — and this week made the distinction impossible to ignore, because the two parties with the least in common converged on it in the same breath: the fastest builder in the valley fitted a governor on its own engine, and the law bolted one onto everyone's, on a date that falls tomorrow.</strong> The point is blunt: <strong>speed is a control surface of its own, separate from capability, and an engine with no sense of its own speed will accelerate past the point of damage unless something — your own hand or the law's — holds it back.</strong></p>
+<div class="card"><ul>
+  <li><strong>The signal — the fastest builder governed its own pace, proactively.</strong> <strong>On 30 November 2026 Anthropic (Dario Amodei, "We Must Pace the Frontier, Part 2") announced a ≥6-week delay to pretraining its next frontier model, into January 2027, stressed as proactive and not a response to any incident; it moved 100+ capability engineers to safety and weight-security work, adopted a 14-day rule (no capabilities use of a newly trained frontier-advancing model for 14 days, extendable), and called for legislation requiring a 60–90 day wait before a model helps build its successor (VentureBeat; The Decoder; Yahoo Tech, as reported).</strong> Three things follow for engineering leaders. First, <em>pace is now treated as a safety control at the frontier itself</em> — the lab with the most to gain from speed chose a governor over the next increment, which reframes "move fast" from virtue to risk posture. Second, <em>restraint has a mechanism, not just a sentiment</em> — a fixed waiting period (14 days internally; a proposed 60–90 days in law) is a governor you can specify, test and audit, exactly as you would a rate limit. Third, <em>your supplier's pace is now a variable you must model</em> — if a frontier provider can proactively delay, re-pace or hold a model, your roadmap cannot assume an uninterrupted cadence of ever-better releases.</li>
+  <li><strong>The collision — the law fitted the same governor, on a hard date.</strong> <strong>Tomorrow, 2 December 2026, the EU AI Act's Article 50(2) marking deadline falls: generative-AI systems placed on the EU market before 2 August 2026 must add machine-readable marking to their output by that date (systems launched on/after 2 August had no grace period); the same date switches on new prohibitions on AI generating non-consensual intimate imagery and CSAM; ~190 organizations have signed the Commission's voluntary labelling Code of Practice (Reed Smith; Usercentrics; Cooley; Goodwin, as reported).</strong> Two engineering realities follow. <strong>First, provenance moved from best-practice to a dated legal checkpoint.</strong> Machine-readable marking of AI output is no longer a roadmap item; it is a control the regulator checks, on a deadline, and "we'll add watermarking later" is now a finding waiting to happen. <strong>Second, some outputs are simply off the menu now</strong> — a prohibition is a hard interlock, not a risk-weighted choice, and your tooling must be able to <em>prevent</em> a class of generation, not merely discourage it. The gap between "we discourage misuse" and "we can technically prevent and mark it" is the whole exposure.</li>
+  <li><strong>The answer — fit your own governor, stamp your output, keep the calendar.</strong> <strong>Build a deliberate deployment cadence you control (staged rollout, canary, version pinning, a hold/kill you have tested under load) so model and capability changes do not auto-propagate into production faster than you can validate them; attach machine-readable provenance to everything your AI generates for the public and keep the reconstructable record; and map every AI use to the EU AI Act clock — reusing the provenance, logging and kill-switch disciplines you already built (the provenance, the bell, the errand) now pointed at the throttle.</strong> This is the same seam the radar keeps returning to — <em>be able to account for, and act on, what you run</em> — now aimed at the one axis left: not what the engine is, serves, harvests, spends or stands on, but <em>how fast you let it go, and whether you can prove what it made.</em></li>
+</ul></div>
+<p>The strategic core: <strong>capability and speed are different control surfaces, and this week both the best builder and the law insisted you govern the second one directly.</strong> The temptation is exactly the one a well-run shop feels most — you have done all the other discipline, so you feel entitled to run the new engine wide open — and the market made the counter-case concrete: the fastest builder slowed itself on purpose, and the magistrate set a date. The board translation: <strong>a governor is cheaper to fit than a wreck or a fine, and tomorrow is the date on one of them.</strong> The failure mode is exact: <strong>a house that names, governs, funds and grounds its agents — and then ships every new model and capability the day it lands, unthrottled and unmarked — will pass every prior review and discover, the first bad run or the first audit, that the one control it skipped was the one that made the engine survivable.</strong></p>
+<div class="svgwrap">
+<svg viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The governor: you governed what the servant is and does, now govern how fast you let the engine run. Capability and speed are different control surfaces, and this week both the fastest builder and the law bolted a governor onto the engine. Top left, the builder's own governor, voluntary: Anthropic on 30 November published Pace the Frontier Part 2 — a six-week-plus pretraining delay that is proactive, no incident; 100-plus engineers moved to safety; a 14-day no-capabilities rule; and a request to the law for a 60 to 90 day wait. Top right, the magistrate's governor, statutory: the EU AI Act, due tomorrow 2 December — machine-readable marking on legacy generative-AI output; prohibitions on NCII and CSAM generation switch on; about 190 organisations signed the labelling code; high-risk duties follow 2 December 2027. Between them, the same verdict: an engine has no sense of its own speed; it accelerates past the point of damage unless a governor holds it back. Middle, the failure economics that force the governor, per Gartner and Deloitte as reported: over 40 percent of agentic-AI projects will be canceled by end 2027; only about one in five firms have mature governance for autonomous agents; about 74 percent plan to deploy agentic AI within two years; the gap between ambition and governed pace is where projects die. Bottom left, stop, run the engine wide open: ship every release the day it lands unthrottled; no mark on what it produces; learn the deadline on a wreck. Bottom right, start, fit your own governor: a deliberate cadence you control; a hold or kill you have tested; a machine-readable mark on every output; the magistrate's calendar on your wall." style="max-width:660px;width:100%;height:auto">
+  <!-- title -->
+  <text x="340" y="20" font-size="13.5" font-weight="700" fill="#e8edf3" text-anchor="middle" font-family="sans-serif">THE GOVERNOR — you governed what the servant IS; now govern how FAST it goes</text>
+  <text x="340" y="38" font-size="11" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">Capability and SPEED are different control surfaces — this week BOTH the builder and the law fitted a governor.</text>
+
+  <!-- the builder's governor -->
+  <rect x="34" y="58" width="300" height="128" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="52" y="80" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">THE BUILDER'S OWN GOVERNOR (voluntary)</text>
+  <text x="52" y="100" font-size="10.5" fill="#e8edf3" font-family="sans-serif">Anthropic (30 Nov): "Pace the Frontier, Pt 2"</text>
+  <text x="52" y="117" font-size="10.5" fill="#e8edf3" font-family="sans-serif">≥6-wk pretraining delay — proactive, NO incident</text>
+  <text x="52" y="137" font-size="10" fill="#a5e5cd" font-family="sans-serif">100+ engineers moved to safety</text>
+  <text x="52" y="157" font-size="10" fill="#a5e5cd" font-family="sans-serif">14-day no-capabilities rule</text>
+  <text x="52" y="178" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">▼ asks the law for a 60–90 day wait</text>
+
+  <!-- the magistrate's governor -->
+  <rect x="346" y="58" width="300" height="128" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="364" y="80" font-size="11.5" font-weight="700" fill="#e58fb0" font-family="sans-serif">THE MAGISTRATE'S GOVERNOR (statutory)</text>
+  <text x="364" y="100" font-size="10.5" fill="#e8edf3" font-family="sans-serif">EU AI Act — due TOMORROW, 2 Dec</text>
+  <text x="364" y="117" font-size="10.5" fill="#e8edf3" font-family="sans-serif">machine-readable MARKING on AI output</text>
+  <text x="364" y="137" font-size="10" fill="#f0b8ce" font-family="sans-serif">PROHIBITIONS: NCII / CSAM generation</text>
+  <text x="364" y="157" font-size="10" fill="#f0b8ce" font-family="sans-serif">~190 orgs signed the labelling code</text>
+  <text x="364" y="178" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">▼ high-risk duties: 2 Dec 2027</text>
+
+  <!-- arrows down -->
+  <line x1="184" y1="186" x2="184" y2="214" stroke="#5dcaa5" stroke-width="2"/>
+  <polygon points="178,214 184,226 190,214" fill="#5dcaa5"/>
+  <line x1="496" y1="186" x2="496" y2="214" stroke="#e58fb0" stroke-width="2"/>
+  <polygon points="490,214 496,226 502,214" fill="#e58fb0"/>
+  <text x="340" y="204" font-size="9" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">an engine has NO sense of its own speed — it accelerates past the point of damage ▼</text>
+
+  <!-- the failure economics -->
+  <rect x="34" y="230" width="612" height="120" rx="9" fill="#161b22" stroke="#34306a"/>
+  <text x="52" y="252" font-size="11.5" font-weight="700" fill="#b9b2f5" font-family="sans-serif">THE FAILURE ECONOMICS THAT FORCE THE GOVERNOR — (Gartner; Deloitte, as reported)</text>
+  <text x="52" y="274" font-size="10.5" fill="#e8edf3" font-family="sans-serif">&gt;40% of agentic-AI projects will be CANCELED by end-2027 (Gartner)</text>
+  <text x="52" y="291" font-size="10.5" fill="#e8edf3" font-family="sans-serif">only ~1 in 5 (~22%) firms have MATURE governance for autonomous agents (Deloitte)</text>
+  <text x="52" y="308" font-size="10.5" fill="#e8edf3" font-family="sans-serif">~74% plan to deploy agentic AI within 2 years — ambition outrunning the governor</text>
+  <text x="52" y="327" font-size="9.5" fill="#cfc9f7" font-family="sans-serif" font-style="italic">the gap between ambition and governed pace is exactly where projects die</text>
+
+  <!-- arrow down -->
+  <line x1="340" y1="350" x2="340" y2="372" stroke="#b9b2f5" stroke-width="2"/>
+  <polygon points="334,372 340,384 346,372" fill="#b9b2f5"/>
+  <text x="356" y="366" font-size="9" fill="#9aa7b6" font-family="sans-serif">so ↓</text>
+
+  <!-- stop -->
+  <rect x="34" y="388" width="300" height="118" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="52" y="410" font-size="11.5" font-weight="700" fill="#e58fb0" font-family="sans-serif">STOP: run the engine wide open</text>
+  <text x="52" y="430" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· ship every release the day it lands</text>
+  <text x="52" y="447" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· unthrottled, no tested hold</text>
+  <text x="52" y="464" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· no mark on what it produces</text>
+  <text x="52" y="481" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· learn the deadline on a wreck</text>
+  <text x="52" y="500" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">luck is not a governor</text>
+
+  <!-- start -->
+  <rect x="346" y="388" width="300" height="118" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="364" y="410" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">START: fit your own governor</text>
+  <text x="364" y="430" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· a deliberate cadence YOU control</text>
+  <text x="364" y="447" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· a hold / kill you have TESTED</text>
+  <text x="364" y="464" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· machine-readable MARK on every output</text>
+  <text x="364" y="481" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· the magistrate's calendar on your wall</text>
+  <text x="364" y="500" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">the engine turns the wheel, not the mill</text>
+
+  <!-- footer strip -->
+  <text x="340" y="530" font-size="9.5" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">The fastest builder bolted a governor on by hand; the law bolts one on tomorrow.</text>
+  <text x="340" y="548" font-size="9.5" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif" font-style="italic">Fit your own · stamp your output · keep the calendar on your wall.</text>
+</svg>
+<div class="legend">
+  <span><i class="dot" style="background:#5dcaa5"></i>The builder's own governor — voluntary</span>
+  <span><i class="dot" style="background:#a5416a"></i>The magistrate's governor — statutory</span>
+  <span><i class="dot" style="background:#b9b2f5"></i>The failure economics</span>
+</div>
+</div>
+
+<h3>The builder's governor vs the magistrate's governor — one week, two limiters, one verdict</h3>
+<table>
+<tr><th>The builder's own governor (voluntary — Anthropic, 30 Nov)</th><th>The magistrate's governor (statutory — EU AI Act, 2 Dec)</th></tr>
+<tr><td>≥6-week pretraining delay, into Jan 2027 — proactive, no incident</td><td>Machine-readable marking of legacy generative-AI output comes due</td></tr>
+<tr><td>100+ capability engineers moved to safety / weight security</td><td>New prohibitions on NCII- and CSAM-generating AI take effect</td></tr>
+<tr><td>14-day rule: no capabilities use of a new frontier model for 14 days</td><td>~190 orgs signed the voluntary labelling Code of Practice</td></tr>
+<tr><td>Asks lawmakers for a legislated 60–90 day wait between generations</td><td>Standalone high-risk duties follow on 2 December 2027</td></tr>
+<tr><td>The fastest builder chose a governor over the next increment</td><td>Pace and provenance are now set by the calendar, not by you</td></tr>
+<tr><td>Your posture: model your supplier's pace as a dependency</td><td>Your posture: mark your output and keep the clock on your wall</td></tr>
+</table>
+
+<h3>Why "the governor" is the discipline that matters now</h3>
+<div class="card">
+<p>For a year the worry was whether the servant was named, scoped, logged, loyal, reaping, funded and standing on ground you own. <strong>This morning the market moved the question to the throttle: the fastest builder fitted a governor on its own engine, and the law bolted one onto everyone's — in the same week, on a date that falls tomorrow.</strong> Anthropic's proactive delay proves that even the party with the most to gain from speed now treats pace as a safety control; the EU AI Act's marking deadline and prohibitions prove the law now reads the stamp and forbids certain grinds outright. Governance that stopped at <em>what the agent is</em> will not hold <em>how fast you run it</em>. The estates that keep their standing will fit their own governor — a deliberate pace they control, a tested hold, a mark on every output — and will refuse, deliberately, to be the proud mill still running its finest new engine wide open while the whole valley bolts limiters on.</p>
+</div>
+
+<h3>How it lands on legacy estates</h3>
+<div class="card">
+<p>Same seam this radar keeps returning to — <strong>be able to account for, and act on, what you run</strong> — now sharpened to <em>be able to hold the speed at which you run it, and prove what it made.</em> On a legacy estate the instinct, after a hard year of governance work, is to let the new models and capabilities flow straight into production as fast as the vendors ship them — you have earned it, and faster feels like winning. Under the governor that is exactly the reflex to check: an unthrottled rollout is how a well-run shop wrecks itself with its own best engine. The retrofit is <strong>govern, stamp, pace. Govern</strong> the throttle: a deliberate deployment cadence you control, with version pinning, canary and a hold/kill you have tested. <strong>Stamp</strong> the output: machine-readable provenance on everything your AI produces for the public, with the record kept. <strong>Pace</strong> to the clock: map your uses to the EU AI Act calendar and set your speed to meet each date. And keep the whole refrain: the engine is the model with no sense of its own speed; the governor is the limiter fitted before the wheel tears; the stamp is the mark the law now reads; the ground is the foundation you keep yours; the purse funds the servant; the two harvests sends it to reap; the second wage asks whose bread it eats; the surety puts your name on the bond; the steward keeps one office; the livery names every hand; and the gate, passport, census, inspector, keyring, locksmith, tide table, provenance, errand, bell, locusts and looking-glass are the controls you fitted all year — and <em>the governor is why, now that the fastest builder and the law have both bolted a limiter onto the engine, you must bolt your own: hold the pace, stamp the output, keep the calendar, so the best engine you ever built turns the wheel instead of tearing the mill.</em></p>
+</div>
+
+<h3>Watch list this week</h3>
+<div class="card"><ul>
+  <li><strong>The signal — the fastest builder governed its own pace.</strong> <strong>Anthropic (30 Nov), Amodei's "We Must Pace the Frontier, Part 2": ≥6-week pretraining delay into Jan 2027 (proactive, no incident); 100+ capability engineers moved to safety; 14-day no-capabilities-use rule; a proposed legislated 60–90 day wait between generations (VentureBeat; The Decoder; Yahoo Tech, as reported).</strong> The lab with the most to gain from speed fitted a governor.</li>
+  <li><strong>The collision — the law's marking deadline falls tomorrow.</strong> <strong>2 December 2026: legacy generative AI (on the EU market before 2 Aug 2026) must add machine-readable marking to its output (EU AI Act Art. 50(2)); new prohibitions on NCII- and CSAM-generating AI take effect the same day; ~190 orgs signed the voluntary labelling code (Reed Smith; Usercentrics; Cooley; Goodwin, as reported).</strong> Provenance is now a dated legal checkpoint.</li>
+  <li><strong>The failure economics.</strong> <strong>Over 40% of agentic-AI projects will be canceled by end-2027 (Gartner); only ~1 in 5 (~22%) firms have mature governance for autonomous agents while ~74% plan to deploy within two years (Deloitte, as reported).</strong> Ambition is outrunning the governor.</li>
+  <li><strong>The call for a legislated governor.</strong> <strong>Amodei's proposal for a 60–90 day mandatory wait before a model helps build its successor — a governor written into law, with critics noting the lab's lobbying tells a more complicated story (VentureBeat; The Decoder, as reported).</strong> Restraint is being argued as policy, not just practice.</li>
+  <li><strong>The prior rails still hold.</strong> <strong>EU AI Act high-risk regime live since 2 August 2026, standalone high-risk duties due 2 December 2027; MCP 2026-07-28 (Enterprise-Managed Authorization stable) is the tool-connection layer; the foundation discipline (own the floor, keep the larder, light a second fire) from the 22 September edition still stands (as reported).</strong> A governor sits on top of, not instead of, the year's controls.</li>
+  <li><strong>The honest caveat.</strong> <strong>Anthropic's specific figures (the ≥6-week delay, 100+ engineers, the 14-day and 60–90 day numbers) are relayed from secondary coverage; a direct fetch of the primary VentureBeat report was blocked by the compile environment's network proxy, so these should be reconciled against Anthropic's own essay before republishing.</strong> Marked "as reported" throughout.</li>
+</ul></div>
+</section>
+
+<section id="quotes">
+<h2>5 · Quotes That Catch the Eye</h2>
+<blockquote style="border-color:var(--accent)"><div class="q">We Must Pace the Frontier, Part 2.</div><div class="a">— Dario Amodei, Anthropic, essay title announcing a proactive delay to its next frontier model (30 November 2026, as reported)</div></blockquote>
+<blockquote style="border-color:var(--amber)"><div class="q">The delay was not caused by a safety or security incident; the company took it proactively to hold itself to a higher safety standard.</div><div class="a">— Anthropic / Dario Amodei, on the ≥6-week pretraining delay into January 2027 (as relayed by VentureBeat; The Decoder, as reported)</div></blockquote>
+<blockquote style="border-color:var(--blue)"><div class="q">Generative-AI systems placed on the EU market before 2 August 2026 have until 2 December 2026 to add machine-readable marking to their output; new prohibitions on NCII- and CSAM-generating AI apply from the same date.</div><div class="a">— EU AI Act, Article 50(2) and the Omnibus prohibitions, as summarized by Reed Smith and Usercentrics (as reported)</div></blockquote>
+<blockquote><div class="q">"An engine has no sense of its own speed. The fastest builder in the valley just bolted a governor onto his own engine and asked the law to bolt one onto everyone's — on a date that falls tomorrow. Fit your own governor before the wheel tears the mill, not after."</div><div class="a">— the radar, on why holding the pace now matters as much as choosing the model</div></blockquote>
+</section>
+
+<section id="numbers">
+<h2>6 · Numbers to Quote in a Meeting</h2>
+<table>
+<tr><th>Metric</th><th>Value</th><th>Source</th></tr>
+<tr><td>The builder's own governor</td><td><span class="v">Anthropic (30 Nov 2026): delaying its next frontier model's pretraining by at least 6 weeks, into January 2027 — proactive, not a response to any incident</span></td><td>VentureBeat; The Decoder; Yahoo Tech, as reported</td></tr>
+<tr><td>Staff moved to safety</td><td><span class="v">More than 100 capability engineers reassigned to safety and weight-security work</span></td><td>The Decoder; VentureBeat, as reported</td></tr>
+<tr><td>The internal limiter</td><td><span class="v">A 14-day rule: no capabilities-research use of a newly trained frontier-advancing model for 14 days after training (extendable)</span></td><td>VentureBeat, as reported</td></tr>
+<tr><td>The proposed legal governor</td><td><span class="v">Amodei's call for a legislated 60–90 day wait before a powerful model is used to help build its successor</span></td><td>VentureBeat; The Decoder, as reported</td></tr>
+<tr><td>The magistrate's governor</td><td><span class="v">2 December 2026 (tomorrow): legacy generative AI must add machine-readable marking to its output (EU AI Act Art. 50(2)); new NCII/CSAM-generation prohibitions take effect; ~190 orgs signed the voluntary labelling code</span></td><td>Reed Smith; Usercentrics; Cooley; Goodwin, as reported</td></tr>
+<tr><td>The failure economics</td><td><span class="v">Over 40% of agentic-AI projects will be canceled by end-2027 (Gartner); only ~1 in 5 (~22%) firms have mature governance for autonomous agents while ~74% plan to deploy within two years (Deloitte)</span></td><td>Gartner; Deloitte, as reported</td></tr>
+<tr><td>The clock ahead</td><td><span class="v">EU AI Act: high-risk regime live since 2 August 2026; standalone high-risk duties due 2 December 2027</span></td><td>European Commission / EU AI Act, as reported</td></tr>
+</table>
+</section>
+
+<section id="sowhat">
+<h2>7 · So What — Three Moves for the Next 30 Days</h2>
+<div class="card so"><ol class="moves">
+  <li><strong>Fit your own governor — set a deliberate deployment pace you control, with a hold you have tested.</strong> The fastest builder just slowed itself on purpose (Anthropic, 30 Nov: a ≥6-week delay, proactive, no incident), and the failure economics are stark (&gt;40% of agentic projects canceled by 2027; only ~1 in 5 firms with mature agent governance). <strong>This month, pick your top few AI-dependent workflows and put a real governor on model and capability rollout — version pinning, a canary stage, and a hold/kill you actually exercise under load — so nothing auto-propagates into production faster than you can validate it.</strong> Report one number to the board: the share of production AI workloads that sit behind a deliberate, tested deployment cadence versus those that take vendor releases unthrottled.</li>
+  <li><strong>Stamp your output — make what your AI produces carry machine-readable provenance, before tomorrow's deadline.</strong> The marking duty is live 2 December and provenance is the one control the regulator now checks directly. <strong>This month, inventory everything your AI generates for customers or the public, confirm it carries machine-readable marking and a reconstructable record of origin, and verify your tooling can prevent — not merely discourage — any now-prohibited class of output.</strong> Report the share of public-facing AI output that is marked by design, and the date each gap closes.</li>
+  <li><strong>Keep the magistrate's calendar on your wall — pace to the clock, not to the hype.</strong> Marking and prohibitions are live tomorrow; standalone high-risk duties land 2 December 2027. <strong>This month, map every material AI use to the EU AI Act timeline, assign an owner and a due date to each obligation, and set your rollout pace to meet them with margin rather than at the wire.</strong> Report a dated compliance-and-cadence map to the board. <strong>The engine is the model with no sense of its own speed; the governor is the limiter you fit before the wheel tears the mill; the stamp is the mark the law now reads; the ground is the foundation you keep yours; the purse funds the servant; the two harvests sends it to reap; the second wage asks whose bread it eats; the surety puts your name on the bond; the steward keeps one office; the livery names every hand; and the gate, passport, census, inspector, keyring, locksmith, tide table, provenance, errand, bell, locusts and looking-glass are the controls you fitted all year — and the governor is why, now that the fastest builder and the law have both bolted a limiter onto the engine in the same week, you must bolt your own: hold the pace, stamp the output, keep the calendar, so the finest engine you ever built turns the wheel that grinds your flour instead of the one that tears your mill.</strong></li>
+</ol></div>
+</section>
+
+<footer>
+<p><strong>Sources:</strong> The signal — Anthropic / Dario Amodei (30 Nov 2026), "We Must Pace the Frontier, Part 2": a ≥6-week delay to pretraining its next frontier model into January 2027, stressed as proactive and not a response to any incident; 100+ capability engineers moved to safety and weight-security work; a 14-day rule against capabilities use of a newly trained frontier-advancing model; a call for a legislated 60–90 day wait before a model helps build its successor (VentureBeat; The Decoder; Yahoo Tech) · The collision — EU AI Act, Article 50(2) marking deadline due 2 December 2026 (legacy generative AI placed on the EU market before 2 August 2026 must add machine-readable marking to its output), new prohibitions on NCII- and CSAM-generating AI effective the same date, ~190 orgs signed the Commission's voluntary labelling Code of Practice (Reed Smith; Usercentrics; Cooley; Goodwin; European Commission) · The failure economics — over 40% of agentic-AI projects canceled by end-2027 (Gartner); only ~1 in 5 firms with mature agent governance while ~74% plan to deploy within two years (Deloitte, State of AI in the Enterprise 2026) · The prior rails — EU AI Act (high-risk regime live since 2 August 2026; standalone high-risk duties due 2 December 2027), MCP 2026-07-28 (EMA stable), the foundation discipline from the 22 September edition. The "governor" framing — that speed is a control surface of its own; that an engine has no sense of its own speed; and that a house must fit its own governor, stamp its output and keep the magistrate's calendar — is expressly the radar's reading. Figures are relayed from vendor and regulatory announcements and secondary coverage by the named outlets, surfaced via web search, and are marked "as reported"; a direct fetch of the primary VentureBeat report on the Anthropic delay was blocked by the compile environment's network egress proxy, so Anthropic's specific figures should be reconciled against its own essay and the primary publications before republishing. Full links in <a href="sources.md">sources.md</a>.</p>
+<p>AI Tech Radar · generated 1 December 2026 · <a href="../index.html">← all editions</a> · <a href="../ask/index.html">Ask the Radar</a> · <a href="../ledger/index.html">Prediction Ledger</a> · <a href="../feed.xml">RSS feed</a></p>
+</footer>
+</div>
+
+<div id="tts" class="tts" hidden>
+  <button id="tts-toggle" class="tts-btn" aria-label="Play / pause">▶</button>
+  <button id="tts-stop" class="tts-btn" aria-label="Stop">■</button>
+  <div class="tts-info"><span class="s" id="tts-status">Listen</span><span class="n" id="tts-now"></span></div>
+  <label class="tts-rate">speed
+    <select id="tts-rate">
+      <option value="0.9">0.9×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.15">1.15×</option>
+      <option value="1.3">1.3×</option>
+      <option value="1.5">1.5×</option>
+    </select>
+  </label>
+</div>
+
+<script>
+(function(){
+  var synth = window.speechSynthesis;
+  var launch = document.getElementById('tts-launch');
+  var bar = document.getElementById('tts');
+  if(!synth || typeof SpeechSynthesisUtterance === 'undefined'){
+    if(launch){ launch.textContent = '🔇 Read-aloud not supported here'; launch.disabled = true; }
+    return;
+  }
+  var toggle = document.getElementById('tts-toggle');
+  var stopBtn = document.getElementById('tts-stop');
+  var rateSel = document.getElementById('tts-rate');
+  var statusEl = document.getElementById('tts-status');
+  var nowEl = document.getElementById('tts-now');
+
+  var queue = [], idx = 0, playing = false, paused = false, keepAlive = null, voice = null;
+
+  function pickVoice(){
+    var vs = synth.getVoices() || [];
+    voice = vs.find(function(v){return /en[-_]US/i.test(v.lang) && /samantha|female|google us english/i.test(v.name);})
+         || vs.find(function(v){return /^en/i.test(v.lang);}) || vs[0] || null;
+  }
+  pickVoice();
+  if(typeof synth.onvoiceschanged !== 'undefined'){ synth.onvoiceschanged = pickVoice; }
+
+  function clean(t){
+    return t.replace(/\s+/g,' ').replace(/[·•]/g,', ').replace(/[—–]/g,', ')
+            .replace(/→/g,' to ').replace(/×/g,' times').replace(/&/g,' and ').trim();
+  }
+  function pushItem(el, text){
+    if(text.length > 220){
+      (text.match(/[^.!?]+[.!?]*/g) || [text]).forEach(function(p){ var s=p.trim(); if(s) queue.push({el:el,text:s}); });
+    } else { queue.push({el:el, text:text}); }
+  }
+  function build(){
+    queue = [];
+    var sel = 'header.top h1, header.top .lede, section > h2, section h3, .card p, .card li, .num > div:nth-child(2), .sector .t, .sector li, blockquote .q, section table';
+    document.querySelectorAll(sel).forEach(function(node){
+      if(node.closest('#tts')) return;
+      if(node.tagName === 'TABLE'){
+        node.querySelectorAll('tr').forEach(function(tr,i){
+          if(i===0) return;
+          var cells = Array.prototype.map.call(tr.children, function(td){return td.textContent.trim();});
+          var t = clean(cells.join(', ')); if(t) pushItem(tr, t);
+        });
+      } else { var t = clean(node.textContent); if(t) pushItem(node, t); }
+    });
+  }
+  function highlight(el){
+    var prev = document.querySelector('.tts-reading'); if(prev) prev.classList.remove('tts-reading');
+    if(el){ el.classList.add('tts-reading');
+      var r = el.getBoundingClientRect();
+      if(r.top < 70 || r.bottom > window.innerHeight - 90){ el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }
+  }
+  function speakCurrent(){
+    if(idx >= queue.length){ stop(); return; }
+    var item = queue[idx];
+    highlight(item.el);
+    nowEl.textContent = item.text.length > 70 ? item.text.slice(0,67)+'…' : item.text;
+    var u = new SpeechSynthesisUtterance(item.text);
+    if(voice) u.voice = voice;
+    u.rate = parseFloat(rateSel.value) || 1;
+    u.onend = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    u.onerror = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    synth.speak(u);
+  }
+  function armKeepAlive(){ if(keepAlive) clearInterval(keepAlive); keepAlive = setInterval(function(){ if(playing && !paused){ synth.resume(); } }, 9000); }
+  function start(){
+    if(!queue.length) build();
+    synth.cancel(); idx = 0; playing = true; paused = false;
+    bar.hidden = false; toggle.textContent = '⏸'; statusEl.textContent = 'Playing';
+    armKeepAlive(); speakCurrent();
+  }
+  function pause(){ paused = true; synth.pause(); toggle.textContent = '▶'; statusEl.textContent = 'Paused'; }
+  function resume(){ paused = false; synth.resume(); toggle.textContent = '⏸'; statusEl.textContent = 'Playing'; }
+  function stop(){ playing = false; paused = false; synth.cancel(); toggle.textContent = '▶'; statusEl.textContent = 'Listen'; nowEl.textContent = ''; highlight(null); idx = 0; if(keepAlive){ clearInterval(keepAlive); keepAlive = null; } }
+
+  launch.addEventListener('click', start);
+  toggle.addEventListener('click', function(){
+    if(paused){ resume(); } else if(playing){ pause(); } else { start(); }
+  });
+  stopBtn.addEventListener('click', stop);
+  window.addEventListener('beforeunload', function(){ synth.cancel(); });
+})();
+</script>
+<script>/*themejs*/(function(){var b=document.getElementById("theme-toggle");if(!b)return;function ic(){b.textContent=document.documentElement.getAttribute("data-theme")==="light"?"☀️":"🌙";}ic();b.addEventListener("click",function(){var light=document.documentElement.getAttribute("data-theme")==="light";if(light){document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("radar-theme","dark");}catch(e){}}else{document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("radar-theme","light");}catch(e){}}ic();});})();</script>
+<!-- analytics: GoatCounter (privacy-friendly, no-signup pageview counting) -->
+<script data-goatcounter="https://ai-radar.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
