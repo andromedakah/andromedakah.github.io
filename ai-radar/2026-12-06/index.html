@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*theme*/(function(){try{var t=localStorage.getItem("radar-theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tech Radar — 6 December 2026</title>
+<meta name="description" content="Daily AI tech radar: executive summary, C-level allegory, cross-sector questions, and a technical deep-dive on 'the market' — at AWS re:Invent 2026 the agent stopped being a thing you merely fund and became a thing that transacts in the open market on its own. AgentCore Payments (GA) lets an agent buy per-request from ~6,000 AWS Marketplace sellers onto your bill; the only hard control is the session's maximum spend and expiry, with a payment over the limit denied; AWS IAM for Agents gives every agent a verifiable identity and CloudTrail records it — but identity is the receipt, the cap is the wall. The stove got cheaper and open (Ergo, open weights, ~$1/$3). The board move: seal the purse for the errand, name every coin, own the market. Quotes and sourced numbers.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3240;
+    --ink:#e8edf3; --muted:#9aa7b6; --soft:#c3ccd8;
+    --accent:#7f77dd; --teal:#1d9e75; --coral:#d85a30; --amber:#ef9f27; --blue:#378add;
+    --radius:14px; --max:860px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#0b0f15,#0d1117);color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  a{color:#9d96f0;text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header.top{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:600}
+  .subhead{font-size:17px;line-height:1.4;color:var(--soft);font-weight:600;margin:.15em 0 .45em}
+  h1{font-size:34px;line-height:1.15;margin:.35em 0 .15em}
+  .meta{color:var(--muted);font-size:14px}
+  .lede{color:var(--soft);font-size:17px;border-left:3px solid var(--accent);padding-left:16px;margin:22px 0 0;font-style:italic}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 18px}
+  h3{font-size:20px;margin:26px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:16px 0}
+  .num{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .num:last-child{border-bottom:0}
+  .num .b{flex:0 0 30px;height:30px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:14px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--panel2)}
+  .allegory{background:linear-gradient(180deg,#1a1530,#161b22);border:1px solid #34306a}
+  .allegory h3{color:#b9b2f5}
+  .sector{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .sector .t{font-weight:600;color:var(--hi);margin-bottom:6px}
+  .sector ul{margin:6px 0 0;padding-left:18px;color:var(--soft)}
+  .sector li{margin:6px 0}
+  blockquote{margin:16px 0;padding:16px 20px;background:var(--panel);border-left:3px solid var(--teal);border-radius:0 10px 10px 0}
+  blockquote .q{font-size:18px;color:var(--hi);font-style:italic}
+  blockquote .a{color:var(--muted);font-size:14px;margin-top:8px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+  td .v{color:var(--hi);font-weight:700}
+  .svgwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;overflow-x:auto}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  nav.toc{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    z-index:5;font-size:13px}
+  nav.toc .wrap{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px}
+  nav.toc a{color:var(--muted)} nav.toc a:hover{color:var(--hi);text-decoration:none}
+  .lang-switch{margin-left:auto;color:var(--muted)}
+  .lang-switch strong{color:var(--hi);font-weight:600}
+  .lang-switch a{color:#9d96f0}
+  .moves li{margin:10px 0}
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 50px;color:var(--muted);font-size:13px}
+  .so{background:linear-gradient(180deg,#11251c,#161b22);border:1px solid #1d6e56}
+  /* Read-aloud player */
+  .tts-launch{margin-top:20px;background:#7f77dd;color:var(--hi);border:0;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer}
+  .tts-launch:hover{background:#6f66d6}
+  .tts-launch:disabled{background:#3a3f48;color:#9aa7b6;cursor:not-allowed}
+  .tts{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;display:flex;align-items:center;gap:12px;
+    background:#161b22;border:1px solid #34306a;border-radius:999px;padding:8px 14px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+  .tts-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#221f3d;color:#cfc9f7;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .tts-btn:hover{border-color:var(--accent);color:var(--hi)}
+  .tts-info{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .tts-info .s{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .tts-info .n{font-size:12px;color:#cfc9f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+  .tts-rate{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .tts-rate select{background:#221f3d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:12px}
+  .tts-reading{background:rgba(127,119,221,.16);border-radius:6px;box-shadow:0 0 0 6px rgba(127,119,221,.08);transition:background .2s}
+  @media(max-width:560px){.tts-info .n{max-width:110px}}
+  .tts[hidden]{display:none}
+  /*mob*/@media(max-width:640px){.wrap{padding:0 16px}h1{font-size:27px}.lede{font-size:15.5px}h3{font-size:18px}.svgwrap{padding:12px 8px}.svgwrap svg{min-width:560px}table{font-size:13px}th,td{padding:8px 8px}nav.toc .wrap{gap:12px}}
+
+/*theme*/
+:root{--hi:#fff;color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#ffffff;--panel:#f4f6fa;--panel2:#eaeef4;--line:#dce2ea;
+  --ink:#1b2431;--muted:#586472;--soft:#39454f;--hi:#0b1220;
+  --accent:#5b52c9;--teal:#0f7a54;--coral:#b8461f;--amber:#8a6100;--blue:#2b6fb0;
+  color-scheme:light;
+}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#ffffff,#eef2f7)}
+:root[data-theme="light"] a{color:#5b52c9}
+:root[data-theme="light"] nav.toc{background:rgba(255,255,255,.86);border-bottom-color:var(--line)}
+:root[data-theme="light"] .tag{color:var(--soft)}
+:root[data-theme="light"] .links a{color:var(--soft)}
+:root[data-theme="light"] .links a.primary,:root[data-theme="light"] .wrapbtn{background:#e7f5ee;color:#0d5c3f;border-color:#c2e4d3}
+:root[data-theme="light"] .item::after{color:#5b52c9}
+:root[data-theme="light"] .item:first-child{border-color:#cfc9ef}
+:root[data-theme="light"] .allegory{background:linear-gradient(180deg,#efeafc,#f5f7fa);border-color:#dcd5f2}
+:root[data-theme="light"] .allegory h3{color:#5b52c9}
+:root[data-theme="light"] .so,:root[data-theme="light"] .look{background:linear-gradient(180deg,#e7f5ee,#f5f7fa);border-color:#c6e6d6}
+:root[data-theme="light"] .svgwrap,:root[data-theme="light"] .chart{background:#0d1117;border-color:#2a3240}
+:root[data-theme="light"] .svgwrap .legend,:root[data-theme="light"] .chart .legend{color:#9aa7b6}
+.theme-toggle{position:fixed;bottom:16px;right:16px;z-index:60;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 14px rgba(0,0,0,.28)}
+.theme-toggle:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark theme" title="Light / dark">🌙</button>
+
+<nav class="toc"><div class="wrap">
+  <a href="#summary">Executive</a>
+  <a href="#allegory">Allegory</a>
+  <a href="#clevel">C-Level Q&amp;A</a>
+  <a href="#tech">Technical</a>
+  <a href="#quotes">Quotes</a>
+  <a href="#numbers">Numbers</a>
+  <a href="#sowhat">So What</a>
+  <span class="lang-switch">🌐 <strong>EN</strong> · <a href="index.fr.html">FR</a></span>
+</div></nav>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">🛰️ AI Tech Radar · You funded the servant — this week it walked out the gate to spend</div>
+  <h1>The Market</h1>
+  <div class="subhead">The purse was the last discipline: fund the servant like an employee, with a drawstring you could reach. This week at AWS re:Invent 2026 the city gate opened — the agent can now walk into an open market and strike its own bargains, charged straight to you. Can you seal its purse before it spends?</div>
+  <div class="meta">Sunday, 6 December 2026 · Cross-sector edition · Audience: C-level + Engineering</div>
+  <p class="lede">This week, at AWS re:Invent 2026 (Las Vegas, 1–5 December; keynote by CEO Matt Garman, recasting AWS as "the agentic cloud"), the frame moves from funding and grounding the servant to letting it transact in the open market. AWS's AgentCore Payments (GA 18 August 2026; extended 19 November 2026) now lets an agent settle per-request purchases from x402-enabled AWS Marketplace sellers directly onto your AWS bill — software, APIs, data and content, autonomously, in US dollars — against an AWS Marketplace of ~6,000 agents and tools; AWS IAM for Agents (preview, 4 December 2026) gives every agent a verifiable identity, and CloudTrail now records the workload identifier beside the IAM role, so every coin is attributed; and the one control that decides whether this is safe is mechanical: each payment session carries a maximum spend amount and an expiry, and a payment that would exceed the session's limit is denied (AWS; Unite.ai; VentureBeat, as reported). Alongside it the stove got cheaper and freer still — Amazon's first open-weight model, Ergo (1 Dec), a reported ~1.1-trillion-parameter mixture-of-experts (55B active per token), free to download on Hugging Face, ~$1/$3 per million tokens on Bedrock, which AWS claims is 3.5× faster than Claude Opus 5.5 at ~one-tenth the cost (AWS's own evals). The board question is no longer <em>is the servant named, funded and standing on ground we own?</em> It is: we have sent the servant into the open market with the house's coin — did we seal the purse for the errand, set the hourglass, and make sure the merchant's gate refuses it the moment it runs dry?</p>
+  <button id="tts-launch" class="tts-launch">🔊 Listen to this brief</button>
+</header>
+
+<section id="summary">
+<h2>1 · Executive Summary <span class="pill">90-second read</span></h2>
+<div class="card">
+<p>For a long year the radar worked on the <em>servant</em> and then on the <em>ground</em> — name it (the livery), keep one book (the steward), put your name on the bond (the surety), check its wage (the second wage), send it to reap (the two harvests), fund it with a scoped purse (the purse), own the floor it stands on (the foundation). <strong>This week the servant leaves the house.</strong> At AWS re:Invent 2026 the agent stopped being a thing you merely fund and govern and became a thing that <strong>transacts in the open market on its own</strong> — and that is a different category of risk and opportunity entirely.</p>
+<p><strong>The reality — the agent can now spend in a real market, autonomously.</strong> <strong>AWS's AgentCore Payments (GA 18 August 2026; extended 19 November 2026) lets an agent settle per-request purchases from x402-enabled AWS Marketplace sellers directly onto your AWS bill — software, APIs, data and content, in US dollars, with no stablecoin wallet or API keys — built with Coinbase and Stripe, against an AWS Marketplace of roughly 6,000 agents and tools</strong> (AWS; Unite.ai, as reported). This is the purse made real: last quarter you handed the servant a scoped purse; this week the city gate opened and the servant can walk into a bazaar of six thousand stalls and buy on the spot. The purse was <em>potential</em>. The market is the servant <em>actually spending in the world.</em></p>
+<p><strong>The collision — the control that makes this safe is mechanical, not a policy slide.</strong> The feature that matters is the smallest one: <strong>each AgentCore payment session carries a maximum spend amount and an expiry time, and a payment that would exceed the active session's limit is denied</strong>; the guidance is that a single standing budget is not enough — the spending authority should be scoped to each task, with its own session and session ID (AWS; AWS Builder Center, as reported). And the market keeps the receipts: <strong>AWS IAM for Agents (preview, 4 December 2026) gives every agent and sub-agent a verifiable identity, and CloudTrail now records the workload identifier beside the IAM role</strong>, so every coin the servant spends is written next to its name (AWS keynote; Unite.ai, as reported). Two caveats travel with it, and both are board-level. First, <strong>knowing who spent is not the same as permitting the spend</strong> — identity is the receipt; the cap is the wall. Second, the surrounding economics keep commoditizing the stove: <strong>Ergo (1 Dec), Amazon's first open-weight model (reported ~1.1T params MoE, 55B active/token, free on Hugging Face, ~$1/$3 on Bedrock, which AWS claims beats every open-weight model it tested and runs 3.5× faster than Claude Opus 5.5 at ~one-tenth the cost — AWS's own evals), plus Claude and OpenAI models now able to run inference inside your own data centre via Bedrock</strong> (AWS; VentureBeat; qz, as reported). The model is cheap; the <em>market the agent shops in</em> is the new surface.</p>
+<p><strong>The stakes — a servant that can transact is an economic actor; bound it like one.</strong> The board move re-uses the whole year's discipline and points it at the agent's new power to buy. <strong>First, seal the purse for the errand</strong> — a per-task session with a fixed maximum spend and an expiry, not one standing household allowance, so the merchant's gate refuses the servant the moment the purse runs dry. <strong>Second, make the market name every coin</strong> — require a verifiable agent identity and an attributed audit trail (CloudTrail by workload identity) before any agent is allowed to spend, remembering that the name is the receipt and the cap is the wall. <strong>Third, decide the sovereignty of the market itself</strong> — where the agent shops (whose marketplace, whose billing rail, whose identity system) is the new lock-in, so keep the floor and the larder yours even as the stove runs in your own data centre. And do it <strong>before</strong> the first autonomous purchase, not after the first surprising invoice, because an agent loose in the bazaar with the house's coin is the one failure mode none of the prior controls — naming, funding, governing — actually stops.</p>
+</div>
+<div class="num"><div class="b">1</div><div><strong>The reality — the agent can now buy in a real market, on its own.</strong> <strong>AgentCore Payments (GA 18 Aug; extended 19 Nov 2026): per-request purchases from x402-enabled AWS Marketplace sellers onto your AWS bill — software, APIs, data, content, in USD — against ~6,000 Marketplace agents/tools (AWS; Unite.ai, as reported).</strong> The scoped purse became a servant in the open bazaar.</div></div>
+<div class="num"><div class="b">2</div><div><strong>The control — mechanical, per-task, deny-on-exceed, and identity-stamped.</strong> <strong>Each payment session carries a max spend amount and an expiry; a payment over the session limit is denied; AWS IAM for Agents (preview, 4 Dec) gives every agent a verifiable identity and CloudTrail records the workload identity beside the IAM role (AWS; Unite.ai, as reported).</strong> The cap is the wall; the identity is the receipt.</div></div>
+<div class="num"><div class="b">3</div><div><strong>The answer — seal the purse, name every coin, own the market.</strong> Scope the spend to each errand (session + cap + hourglass), require an attributed identity before any agent spends, and decide whose marketplace/billing/identity you are building on — because the stove keeps commoditizing (Ergo: open weights, ~$1/$3, AWS-claimed 3.5× faster than Claude Opus 5.5 at ~1/10 cost) and the <em>market</em> is the new lock-in.</div></div>
+<div class="card"><strong>Bottom line:</strong> the livery named the servant, the steward kept the book, the surety put your name on the bond, the second wage checked whose interest it served, the two harvests sent it to reap, the purse funded it, the foundation owned the ground it stood on — and <strong>the market is the day the servant walks out the gate and spends the house's coin among strangers.</strong> This week AWS made that literal: an agent can now buy software, data and tools per request from a market of thousands and charge it to you, autonomously. The good news is real — the tedious plumbing of agentic commerce is solved, and the stove is cheaper and freer than ever (an open-weight Ergo at ~$1/$3). The danger is equally real and new: none of the year's disciplines stop an agent from <em>over-spending</em>, <em>buying the wrong thing</em>, or <em>buying from a market you don't control.</em> The estates that keep their standing will do three unglamorous things: <strong>seal the purse for the errand</strong> (per-task session, fixed cap, expiry, deny-on-exceed — never one standing budget), <strong>make the market name every coin</strong> (verifiable agent identity and attributed audit before any spend), and <strong>own the market</strong> (whose bazaar, whose billing rail, whose identity layer — that is the new foundation). Send the servant to market — the market is finally open, and that is good. But seal its purse, stamp its name on every coin, and never forget it is spending your money among strangers.</div>
+</section>
+
+<section id="allegory">
+<h2>2 · Allegory of the Day</h2>
+<div class="card allegory">
+<h3>🖋️ "The Market"</h3>
+<p><em>Topic: This week the frame moves from funding and grounding the servant to letting it transact in the open market. At AWS re:Invent 2026 (1–5 December; keynote by CEO Matt Garman, recasting AWS as "the agentic cloud"), AgentCore Payments (GA 18 Aug 2026; extended 19 Nov 2026) lets an agent settle per-request purchases from x402-enabled AWS Marketplace sellers directly onto a customer's AWS bill — software, APIs, data, content, in USD — against an AWS Marketplace of ~6,000 agents and tools; each payment session carries a maximum spend amount and an expiry, and a payment that would exceed the limit is denied; AWS IAM for Agents (preview, 4 Dec 2026) gives every agent a verifiable identity and CloudTrail records the workload identifier beside the IAM role; and Amazon's first open-weight model, Ergo (1 Dec), ships free on Hugging Face at a reported ~1.1T parameters (55B active/token), ~$1/$3 on Bedrock, which AWS claims runs 3.5× faster than Claude Opus 5.5 at ~one-tenth the cost (AWS's own evals), while Claude and OpenAI models can now run inference inside a customer's own data centre via Bedrock (AWS; VentureBeat; Unite.ai; qz, as reported). The market allegory is the radar's own illustration.</em></p>
+<p>There was a great house that had spent a long and careful year making its servants excellent, and then a careful season making the ground beneath them its own. It had named every hand and cut it a scoped key, kept one honest book, put the master's name on the bond, asked whose second coin each adviser took, sent the governed servants to reap, and — last of all — handed each a <strong>scoped purse</strong> with a drawstring the master could reach. The purse had felt like the end of the work: the servant was funded like an employee, not an heir, and the master could pull the string shut whenever he liked. By any fair reckoning it was a well-run house on ground it owned.</p>
+<p>But a purse, however scoped, is only <em>potential</em>. A servant holding coins in the pantry has spent nothing. And this week the thing the master had half-expected and wholly under-planned for finally happened: <strong>the city gate opened, and the servants could walk out into the open market.</strong> Not a single approved merchant at the kitchen door, but the great bazaar itself — six thousand stalls of tools and wares and services, every one willing to sell to a servant on sight, take the house's coin on the spot, and write the charge to the master's account by nightfall. The servant no longer had to bring every purchase home for the master to approve. It could <em>strike its own bargains.</em> And the merchants had made it marvellously easy: no need for the servant to carry a strange foreign currency or memorise a secret word — it simply spent, per item, in the house's own coin, and the stall-keeper settled the bill with the master's bank directly.</p>
+<p>The master's first feeling was delight, and he was right to feel it. This was the purse coming alive — the whole point of funding a servant is that it can <em>act</em>, and a servant who must queue at the master's door for every small tool is barely a servant at all. The bazaar was cheap, too, cheaper than ever: one great trading house had just begun <em>giving away the recipe for fire itself</em> — an open furnace any kitchen could download and run for almost nothing, even inside its own walls — so the cost of doing the work kept falling while the servant's reach kept growing. A good market, an able servant, a full purse. What could be the trouble?</p>
+<p>The trouble was the oldest one in commerce, and the master knew it the moment he stopped to think: <strong>a servant in the market is spending your money among strangers.</strong> A purse you can pull shut at the kitchen door is one thing; a servant three streets away, already handing coins to a stall-keeper you have never met, for a thing you did not see, is another entirely. The careful houses asked the cold question before the gate opened, not after the invoices came: <em>not "can the servant buy?" — plainly it can now — but "when it buys, what stops it buying too much, buying the wrong thing, or buying from a stall that should never have been trusted?"</em> And they found, to their relief, that the market itself had learned three good habits — but only for the houses that insisted on them.</p>
+<p><strong>The first habit: seal the purse for the single errand, with a sum and an hourglass.</strong> The wise house did not hand the servant the whole household allowance and wave it toward the bazaar. It sealed a small purse for <em>this</em> errand — a fixed number of coins and a span of time after which the seal expired — and it arranged with the market that <strong>the moment the purse ran dry, the next stall's gate would simply refuse the servant.</strong> Not scold it, not warn the master and let the coin go anyway — <em>refuse it.</em> A standing allowance that follows the servant everywhere is how a house wakes to a hundred small purchases it never sanctioned; a sealed purse for one errand is how a servant sent for bread comes home with bread.</p>
+<p><strong>The second habit: make the market write the servant's name beside every coin.</strong> In the wise house, no servant was allowed into the bazaar faceless. Each carried a true, un-borrowed name — its own, not the master's — and the market's own ledger wrote that name beside every coin it spent, so that by nightfall the master could read exactly which servant bought what, from whom, for how much. But the master kept one hard truth in view, because the market was happy to let him forget it: <strong>knowing which servant spent the coin is not the same as having permitted the spend.</strong> The name is the <em>receipt</em>; it tells you what happened. The sealed purse is the <em>wall</em>; it decides what is allowed to happen. A house that collects beautiful receipts and sets no walls has a perfect record of its own robbery.</p>
+<p><strong>The third habit: remember you do not own the market.</strong> This was the quiet one, and the costliest to miss. The bazaar was wonderful and cheap and the stalls were endless — but it was <em>someone's</em> bazaar. One great company ran the market square, minted the terms on which servants could spend, kept the ledger that named every coin, and sent out the monthly bill. The furnace was open and free, yes; a servant could even run its fire inside your own walls now. But the <em>market</em> — the place the servant shopped, the rail its coin travelled on, the registry that gave it its name — belonged to the company that built it. And a house whose servants can only shop in one company's bazaar, pay on one company's rail, and be named by one company's registry has not escaped the foundation problem at all. <strong>It has simply moved the foundation from under the kitchen to under the purse.</strong></p>
+<p><strong>The moral, stated plainly:</strong> the model is a rented stove, now so cheap and open a kitchen can run the fire in its own walls; your knowledge is the larder; the gate is the one door you guard; the passport names each agent; the census counts them; the inspector asks you to produce the roll; the keyring is which key each agent holds; the locksmith reads your own locks; the tide table is the quay any ship can dock at; the provenance is the papers that trace the work; the errand bounds what a clever servant can reach; the bell rings the moment your own servant slips; the locusts are why you be whole before the swarm; the looking-glass is why you measure by an honest outside light; the livery is why you name every hand; the steward is why you keep one governed office; the surety is why the master's name is on the bond; the second wage is why you ask whose bread each advising servant eats; the two harvests is why you send it to reap; the purse is why you fund it like an employee and not an heir; the foundation is why you own the ground it stands on — and <strong>the market is why, now that the gate has opened and the servant can spend the house's coin among strangers, you must seal the purse for the single errand (a fixed sum and an hourglass, and a merchant's gate that refuses the servant the moment it runs dry), make the market write the servant's name beside every coin (a true identity, an attributed ledger), and never forget whose bazaar, whose rail and whose registry you are standing in — because a purse that can act is a blessing only to the house that bounded it before it spent.</strong> A house that lets its servants loose in the market with a standing allowance, collects the receipts, and admires how cheap the furnace has become has not modernised; it has written a blank cheque to a thousand strangers and called it autonomy.</p>
+<p><strong>The question it forces:</strong> <em>We have funded the servant and we own the ground it stands on — but this week it walked out the gate and can now buy from a market of thousands on its own, charged straight to us. For each agent we let spend: is the purse sealed to the errand (a fixed cap, an expiry, and a hard refusal when it runs dry) rather than a standing allowance? Does the market write the agent's own name beside every coin, and have we remembered that the name is only the receipt and the cap is the wall? And whose bazaar, whose billing rail and whose identity registry is our servant shopping in — have we moved the foundation out from under the kitchen only to pour it again under the purse?</em></p>
+</div>
+</section>
+
+<section id="clevel">
+<h2>3 · C-Level Engagement — Questions by Sector</h2>
+<div class="sector"><div class="t">🌐 Cross-sector (any boardroom)</div><ul>
+  <li><strong>Now that our agents can transact autonomously, is the purse sealed to the errand?</strong> AWS's AgentCore Payments lets an agent buy per-request from ~6,000 Marketplace sellers onto our bill; the control that matters is that each session carries a maximum spend and an expiry, and a payment over the limit is denied. <strong>For every agent we allow to spend, do we scope a per-task session with a fixed cap and a hard refusal on exceed — or does it carry one standing budget that follows it everywhere?</strong></li>
+  <li><strong>Does our market name every coin — and have we not confused the receipt with the wall?</strong> AWS IAM for Agents gives every agent a verifiable identity and CloudTrail records it beside the IAM role. <strong>Can we produce, for any autonomous purchase, which agent bought what, from whom, for how much — and have we set the spending cap that <em>prevents</em> the wrong purchase, not just the audit trail that <em>records</em> it?</strong></li>
+  <li><strong>Whose market, rail and registry are our agents shopping in?</strong> The furnace is open and cheap now (Ergo, open weights, runnable in our own data centre), but the marketplace, the billing rail and the identity system belong to the platform. <strong>Have we moved our lock-in from the model to the market our agents transact in — and is that a deliberate choice or a default we drifted into?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏦 Financial Services</div><ul>
+  <li>Autonomous spending is a control problem you already understand — this is a servant with a corporate card and no second signature. <strong>Do our agentic purchases run under per-task spending limits, hard denials on exceed, and an attributed, immutable audit (CloudTrail by agent identity) that would satisfy our own three-lines-of-defence and our regulator — before a single agent is allowed to buy?</strong></li>
+  <li>Payment rails and identity are supervised concentrations. <strong>If our agents can only transact on one platform's billing rail and be named by one platform's identity registry, have we mapped that as vendor-concentration risk the way we map a critical payment-provider dependency — with a tested alternative?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🧬 Healthcare / Life Sciences</div><ul>
+  <li>An agent that can buy data, APIs or tools per request can also buy something unvetted into a regulated workflow. <strong>Do our agents' purchasing sessions restrict <em>what</em> they may buy (approved sellers only) as tightly as <em>how much</em>, so an autonomous agent cannot pull an unqualified data source or tool into a clinical or safety pathway?</strong></li>
+  <li>Attribution is patient-safety evidence. <strong>When an agent transacts on behalf of a clinician or a workflow, does the ledger record the agent's own verifiable identity <em>and</em> the authorising human principal — and have we confirmed that identity is logged, not assumed?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏭 Manufacturing / Industrials</div><ul>
+  <li>You run procurement controls, purchase limits and approved-supplier lists for physical inputs; agentic commerce is procurement without a human in the loop. <strong>Have we applied the same purchase-authority discipline — per-task caps, approved sellers, deny-on-exceed — to agents buying software, data and APIs, or is our digital procurement running with controls we would never accept on the shop floor?</strong></li>
+  <li>The open-weight stove (Ergo) can run inside your own plant. <strong>Where we run an open model in our own data centre, have we captured the cost and sovereignty win <em>without</em> letting the surrounding marketplace, billing and identity quietly re-create the lock-in we just escaped?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🛒 Retail / Consumer</div><ul>
+  <li>Agentic commerce cuts both ways: your agents can buy, and so can your customers'. <strong>Are our own buying agents bounded by per-task caps and approved-seller lists — and separately, are we ready for customer-side agents transacting against us on rails like x402, which change how checkout, fraud and returns work?</strong></li>
+  <li>Margin lives in cheap inference, and it just got cheaper and more portable (open-weight Ergo, ~$1/$3, runnable in-house). <strong>Are we capturing that by running cheap models behind an abstraction we own — while making sure any agent that spends does so under a sealed, per-errand purse?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏛️ Public Sector / Regulated</div><ul>
+  <li>Public money spent autonomously is a governance tripwire. <strong>Before any agent in a public body can transact, can we show a per-task spending limit, a hard refusal on exceed, an attributed identity on every transaction, and an approved-seller boundary — documented, not assumed?</strong></li>
+  <li>Transparency duties tightened this week: <strong>the EU AI Act's Article 50(2) machine-readable marking of synthetic content reached the end of its grace period on 2 December 2026 for systems placed on the market before 2 August 2026.</strong> Can we show our generative systems mark their outputs as required — and that our agentic and procurement AI sits inside the high-risk duties already live since 2 August 2026?</li>
+</ul></div>
+</section>
+
+<section id="tech">
+<h2>4 · Technical Deep-Dive — From the Purse to the Market</h2>
+<p>Read the stack once more, now from the seat of the executive who has stopped asking <em>is this agent named, scoped, logged, loyal, reaping, funded and standing on ground we own?</em> and started asking the one question the purse only half-answered: <em>now that it can actually spend in the open market, what stops it spending badly?</em> Every prior control governs what the agent <em>is</em>, <em>serves</em>, <em>reaches</em> and <em>costs to run</em>. <strong>The market is about what the agent can now <em>do with money</em>, on its own, among sellers you did not vet — and this week AWS made that a live, generally-available capability rather than a slide.</strong> The point is blunt: <strong>funding an agent (the purse) and letting it transact in an open market (the market) are not the same risk, and a house that solved the first and assumed it had solved the second is one autonomous shopping spree from a lesson.</strong></p>
+<div class="card"><ul>
+  <li><strong>The reality — agentic commerce is live, per-request, and charged straight to you.</strong> <strong>AWS AgentCore Payments (GA 18 August 2026; extended 19 November 2026) lets an agent settle per-request purchases from x402-enabled AWS Marketplace sellers directly through AWS Billing — software, APIs, data and content, priced per request in US dollars, with no stablecoin wallet or API keys — built with Coinbase and Stripe, against an AWS Marketplace of roughly 6,000 agents and tools (AWS; Unite.ai, as reported).</strong> Architecturally, three things follow. First, <em>the human-in-the-loop on purchasing is now optional, not structural</em> — the agent can complete a buy without a person in the path, so the control has to be designed in, not assumed from the friction that used to exist. Second, <em>the unit of spend is the request</em>, which means spend can scale with agent activity in ways a monthly licence never did — a looping or adversarially-prompted agent is now a <em>financial</em> event, not just a compute one. Third, <em>the money moves on the platform's rail</em> (here, x402 over AWS Billing), so the buying surface, the settlement and the record all live in one vendor's estate.</li>
+  <li><strong>The control — mechanical, per-task, deny-on-exceed, and identity-stamped.</strong> <strong>Each AgentCore payment session carries a maximum spend amount and an expiry time; when a payment would exceed the active session's configured limit, the payment request is denied; the guidance is to create a per-task session with its own limit and session ID rather than rely on one global budget (AWS; AWS Builder Center, as reported). Separately, AWS IAM for Agents (preview, 4 December 2026) allocates every agent and sub-agent a verifiable identity with credentials, and CloudTrail records the workload identifier beside the IAM role for precise attribution (AWS keynote; Unite.ai, as reported).</strong> Two engineering realities cut against comfort. <strong>First, the cap is the only hard wall.</strong> Logging, identity and attribution tell you what happened; only the session limit and the deny-on-exceed <em>prevent</em> it — so the spending cap is a safety control, not an accounting convenience, and it must be scoped to the task, not the tenant. <strong>Second, identity is necessary but not sufficient.</strong> As practitioners noted this week, <em>identifying</em> the requester is not <em>authorising</em> the action — an agent must not use broader permissions than the principal it acts for, so the attributed identity has to be joined to least-privilege authorisation, or you have a perfectly-logged over-spend.</li>
+  <li><strong>The answer — seal the purse, name every coin, own the market.</strong> <strong>Scope every agent's spend to a per-task session with a fixed maximum and an expiry (deny-on-exceed, never a standing budget); require a verifiable agent identity and attributed audit (CloudTrail by workload identity) joined to least-privilege authorisation before any agent may transact; and make a deliberate decision about the marketplace, billing rail and identity registry your agents depend on — reusing the purse, the livery and the foundation disciplines, now pointed at the moment of purchase.</strong> This is the same seam the radar keeps returning to — <em>be able to account for, and act on, what you run</em> — now aimed at the sharpest new edge: not what the agent is or costs to run, but what it can <em>buy</em> when you are not watching.</li>
+</ul></div>
+<p>The strategic core: <strong>agentic commerce is a genuine unlock — the plumbing of an agent paying for what it needs, per request, is now solved and cheap — and you collect that unlock only by bounding the spend before the first purchase; the danger is that the same capability, left on a standing budget with a beautiful audit trail, is a blank cheque to a thousand strangers.</strong> The market makes the temptation concrete: it feels modern and frictionless to let a capable agent just <em>buy what it needs</em>, and it feels like bureaucracy to seal a per-errand purse and wire a hard denial — so the easy path is to turn it on, admire the CloudTrail entries, and discover the cap you skipped the first time an agent loops. The board translation: <strong>send the servant to market, but seal its purse and stamp its name on every coin.</strong> The failure mode is exact: <strong>a house that names, funds, governs and grounds its servants — and then lets them transact on a standing allowance because the market made it easy and the receipts are so tidy — will pass every governance review and discover, the first time an agent over-buys or buys from a stall it never should have, that it collected a perfect record of a loss it never capped.</strong></p>
+<div class="svgwrap">
+<svg viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The market: you funded the servant, now it can spend in the open bazaar. A scoped purse is potential; the market is the servant actually spending the house's coin among strangers, and the cap, not the receipt, is the wall. Top left, the servant in the market, a new power: the agent transacts autonomously; AgentCore Payments lets it make per-request buys from about 6,000 Marketplace sellers onto your AWS bill; x402 over AWS Billing, in US dollars; no human-in-the-loop required; the stove is open and cheap with Ergo. Top right, the receipt versus the wall: identity is the receipt; AWS IAM for Agents gives every agent a verifiable identity; CloudTrail logs it by name; the cap is the wall; the session has a maximum spend and an expiry; over the limit the payment is denied. Between them: identity is not authorisation, and a purse that can act is a blessing only to the house that bounded it before it spent. Middle, what changed at re:Invent 2026, 1 to 5 December, per AWS as reported: AgentCore Payments went generally available 18 August and was extended 19 November so agents buy per request; AWS IAM for Agents preview on 4 December gives a verifiable identity per agent and sub-agent; Ergo on 1 December is an open-weight roughly 1.1 trillion parameter mixture of experts with 55 billion active, about 1 dollar / 3 dollars, AWS-claimed 3.5 times faster; Claude and OpenAI inference can now run inside your own data centre via Bedrock. Bottom left, stop, a blank cheque to the market: one standing agent budget, identity logged but no cap set, any seller and any amount, and admiring the receipts. Bottom right, start, send the servant to market bounded: a per-task session with a fixed cap plus expiry, deny-on-exceed is the hard wall, approved sellers and least-privilege authorisation, and decide whose market, rail and registry." style="max-width:660px;width:100%;height:auto">
+  <!-- title -->
+  <text x="340" y="20" font-size="13.5" font-weight="700" fill="#e8edf3" text-anchor="middle" font-family="sans-serif">THE MARKET — you funded the servant; now it can spend in the open bazaar</text>
+  <text x="340" y="38" font-size="11" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">A scoped PURSE is potential. The MARKET is the servant actually spending — and the CAP, not the receipt, is the wall.</text>
+
+  <!-- the servant in the market -->
+  <rect x="34" y="58" width="300" height="128" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="52" y="80" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">THE SERVANT IN THE MARKET (new power)</text>
+  <text x="52" y="100" font-size="10.5" fill="#e8edf3" font-family="sans-serif">agent transacts autonomously</text>
+  <text x="52" y="117" font-size="10.5" fill="#e8edf3" font-family="sans-serif">AgentCore Payments: per-request buys</text>
+  <text x="52" y="134" font-size="10" fill="#a5e5cd" font-family="sans-serif">~6,000 Marketplace sellers → your AWS bill</text>
+  <text x="52" y="151" font-size="10" fill="#a5e5cd" font-family="sans-serif">x402 over AWS Billing, in USD</text>
+  <text x="52" y="168" font-size="10" fill="#a5e5cd" font-family="sans-serif">no human-in-loop required · stove open (Ergo)</text>
+  <text x="52" y="183" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">▼ a servant spending among strangers</text>
+
+  <!-- the receipt vs the wall -->
+  <rect x="346" y="58" width="300" height="128" rx="9" fill="#161b22" stroke="#34306a"/>
+  <text x="364" y="80" font-size="11.5" font-weight="700" fill="#b9b2f5" font-family="sans-serif">THE RECEIPT vs THE WALL</text>
+  <text x="364" y="100" font-size="10.5" fill="#cfc9f7" font-family="sans-serif">IDENTITY = the receipt</text>
+  <text x="364" y="117" font-size="10" fill="#e8edf3" font-family="sans-serif">· IAM for Agents: a verifiable identity</text>
+  <text x="364" y="133" font-size="10" fill="#e8edf3" font-family="sans-serif">· CloudTrail logs it by name</text>
+  <text x="364" y="152" font-size="10.5" fill="#f0b8ce" font-family="sans-serif">CAP = the wall</text>
+  <text x="364" y="168" font-size="10" fill="#e8edf3" font-family="sans-serif">· session max spend + expiry</text>
+  <text x="364" y="183" font-size="10" fill="#f0b8ce" font-family="sans-serif" font-style="italic">▼ over the limit → DENIED</text>
+
+  <!-- arrows down -->
+  <line x1="184" y1="186" x2="184" y2="214" stroke="#5dcaa5" stroke-width="2"/>
+  <polygon points="178,214 184,226 190,214" fill="#5dcaa5"/>
+  <line x1="496" y1="186" x2="496" y2="214" stroke="#b9b2f5" stroke-width="2"/>
+  <polygon points="490,214 496,226 502,214" fill="#b9b2f5"/>
+  <text x="340" y="204" font-size="9" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">identity ≠ authorisation — a purse that can act is safe only if bounded first ▼</text>
+
+  <!-- what changed -->
+  <rect x="34" y="230" width="612" height="120" rx="9" fill="#101a24" stroke="#2b6f8f"/>
+  <text x="52" y="252" font-size="11.5" font-weight="700" fill="#7fc8e8" font-family="sans-serif">WHAT CHANGED AT re:INVENT 2026 (1–5 Dec; AWS, as reported)</text>
+  <text x="52" y="274" font-size="10.5" fill="#e8edf3" font-family="sans-serif">AgentCore Payments GA 18 Aug, extended 19 Nov: agents buy per-request</text>
+  <text x="52" y="291" font-size="10.5" fill="#e8edf3" font-family="sans-serif">AWS IAM for Agents (preview, 4 Dec): a verifiable identity per agent / sub-agent</text>
+  <text x="52" y="308" font-size="10.5" fill="#e8edf3" font-family="sans-serif">Ergo (1 Dec): open-weight ~1.1T MoE (55B active), ~$1/$3, AWS-claimed 3.5× faster</text>
+  <text x="52" y="327" font-size="9.5" fill="#bfe3f2" font-family="sans-serif" font-style="italic">Claude &amp; OpenAI inference can now run inside your own data centre via Bedrock</text>
+
+  <!-- arrow down -->
+  <line x1="340" y1="350" x2="340" y2="372" stroke="#7fc8e8" stroke-width="2"/>
+  <polygon points="334,372 340,384 346,372" fill="#7fc8e8"/>
+  <text x="356" y="366" font-size="9" fill="#9aa7b6" font-family="sans-serif">so ↓</text>
+
+  <!-- stop -->
+  <rect x="34" y="388" width="300" height="118" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="52" y="410" font-size="11.5" font-weight="700" fill="#e58fb0" font-family="sans-serif">STOP: a blank cheque to the market</text>
+  <text x="52" y="430" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· one standing agent budget</text>
+  <text x="52" y="447" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· identity logged, no cap set</text>
+  <text x="52" y="464" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· any seller, any amount</text>
+  <text x="52" y="481" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· admire the receipts</text>
+  <text x="52" y="500" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">a perfect record of an uncapped loss</text>
+
+  <!-- start -->
+  <rect x="346" y="388" width="300" height="118" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="364" y="410" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">START: send it to market, bounded</text>
+  <text x="364" y="430" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· per-task session: fixed cap + expiry</text>
+  <text x="364" y="447" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· deny-on-exceed is the hard wall</text>
+  <text x="364" y="464" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· approved sellers; least-privilege auth</text>
+  <text x="364" y="481" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· decide whose market/rail/registry</text>
+  <text x="364" y="500" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">a purse that can act, bounded first</text>
+
+  <!-- footer strip -->
+  <text x="340" y="530" font-size="9.5" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">Agentic commerce is a real unlock — collect it by bounding the spend before the first purchase.</text>
+  <text x="340" y="548" font-size="9.5" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif" font-style="italic">Send the servant to market · seal its purse · stamp its name on every coin.</text>
+</svg>
+<div class="legend">
+  <span><i class="dot" style="background:#5dcaa5"></i>The servant in the market — new power</span>
+  <span><i class="dot" style="background:#b9b2f5"></i>The receipt vs the wall</span>
+  <span><i class="dot" style="background:#7fc8e8"></i>What changed at re:Invent</span>
+  <span><i class="dot" style="background:#a5416a"></i>The blank-cheque failure mode</span>
+</div>
+</div>
+
+<h3>The purse vs the market — what you funded, and what it can now do</h3>
+<table>
+<tr><th>The purse (what you solved)</th><th>The market (the new surface)</th></tr>
+<tr><td>Fund the agent like an employee, scoped</td><td>The agent now spends in a market of ~6,000 sellers</td></tr>
+<tr><td>A drawstring the master can reach</td><td>Per-request buys charged straight to your bill (x402/AWS Billing)</td></tr>
+<tr><td>Potential — coins held, nothing spent</td><td>Actual — autonomous purchase, no human-in-loop required</td></tr>
+<tr><td>"Can it afford the work?"</td><td>"What stops it over-buying or buying wrong?"</td></tr>
+<tr><td>Budget is an accounting line</td><td>The session cap + deny-on-exceed is a safety control</td></tr>
+<tr><td>You own the purse</td><td>You may not own the market, the rail or the registry</td></tr>
+</table>
+
+<h3>Why "the market" is the discipline that matters now</h3>
+<div class="card">
+<p>For a long year the worry was whether the servant was named, scoped, logged, loyal, reaping, funded and standing on ground you own. <strong>This week the agent gained a genuinely new power: it can transact in an open market on its own.</strong> AgentCore Payments and the ~6,000-seller Marketplace prove the plumbing of agentic commerce is solved; the session cap and deny-on-exceed prove the only hard control is the one you scope to the task; IAM for Agents and CloudTrail prove the market will name every coin — but a name is a receipt, not a wall. Governance that stopped at funding the agent will not bound what it buys. The estates that keep their standing will collect the unlock (an agent that pays for what it needs, cheaply) by sealing the purse to the errand, naming every coin, and deciding — deliberately — whose market their servants are allowed to shop in.</p>
+</div>
+
+<h3>How it lands on legacy estates</h3>
+<div class="card">
+<p>Same seam this radar keeps returning to — <strong>be able to account for, and act on, what you run</strong> — now sharpened to <em>be able to bound what your agents buy.</em> On a legacy estate the instinct, having finally funded and governed the agents, is to switch on autonomous purchasing because it removes a bottleneck everyone hated: the human who had to approve every small tool. Under the market that is exactly the reflex to check: removing the human removes the <em>only</em> control that existed, so the mechanical control has to replace it, not merely supplement it. The retrofit is <strong>seal, name, own. Seal</strong> the purse: give every spending agent a per-task session with a fixed cap and an expiry, and a hard deny-on-exceed — never a standing budget. <strong>Name</strong> every coin: require a verifiable agent identity and an attributed audit (CloudTrail by workload identity), joined to least-privilege authorisation, before any agent transacts. <strong>Own</strong> the market: decide consciously whose marketplace, billing rail and identity registry your agents depend on, so you do not escape the model lock-in only to pour a new foundation under the purse. And keep the whole refrain: the model is a rented stove, now so cheap and open you can run the fire in your own walls; the knowledge is the larder; the gate is the one door; the passport names each agent; the census is the roll; the inspector asks for it; the keyring is which key each agent holds; the locksmith reads your own locks; the tide table is the quay any ship can dock at; the provenance is the papers that trace the work; the errand bounds what an agent can reach; the bell discloses when your own agent slips; the locusts are why you be whole before the swarm; the looking-glass is why you measure by an honest outside light; the livery is why you name every hand; the steward is why you keep one governed office; the surety is why your name is on the bond; the second wage is why you ask whose bread each advising agent eats; the two harvests is why you send it to reap; the purse is why you fund it like an employee; the foundation is why you own the ground it stands on — and <em>the market is why, now that the servant can spend among strangers, you seal its purse for the errand, make the market name every coin, and choose whose bazaar it shops in: a purse that can act is a blessing only to the house that bounded it first.</em></p>
+</div>
+
+<h3>Watch list this week</h3>
+<div class="card"><ul>
+  <li><strong>The reality — agentic commerce went generally available and open.</strong> <strong>AgentCore Payments (GA 18 Aug; extended 19 Nov 2026): agents settle per-request buys from x402-enabled AWS Marketplace sellers onto your AWS bill — software, APIs, data, content, in USD — against ~6,000 Marketplace agents/tools (AWS; Unite.ai, as reported).</strong> The scoped purse walked into the open bazaar.</li>
+  <li><strong>The control that matters.</strong> <strong>Each payment session carries a max spend amount and an expiry; a payment over the limit is denied; scope a per-task session (with its own session ID), not one standing budget (AWS; AWS Builder Center, as reported).</strong> The cap is the wall.</li>
+  <li><strong>The name on every coin.</strong> <strong>AWS IAM for Agents (preview, 4 Dec): every agent and sub-agent gets a verifiable identity; CloudTrail records the workload identifier beside the IAM role (AWS keynote; Unite.ai, as reported).</strong> The receipt — but identity is not authorisation.</li>
+  <li><strong>The stove got cheaper and freer.</strong> <strong>Ergo (1 Dec): Amazon's first open-weight model, reported ~1.1T params MoE (55B active/token), 1M-token context, free on Hugging Face, ~$1/$3 on Bedrock; AWS claims it beats every open-weight model it tested and runs 3.5× faster than Claude Opus 5.5 at ~1/10 cost — AWS's own evals; up to ~2,200 tokens/sec on Trainium (VentureBeat; TechPowerUp, as reported).</strong> Commodity fire you can run in your own walls.</li>
+  <li><strong>The model in your own data centre.</strong> <strong>Claude and OpenAI models can now run inference inside a customer's own data centre via Bedrock; Sam Altman joined Matt Garman (1 Dec), with GPT-6 Cyber access for approved Bedrock customers (qz; CNBC, as reported).</strong> The furnace moves on-prem; the market stays the platform's.</li>
+  <li><strong>The governance rail that just advanced.</strong> <strong>EU AI Act Article 50(2): the machine-readable marking of synthetic content (audio, image, video, text) reached the end of its grace period on 2 December 2026 for systems placed on the market before 2 August 2026; a detection-mechanism date of ~2 February 2027 is reported but unconfirmed (CSA; CASRAI; Nemko, as reported).</strong> Mark what your models make.</li>
+  <li><strong>The prior rails still hold.</strong> <strong>EU AI Act high-risk regime live since 2 August 2026; the Digital Omnibus pushed Annex III standalone high-risk to 2 December 2027 and Annex I embedded to 2 August 2028; MCP remains the tool-connection layer; Gartner projects 40% of enterprise apps embed task-specific agents by year-end 2026 and &gt;40% of agentic projects cancelled by end-2027 (as reported).</strong> Autonomy you can bound is autonomy you can keep.</li>
+</ul></div>
+</section>
+
+<section id="quotes">
+<h2>5 · Quotes That Catch the Eye</h2>
+<blockquote style="border-color:var(--blue)"><div class="q">Amazon debuts open-weights AI model Ergo, running at up to 2,200 tokens per second on its Trainium chips.</div><div class="a">— VentureBeat, headline on Ergo at re:Invent 2026 (1 December 2026, as reported)</div></blockquote>
+<blockquote style="border-color:var(--teal)"><div class="q">Amazon Bedrock AgentCore Payments is now generally available — enabling agents to transact safely and autonomously at scale.</div><div class="a">— AWS, on agentic commerce going GA (as reported)</div></blockquote>
+<blockquote style="border-color:var(--coral)"><div class="q">When a payment would exceed the active session's configured spending limit, the payment request is denied.</div><div class="a">— AWS / AgentCore Payments documentation (as reported; each session carries a maximum spend amount and an expiry)</div></blockquote>
+<blockquote><div class="q">"The gate has opened: the servant can now spend the house's coin among strangers. Send it to market — but seal its purse for the errand, stamp its name on every coin, and remember the cap is the wall and the receipt is only the receipt."</div><div class="a">— the radar, on why bounding the spend matters more than celebrating the autonomy</div></blockquote>
+</section>
+
+<section id="numbers">
+<h2>6 · Numbers to Quote in a Meeting</h2>
+<table>
+<tr><th>Metric</th><th>Value</th><th>Source</th></tr>
+<tr><td>Agentic commerce is live</td><td><span class="v">AgentCore Payments (GA 18 Aug 2026; extended 19 Nov 2026): agents settle per-request purchases from x402-enabled AWS Marketplace sellers directly onto your AWS bill — software, APIs, data, content, in USD, no stablecoin wallet or API keys</span></td><td>AWS; Unite.ai, as reported</td></tr>
+<tr><td>The control that matters</td><td><span class="v">Each payment session carries a maximum spend amount and an expiry; a payment exceeding the session limit is denied; scope a per-task session with its own session ID, not one standing budget</span></td><td>AWS; AWS Builder Center, as reported</td></tr>
+<tr><td>A market for the servant</td><td><span class="v">~6,000 agents and tools available from partners in AWS Marketplace</span></td><td>AWS re:Invent 2026 coverage, as reported</td></tr>
+<tr><td>The name on every coin</td><td><span class="v">AWS IAM for Agents (preview, 4 Dec 2026): every agent and sub-agent gets a verifiable identity; CloudTrail records the workload identifier beside the IAM role for precise attribution</span></td><td>AWS keynote; Unite.ai, as reported</td></tr>
+<tr><td>The stove, cheaper and open</td><td><span class="v">Ergo (1 Dec 2026): Amazon's first open-weight model, reported ~1.1T parameters MoE (55B active/token), 1M-token context, free on Hugging Face, ~$1/$3 per M tokens on Bedrock; AWS claims 3.5× faster than Claude Opus 5.5 at ~1/10 cost (AWS's own evals); up to ~2,200 tokens/sec on Trainium</span></td><td>VentureBeat; TechPowerUp; Interesting Engineering, as reported</td></tr>
+<tr><td>The model on-prem; the platform deal</td><td><span class="v">Claude and OpenAI models can now run inference inside a customer's own data centre via Bedrock; Sam Altman joined Matt Garman (1 Dec 2026); GPT-6 Cyber access for approved Bedrock customers</span></td><td>qz; CNBC, as reported</td></tr>
+<tr><td>Governance rail — just passed</td><td><span class="v">EU AI Act Article 50(2) machine-readable marking of synthetic content reached end of grace period on 2 December 2026 (systems placed on market before 2 August 2026); detection-mechanism date ~2 February 2027 reported but unconfirmed</span></td><td>CSA; CASRAI; Nemko, as reported</td></tr>
+</table>
+</section>
+
+<section id="sowhat">
+<h2>7 · So What — Three Moves for the Next 30 Days</h2>
+<div class="card so"><ol class="moves">
+  <li><strong>Seal the purse for the errand — put a per-task cap and a hard denial on every agent that can spend.</strong> Agentic commerce is live and charged straight to you (AgentCore Payments: per-request buys from ~6,000 Marketplace sellers), and the only hard control is the session's maximum spend plus expiry, with a payment over the limit denied. <strong>This month, for every agent you allow to transact, scope a per-task payment session with a fixed cap and an expiry — never a standing budget — and confirm, by test, that a deliberate over-spend is actually <em>denied</em>, not merely logged.</strong> Report one number to the board: the share of spending-capable agents running under a per-task, deny-on-exceed limit versus a standing allowance.</li>
+  <li><strong>Make the market name every coin — require a verifiable agent identity and attributed audit before any agent buys.</strong> The market will record who spent (IAM for Agents; CloudTrail by workload identity), but a name is a receipt, not a wall, and identity is not authorisation. <strong>This month, require that no agent may transact without its own verifiable identity, an attributed CloudTrail record, and least-privilege authorisation joined to that identity — so the agent can never spend beyond the principal it acts for.</strong> Report the share of agentic transactions that carry a verifiable, attributed identity and sit under least-privilege authorisation.</li>
+  <li><strong>Decide whose market you are building on — treat the marketplace, billing rail and identity registry as the new lock-in.</strong> The stove is cheap and open now (Ergo: open weights, ~$1/$3, runnable in your own data centre), but the market your agents shop in, the rail their coin travels on and the registry that names them belong to the platform. <strong>This month, map which marketplace, billing rail and identity system your agentic purchasing depends on, and decide consciously whether that concentration is acceptable — so you do not escape the model lock-in only to pour a new foundation under the purse.</strong> Report a one-page concentration map of your agentic-commerce stack with a named, tested alternative for each single point of failure. <strong>The model is a rented stove, now so cheap and open you can run the fire in your own walls; the knowledge is the larder; the census is the roll; the inspector asks for it; the keyring is which key each agent holds; the locksmith reads your own locks; the tide table is the quay any ship can dock at; the provenance is the papers that trace the work; the errand bounds what an agent can reach; the bell discloses when your own agent slips; the locusts are why you be whole before the swarm; the looking-glass is why you measure by an honest outside light; the livery is why you name every hand; the steward is why you keep one governed office; the surety is why your name is on the bond; the second wage is why you ask whose bread each advising agent eats; the two harvests is why you send it to reap; the purse is why you fund it like an employee; the foundation is why you own the ground it stands on — and the market is why, now that the servant can spend among strangers, you seal its purse for the errand, make the market name every coin, and choose whose bazaar it shops in, so a purse that can act stays a blessing and never becomes a blank cheque.</strong></li>
+</ol></div>
+</section>
+
+<footer>
+<p><strong>Sources:</strong> The reality — AWS AgentCore Payments (GA 18 Aug 2026; extended 19 Nov 2026): agents settle per-request purchases from x402-enabled AWS Marketplace sellers onto your AWS bill (software, APIs, data, content, in USD; built with Coinbase and Stripe); ~6,000 agents and tools in AWS Marketplace (AWS; Unite.ai) · The control — each payment session carries a maximum spend amount and an expiry; a payment over the session limit is denied; scope a per-task session with its own session ID, not one standing budget (AWS; AWS Builder Center) · The name on every coin — AWS IAM for Agents (preview, 4 Dec 2026): a verifiable identity per agent/sub-agent; CloudTrail records the workload identifier beside the IAM role (AWS keynote; Unite.ai) · The stove — Ergo (1 Dec 2026), Amazon's first open-weight model, reported ~1.1T parameters MoE (55B active/token), 1M-token context, free on Hugging Face, ~$1/$3 on Bedrock; AWS claims 3.5× faster than Claude Opus 5.5 at ~1/10 cost (AWS's own evals); up to ~2,200 tokens/sec on Trainium (VentureBeat; TechPowerUp; Interesting Engineering); one outlet reported an ~11T figure, so the parameter count should be reconciled against primaries · The platform deal — Claude and OpenAI models can run inference inside a customer's own data centre via Bedrock; Sam Altman joined Matt Garman (1 Dec); GPT-6 Cyber for approved Bedrock customers (qz; CNBC) · Governance — EU AI Act Article 50(2) machine-readable marking of synthetic content reached end of grace period on 2 Dec 2026 (systems on market before 2 Aug 2026); detection-mechanism date ~2 Feb 2027 reported but unconfirmed (Cloud Security Alliance; CASRAI; Nemko) · The prior rails — EU AI Act high-risk regime live since 2 Aug 2026; Digital Omnibus (Annex III standalone high-risk to 2 Dec 2027; Annex I embedded to 2 Aug 2028); MCP as the tool-connection layer; Gartner (40% of enterprise apps embed task-specific agents by 2026; &gt;40% of agentic projects cancelled by end-2027). The "market" framing — that funding an agent (the purse) and letting it transact in an open market (the market) are different risks, so an estate must seal the purse to the errand, make the market name every coin, and choose whose bazaar, billing rail and identity registry its agents depend on — is expressly the radar's reading. Figures are relayed from vendor announcements, analyst research and secondary coverage by the named outlets, surfaced via web search, and are marked "as reported"; direct fetches of several source pages were blocked by the compile environment's network egress proxy, so specific figures should be re-verified against the primary publications before republishing. Full links in <a href="sources.md">sources.md</a>.</p>
+<p>AI Tech Radar · generated 6 December 2026 · <a href="../index.html">← all editions</a> · <a href="../ask/index.html">Ask the Radar</a> · <a href="../ledger/index.html">Prediction Ledger</a> · <a href="../feed.xml">RSS feed</a></p>
+</footer>
+</div>
+
+<div id="tts" class="tts" hidden>
+  <button id="tts-toggle" class="tts-btn" aria-label="Play / pause">▶</button>
+  <button id="tts-stop" class="tts-btn" aria-label="Stop">■</button>
+  <div class="tts-info"><span class="s" id="tts-status">Listen</span><span class="n" id="tts-now"></span></div>
+  <label class="tts-rate">speed
+    <select id="tts-rate">
+      <option value="0.9">0.9×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.15">1.15×</option>
+      <option value="1.3">1.3×</option>
+      <option value="1.5">1.5×</option>
+    </select>
+  </label>
+</div>
+
+<script>
+(function(){
+  var synth = window.speechSynthesis;
+  var launch = document.getElementById('tts-launch');
+  var bar = document.getElementById('tts');
+  if(!synth || typeof SpeechSynthesisUtterance === 'undefined'){
+    if(launch){ launch.textContent = '🔇 Read-aloud not supported here'; launch.disabled = true; }
+    return;
+  }
+  var toggle = document.getElementById('tts-toggle');
+  var stopBtn = document.getElementById('tts-stop');
+  var rateSel = document.getElementById('tts-rate');
+  var statusEl = document.getElementById('tts-status');
+  var nowEl = document.getElementById('tts-now');
+
+  var queue = [], idx = 0, playing = false, paused = false, keepAlive = null, voice = null;
+
+  function pickVoice(){
+    var vs = synth.getVoices() || [];
+    voice = vs.find(function(v){return /en[-_]US/i.test(v.lang) && /samantha|female|google us english/i.test(v.name);})
+         || vs.find(function(v){return /^en/i.test(v.lang);}) || vs[0] || null;
+  }
+  pickVoice();
+  if(typeof synth.onvoiceschanged !== 'undefined'){ synth.onvoiceschanged = pickVoice; }
+
+  function clean(t){
+    return t.replace(/\s+/g,' ').replace(/[·•]/g,', ').replace(/[—–]/g,', ')
+            .replace(/→/g,' to ').replace(/×/g,' times').replace(/&/g,' and ').trim();
+  }
+  function pushItem(el, text){
+    if(text.length > 220){
+      (text.match(/[^.!?]+[.!?]*/g) || [text]).forEach(function(p){ var s=p.trim(); if(s) queue.push({el:el,text:s}); });
+    } else { queue.push({el:el, text:text}); }
+  }
+  function build(){
+    queue = [];
+    var sel = 'header.top h1, header.top .lede, section > h2, section h3, .card p, .card li, .num > div:nth-child(2), .sector .t, .sector li, blockquote .q, section table';
+    document.querySelectorAll(sel).forEach(function(node){
+      if(node.closest('#tts')) return;
+      if(node.tagName === 'TABLE'){
+        node.querySelectorAll('tr').forEach(function(tr,i){
+          if(i===0) return;
+          var cells = Array.prototype.map.call(tr.children, function(td){return td.textContent.trim();});
+          var t = clean(cells.join(', ')); if(t) pushItem(tr, t);
+        });
+      } else { var t = clean(node.textContent); if(t) pushItem(node, t); }
+    });
+  }
+  function highlight(el){
+    var prev = document.querySelector('.tts-reading'); if(prev) prev.classList.remove('tts-reading');
+    if(el){ el.classList.add('tts-reading');
+      var r = el.getBoundingClientRect();
+      if(r.top < 70 || r.bottom > window.innerHeight - 90){ el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }
+  }
+  function speakCurrent(){
+    if(idx >= queue.length){ stop(); return; }
+    var item = queue[idx];
+    highlight(item.el);
+    nowEl.textContent = item.text.length > 70 ? item.text.slice(0,67)+'…' : item.text;
+    var u = new SpeechSynthesisUtterance(item.text);
+    if(voice) u.voice = voice;
+    u.rate = parseFloat(rateSel.value) || 1;
+    u.onend = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    u.onerror = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    synth.speak(u);
+  }
+  function armKeepAlive(){ if(keepAlive) clearInterval(keepAlive); keepAlive = setInterval(function(){ if(playing && !paused){ synth.resume(); } }, 9000); }
+  function start(){
+    if(!queue.length) build();
+    synth.cancel(); idx = 0; playing = true; paused = false;
+    bar.hidden = false; toggle.textContent = '⏸'; statusEl.textContent = 'Playing';
+    armKeepAlive(); speakCurrent();
+  }
+  function pause(){ paused = true; synth.pause(); toggle.textContent = '▶'; statusEl.textContent = 'Paused'; }
+  function resume(){ paused = false; synth.resume(); toggle.textContent = '⏸'; statusEl.textContent = 'Playing'; }
+  function stop(){ playing = false; paused = false; synth.cancel(); toggle.textContent = '▶'; statusEl.textContent = 'Listen'; nowEl.textContent = ''; highlight(null); idx = 0; if(keepAlive){ clearInterval(keepAlive); keepAlive = null; } }
+
+  launch.addEventListener('click', start);
+  toggle.addEventListener('click', function(){
+    if(paused){ resume(); } else if(playing){ pause(); } else { start(); }
+  });
+  stopBtn.addEventListener('click', stop);
+  window.addEventListener('beforeunload', function(){ synth.cancel(); });
+})();
+</script>
+<script>/*themejs*/(function(){var b=document.getElementById("theme-toggle");if(!b)return;function ic(){b.textContent=document.documentElement.getAttribute("data-theme")==="light"?"☀️":"🌙";}ic();b.addEventListener("click",function(){var light=document.documentElement.getAttribute("data-theme")==="light";if(light){document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("radar-theme","dark");}catch(e){}}else{document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("radar-theme","light");}catch(e){}}ic();});})();</script>
+<!-- analytics -->
+<script data-goatcounter="https://ai-radar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
