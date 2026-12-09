@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*theme*/(function(){try{var t=localStorage.getItem("radar-theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tech Radar — 5 December 2026</title>
+<meta name="description" content="Daily AI tech radar: executive summary, C-level allegory, cross-sector questions, and a technical deep-dive on 'the sealed hold' — an AI lab (Anthropic) used unreleased models to find a theoretical quantum attack on the lattice math under the post-quantum standards (ML-KEM/ML-DSA), reviewers called it 'a nothingburger', and in the same 48 hours eight hyperscalers plus CISA/NSA/ONCD urged a faster migration to NIST PQC. The lock holds tonight; harvest-now-decrypt-later means long-lived secrets are already at risk, and NIST IR 8547 dates the key to 2030/2035. The board move: inventory your cryptography, re-lock by shelf-life, build crypto-agility. Quotes and sourced numbers.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3240;
+    --ink:#e8edf3; --muted:#9aa7b6; --soft:#c3ccd8;
+    --accent:#7f77dd; --teal:#1d9e75; --coral:#d85a30; --amber:#ef9f27; --blue:#378add;
+    --radius:14px; --max:860px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#0b0f15,#0d1117);color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  a{color:#9d96f0;text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header.top{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:600}
+  .subhead{font-size:17px;line-height:1.4;color:var(--soft);font-weight:600;margin:.15em 0 .45em}
+  h1{font-size:34px;line-height:1.15;margin:.35em 0 .15em}
+  .meta{color:var(--muted);font-size:14px}
+  .lede{color:var(--soft);font-size:17px;border-left:3px solid var(--accent);padding-left:16px;margin:22px 0 0;font-style:italic}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 18px}
+  h3{font-size:20px;margin:26px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:16px 0}
+  .num{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .num:last-child{border-bottom:0}
+  .num .b{flex:0 0 30px;height:30px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:14px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--panel2)}
+  .allegory{background:linear-gradient(180deg,#1a1530,#161b22);border:1px solid #34306a}
+  .allegory h3{color:#b9b2f5}
+  .sector{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .sector .t{font-weight:600;color:var(--hi);margin-bottom:6px}
+  .sector ul{margin:6px 0 0;padding-left:18px;color:var(--soft)}
+  .sector li{margin:6px 0}
+  blockquote{margin:16px 0;padding:16px 20px;background:var(--panel);border-left:3px solid var(--teal);border-radius:0 10px 10px 0}
+  blockquote .q{font-size:18px;color:var(--hi);font-style:italic}
+  blockquote .a{color:var(--muted);font-size:14px;margin-top:8px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+  td .v{color:var(--hi);font-weight:700}
+  .svgwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;overflow-x:auto}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  nav.toc{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    z-index:5;font-size:13px}
+  nav.toc .wrap{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px}
+  nav.toc a{color:var(--muted)} nav.toc a:hover{color:var(--hi);text-decoration:none}
+  .lang-switch{margin-left:auto;color:var(--muted)}
+  .lang-switch strong{color:var(--hi);font-weight:600}
+  .lang-switch a{color:#9d96f0}
+  .moves li{margin:10px 0}
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 50px;color:var(--muted);font-size:13px}
+  .so{background:linear-gradient(180deg,#11251c,#161b22);border:1px solid #1d6e56}
+  /* Read-aloud player */
+  .tts-launch{margin-top:20px;background:#7f77dd;color:var(--hi);border:0;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer}
+  .tts-launch:hover{background:#6f66d6}
+  .tts-launch:disabled{background:#3a3f48;color:#9aa7b6;cursor:not-allowed}
+  .tts{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;display:flex;align-items:center;gap:12px;
+    background:#161b22;border:1px solid #34306a;border-radius:999px;padding:8px 14px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+  .tts-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#221f3d;color:#cfc9f7;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .tts-btn:hover{border-color:var(--accent);color:var(--hi)}
+  .tts-info{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .tts-info .s{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .tts-info .n{font-size:12px;color:#cfc9f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+  .tts-rate{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .tts-rate select{background:#221f3d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:12px}
+  .tts-reading{background:rgba(127,119,221,.16);border-radius:6px;box-shadow:0 0 0 6px rgba(127,119,221,.08);transition:background .2s}
+  @media(max-width:560px){.tts-info .n{max-width:110px}}
+  .tts[hidden]{display:none}
+  /*mob*/@media(max-width:640px){.wrap{padding:0 16px}h1{font-size:27px}.lede{font-size:15.5px}h3{font-size:18px}.svgwrap{padding:12px 8px}.svgwrap svg{min-width:560px}table{font-size:13px}th,td{padding:8px 8px}nav.toc .wrap{gap:12px}}
+
+/*theme*/
+:root{--hi:#fff;color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#ffffff;--panel:#f4f6fa;--panel2:#eaeef4;--line:#dce2ea;
+  --ink:#1b2431;--muted:#586472;--soft:#39454f;--hi:#0b1220;
+  --accent:#5b52c9;--teal:#0f7a54;--coral:#b8461f;--amber:#8a6100;--blue:#2b6fb0;
+  color-scheme:light;
+}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#ffffff,#eef2f7)}
+:root[data-theme="light"] a{color:#5b52c9}
+:root[data-theme="light"] nav.toc{background:rgba(255,255,255,.86);border-bottom-color:var(--line)}
+:root[data-theme="light"] .tag{color:var(--soft)}
+:root[data-theme="light"] .links a{color:var(--soft)}
+:root[data-theme="light"] .links a.primary,:root[data-theme="light"] .wrapbtn{background:#e7f5ee;color:#0d5c3f;border-color:#c2e4d3}
+:root[data-theme="light"] .item::after{color:#5b52c9}
+:root[data-theme="light"] .item:first-child{border-color:#cfc9ef}
+:root[data-theme="light"] .allegory{background:linear-gradient(180deg,#efeafc,#f5f7fa);border-color:#dcd5f2}
+:root[data-theme="light"] .allegory h3{color:#5b52c9}
+:root[data-theme="light"] .so,:root[data-theme="light"] .look{background:linear-gradient(180deg,#e7f5ee,#f5f7fa);border-color:#c6e6d6}
+:root[data-theme="light"] .svgwrap,:root[data-theme="light"] .chart{background:#0d1117;border-color:#2a3240}
+:root[data-theme="light"] .svgwrap .legend,:root[data-theme="light"] .chart .legend{color:#9aa7b6}
+.theme-toggle{position:fixed;bottom:16px;right:16px;z-index:60;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 14px rgba(0,0,0,.28)}
+.theme-toggle:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark theme" title="Light / dark">🌙</button>
+
+<nav class="toc"><div class="wrap">
+  <a href="#summary">Executive</a>
+  <a href="#allegory">Allegory</a>
+  <a href="#clevel">C-Level Q&amp;A</a>
+  <a href="#tech">Technical</a>
+  <a href="#quotes">Quotes</a>
+  <a href="#numbers">Numbers</a>
+  <a href="#sowhat">So What</a>
+  <span class="lang-switch">🌐 <strong>EN</strong> · <a href="index.fr.html">FR</a></span>
+</div></nav>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">🛰️ AI Tech Radar · You grounded the house — now look below the floor, at the locks in the hold</div>
+  <h1>The Sealed Hold</h1>
+  <div class="subhead">An AI lab used unreleased models to find a theoretical crack in the math under the new "quantum-proof" locks — "a nothingburger," said the reviewers — and in the same 48 hours eight hyperscalers and three U.S. agencies said to re-forge every lock faster. Nothing broke; that is why it's a board matter. "Harvest now, decrypt later" means your long-lived secrets may already be stolen, against a key NIST now dates to 2030 and 2035.</div>
+  <div class="meta">Saturday, 5 December 2026 · Cross-sector edition · Audience: C-level + Engineering</div>
+  <p class="lede">Around 30 November–1 December 2026, Anthropic published four theoretical papers — found with <em>unreleased</em> Claude models — describing a quantum algorithm against the lattice math beneath ML-KEM and ML-DSA, the post-quantum standards the world is migrating to (The Block; MIT Technology Review; Trail of Bits; Tenable, as reported). Reviewers were blunt: "a complete nothingburger," and Anthropic said the results have no practical, real-world consequences for today's systems — classical RSA and elliptic-curve are untouched. Then, in the <em>same tide</em> (2 December 2026), eight of the largest technology companies — Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle — issued a joint statement backing a U.S. government push (CISA, NSA, ONCD) to accelerate migration to NIST's post-quantum standards, even as the agencies said the advances "do not present an immediate and widespread threat" (OpenAI; CNBC; The Record, as reported). Hold both facts together: the lock did not break, and the people who sell you the looms just told you to re-forge every lock faster. The reason is the oldest fear in cryptography — <em>harvest now, decrypt later</em>: the thieves are already filling their holds with your sealed strongboxes, betting the key arrives. NIST's IR 8547 has now named the years: RSA-2048/P-256 deprecated by 2030, all quantum-vulnerable public-key disallowed by 2035. The question is not "will the lock hold tonight?" It will. It is "which secret already in a thief's hold is still worth opening in 2035 — and have we re-locked those first?"</p>
+  <button id="tts-launch" class="tts-launch">🔊 Listen to this brief</button>
+</header>
+
+<section id="summary">
+<h2>1 · Executive Summary <span class="pill">90-second read</span></h2>
+<div class="card">
+<p>For a long year the radar perfected the <em>servant</em> and then asked what <em>ground</em> it stood on. <strong>This week the frame drops one level further — below the floor, to the locks on what you keep in the hold.</strong> Three events in the same few days made cryptography, of all things, a board topic, and they only make sense read together.</p>
+<p><strong>The event — an AI lab used an unreleased model to dent the math under the new "quantum-proof" locks, and said so.</strong> Around <strong>30 November–1 December 2026, Anthropic released four theoretical papers</strong> describing a quantum algorithm against the <em>structured-lattice</em> problems that underpin <strong>ML-KEM (FIPS 203) and ML-DSA (FIPS 204)</strong> — the post-quantum standards NIST finalized in 2024 and the world is now adopting. The findings were made with <strong>unreleased Claude models</strong> turned on the problem. The practical impact today is <strong>nil</strong>: reviewers called it "a complete nothingburger," Anthropic said the results have <strong>no practical, real-world consequences for today's security systems</strong>, classical RSA/ECC are unaffected, and the independent review group judged the cost of breaking a deployed key this way effectively impossible for now — while still recommending the migration continue (The Block; MIT Technology Review; Trail of Bits; Tenable, as reported). The signal under the non-event is the point: <strong>AI is now a cryptanalyst</strong>, pointed at the exact math meant to outlast quantum computers, and it found a theoretical seam that lowers long-term confidence in a standard we had called finished.</p>
+<p><strong>The response — in the same 48 hours, eight hyperscalers and three U.S. agencies rang the bell: migrate faster.</strong> On <strong>2 December 2026</strong>, <strong>Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle</strong> put out a <strong>joint statement</strong> backing U.S. government guidance (<strong>CISA, NSA, ONCD</strong>) urging an accelerated move to NIST's post-quantum cryptography — the agencies careful to note the new advances "<strong>do not present an immediate and widespread threat</strong>," the companies saying they are "working to support organizations and governments in implementing this change across the internet" (OpenAI; CNBC; The Record; cybersecuritynews, as reported). The whole stack that sells you AI agreed, publicly, in one voice, that the clock on your encryption is shorter than your roadmap assumes — days after one of them showed why.</p>
+<p><strong>The stakes — "harvest now, decrypt later" means the clock runs backward, and NIST has named the years.</strong> The reason the warning is urgent while the threat is "not immediate" is the ugliest asymmetry in security: <strong>an adversary can steal your encrypted data today and decrypt it the day a capable quantum computer arrives.</strong> The cost of <em>harvesting</em> a sealed strongbox has collapsed to near zero; the only open variable is <em>when the key comes</em> — and surveillance adversaries have been filling their holds for years. So for anything with a confidentiality shelf-life past the early 2030s — patient records, source IP, state cables, long-dated contracts, signing keys baked into hardware — the question is not "is it safe now?" (it is) but "<strong>is it already stolen, pending a key?</strong>" (it may be). <strong>NIST IR 8547 (final, October 2026) has set the calendar: RSA-2048 and P-256 deprecated by 2030, all quantum-vulnerable public-key cryptography disallowed by 2035</strong> (NIST; TechTarget, as reported), with national programs stacking the same way (NCSC and NIST at 2035, the G7 at 2034, Google targeting 2029). Readiness is not close: a 2026 IBM/Cloud Security Alliance survey of 750 executives put average post-quantum readiness at <strong>25 out of 100</strong> (CSA, as reported).</p>
+</div>
+<div class="num"><div class="b">1</div><div><strong>The event — AI became a cryptanalyst, and the lock-makers said so.</strong> <strong>Anthropic (≈30 Nov–1 Dec): four theoretical papers, found with <em>unreleased</em> models, describe a quantum attack on the lattice math under ML-KEM/ML-DSA; "no practical, real-world consequences" today — RSA/ECC untouched, "a complete nothingburger" (The Block; MIT Technology Review; Trail of Bits, as reported).</strong> The threat is theoretical; the signal is not.</div></div>
+<div class="num"><div class="b">2</div><div><strong>The response — the whole stack rang the same bell.</strong> <strong>8 companies (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle) + CISA/NSA/ONCD, 2 Dec: migrate to NIST PQC faster; the advances "do not present an immediate and widespread threat" (OpenAI; CNBC; The Record, as reported).</strong> Urgency without an emergency is the tell.</div></div>
+<div class="num"><div class="b">3</div><div><strong>The stakes — harvest now, decrypt later; the years are named.</strong> <strong>NIST IR 8547 (Oct 2026): RSA-2048/P-256 deprecated by 2030, all quantum-vulnerable public-key disallowed by 2035; readiness averages 25/100 (NIST; CSA, as reported).</strong> What outlives 2035 and is already in a hold must be re-locked now.</div></div>
+<div class="card"><strong>Bottom line:</strong> the gate guards the one door; the passport names the agent; the keyring is which key it holds; the locksmith reads your own locks; the foundation is the ground the house stands on — and <strong>the sealed hold is the strongbox in the cellar whose lock the guild swore was unpickable, now found to have a hairline seam, in the same week the guild and the admiralty told you to re-forge it faster.</strong> Nothing broke this week. That is precisely what makes it a board matter and not an incident: the lock still holds, the AI that dented it needs a machine that does not exist, and yet the eight companies that sell you the future and the three agencies that defend the realm all agreed, in one breath, that your migration is behind the clock. The reason is harvest-now-decrypt-later — your long-secret cargo is being carried off in sealed boxes today, against a key dated by NIST to 2030 and 2035. The estates that keep their standing will do three unglamorous things: <strong>build the inventory</strong> (you cannot re-lock a box you cannot find), <strong>re-lock by shelf-life</strong> (anything whose value outlives the key goes first, in hybrid PQC, now), and <strong>build crypto-agility</strong> (a hold whose locks you can re-forge without unloading the ship — because this week proved even a "finished" standard can wobble). Do not panic about tonight's lock. Count what is already in the thieves' holds, and re-forge those locks first.</div>
+</section>
+
+<section id="allegory">
+<h2>2 · Allegory of the Day</h2>
+<div class="card allegory">
+<h3>🖋️ "The Sealed Hold"</h3>
+<p><em>Topic: cryptography became a board topic in one tide. Around 30 November–1 December 2026 Anthropic published four theoretical papers — found with unreleased Claude models — describing a quantum attack on the lattice math beneath ML-KEM and ML-DSA, the post-quantum standards; reviewers called it "a complete nothingburger" and Anthropic said it has no practical, real-world consequences for today's systems (The Block; MIT Technology Review; Trail of Bits, as reported). Days later, on 2 December 2026, eight hyperscalers (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle) backed a CISA/NSA/ONCD push to accelerate the move to NIST post-quantum cryptography, which NIST's IR 8547 dates to 2030 and 2035 (OpenAI; CNBC; The Record; NIST, as reported). The sealed-hold allegory is the radar's own illustration.</em></p>
+<p>There was a merchant fleet that kept its most precious cargo not in the cabins where men could see it, but sealed in the <strong>strongboxes down in the hold</strong> — the deeds and the long-secret charts, the manifests of a decade's trade, the ledgers that would ruin the house if a rival ever read them. The locks on those boxes had been forged by the finest guild in the port, and the guild had sworn an oath heard by everyone on the quay: <em>no living thief can pick these.</em> For years the oath held, and the captain slept soundly, because a sealed box in a guarded hold is as good as a secret kept.</p>
+<p>Then, in a single tide, two notices went up on the harbor wall, and a wise captain had to read them together or misread them both.</p>
+<p>The first came from the cleverest locksmiths in the port — the very house that was selling every ship its new automatic looms, the marvels everyone was crowding to buy. They announced, with a craftsman's odd pride, that <strong>in their back workshop, using a machine they had not yet put up for sale</strong>, they had found a <em>theoretical</em> way to pick the guild's finest lock. And then — to their credit — they were the first to say what it was worth: the method would need a machine the size of a mountain and longer than a lifetime to turn, so <strong>your strongbox is perfectly safe tonight</strong>. The assayers who checked the work agreed and put it plainer still: <em>"a complete nothingburger,"</em> they said; the lock holds, go about your business. An honest notice, and a reassuring one, if it had stood alone.</p>
+<p>But it did not stand alone, for the <strong>second notice went up the same morning</strong>, and it was not reassuring at all. The harbor master and the admiralty — the ones who defend the whole realm, not sellers of anything — posted on every quay, and the loom-makers co-signed it to a company: <em>re-forge your locks, and do it faster than you planned.</em> They were careful, these serious people, to add that there was "<strong>no immediate and widespread danger</strong>" — tonight's lock holds, they agreed. And a foolish captain read the two notices and shrugged: <em>the lock holds, the clever men say so, the serious men say so; why would I tear open my hold over a nothingburger?</em></p>
+<p>The wise captain felt the cold drop in his stomach, because he understood the only question that mattered, and it was not <em>"will the lock hold tonight?"</em> He knew it would. His question was the one every notice on that wall was quietly circling: <strong>why would the men who sell the future and the men who defend the realm <em>both</em> tell me to hurry, in the same breath they tell me there's no fire?</strong> And he knew the answer, because it is the oldest fear in his trade, older than this guild and the next: <strong>the thieves have been filling their own holds with my sealed strongboxes for years.</strong> They cannot open them tonight — the lock holds, truly — but a sealed box is light and cheap to carry, and they are patient men making a patient bet: <em>steal it now, and open it the day the key is forged.</em> <strong>Harvest now; decrypt later.</strong> The cost of carrying off a sealed box had fallen to nothing; the only open question in the whole harbor was <em>when the master key would come</em> — and this week the guild had, for the first time, posted the calendar for it: the old locks struck from the register <strong>by 2030</strong>, every last quantum-weak lock disallowed <strong>by 2035</strong>.</p>
+<p>Read that way, the captain saw his hold with new eyes, and it frightened him more than any alarm bell. <strong>Half of what he had sealed below did not matter</strong> — this season's prices, next month's sailing orders, cargo whose secret would be worthless long before any key was forged. Let the thieves carry <em>those</em> off; they would open empty-handed and a decade too late. But some of those boxes held secrets with a <em>long life</em> — the charts to waters he would still be sailing in fifteen years, the deeds to lands his grandchildren would hold, the true names of men whose safety depended on silence for a lifetime. <strong>Those boxes, if a thief had one in his hold tonight, were already stolen.</strong> He simply had not been robbed yet. And no guard on the quay, no oath from the guild, no "all's well tonight" from the admiralty could change the single fact that decided everything: <em>that box will still be worth opening on the day the key exists, and the key's year is now posted on the wall.</em></p>
+<p>So the careful captains did three plain things, and — as always on this quay — they cost far less done early than late. <strong>The first: take an inventory of the hold.</strong> You cannot re-lock a box you cannot find, and most captains, asked what lay sealed below and under which lock, could not say — their holds had filled over twenty years of voyages, by a hundred hands, and no one kept the manifest. So they counted: <em>what is sealed, with which guild's lock, and — the question that orders everything — how many years must its secret outlive the key?</em> <strong>The second: re-forge by shelf-life, not by panic.</strong> They did not tear open the whole hold in a fright; they re-locked, first and now, exactly the long-lived boxes — the fifteen-year charts, the lifetime names — with the new guild's lock, and for the most precious they fitted <em>two</em> locks at once, the old and the new, so that a thief must pick both. The short-lived cargo they left for the orderly seasons, because a secret that dies before the key is forged was never in danger. <strong>And the third: build a hold whose locks you can change without unloading the ship.</strong> For the sharpest lesson of the tide was not about <em>this</em> lock at all — it was that <strong>even a lock the guild had sworn was finished could be found, years on, to have a seam.</strong> A captain who had welded one guild's lock permanently into every box would have to beach his ship and tear out the hull to re-fit; a captain who had built his boxes to <em>accept any guild's lock, swapped in an afternoon,</em> could re-forge the whole hold between tides, as many times as the age demanded. They called it keeping the locks a <em>fitting</em>, never a weld. The rest of the harbor called it luck, later.</p>
+<p><strong>The moral, stated plainly:</strong> the model is a rented stove; the knowledge is the larder; the gate is the one door you guard; the passport names each agent; the census counts them; the inspector asks you to produce the roll; the keyring is which key each agent holds; the locksmith reads your own locks; the tide table is the quay any ship can dock at; the provenance is the papers that trace the work; the errand bounds what a clever servant can reach; the bell rings the moment your own servant slips; the locusts are why you be whole before the swarm; the looking-glass is why you measure by an honest outside light; the livery is why you name every hand; the steward is why you keep one governed office; the surety is why the master's name is on the bond; the second wage is why you ask whose bread each advising servant eats; the two harvests is why you send it to reap; the purse is why you fund it like an employee; the foundation is the ground the house stands on — and <strong>the sealed hold is why you must look below even the floor, to the locks on your longest-lived secrets, and re-forge them against a key whose year is now named: harvest-now-decrypt-later means the thief already holds the box, so the clock is not "when does the lock break" but "how long must this secret outlive the key," and the answer for your deeds and charts and true names is <em>longer than 2035.</em></strong> A captain who waits for the alarm bell has misunderstood the whole trade: by the time the key is forged, the robbery is decades old, and the only boxes he can still protect are the ones not yet carried off. Re-lock what must outlive the key — and build a hold whose locks you can change, because the guild that swore this lock was finished has just shown you that no lock is.</p>
+<p><strong>The question it forces:</strong> <em>Not "will our encryption hold tonight?" — it will, and the people who dented it said so first. The question is: which of our secrets must stay secret past 2035, how many of those are already sitting encrypted in an adversary's hold against a key NIST has now dated to 2030 and 2035 — and can we even produce the inventory to answer, or have we welded one algorithm so deep into the hull that re-forging the lock means beaching the ship?</em></p>
+</div>
+</section>
+
+<section id="clevel">
+<h2>3 · C-Level Engagement — Questions by Sector</h2>
+<div class="sector"><div class="t">🌐 Cross-sector (any boardroom)</div><ul>
+  <li><strong>Can we produce a cryptographic inventory — what we have sealed, with which algorithm, and how long its secret must outlive the key?</strong> This week eight hyperscalers and three U.S. agencies told everyone to migrate to NIST post-quantum faster (2 Dec), and NIST's IR 8547 dated the deadlines to 2030 and 2035. <strong>Most organizations cannot answer where RSA/ECC is used across their estate. If we cannot find a box, we cannot re-lock it — so is the inventory our first 30-day deliverable, or are we assuming our vendors have it?</strong></li>
+  <li><strong>For which of our secrets is "harvest now, decrypt later" already a live robbery?</strong> The threat is not that the lock breaks tonight — it won't. <strong>For any data whose confidentiality must survive past the early-2030s — IP, contracts, personal data, credentials, keys — are we treating it as potentially <em>already exfiltrated against a future key</em>, and re-locking it first with hybrid PQC?</strong></li>
+  <li><strong>Is our cryptography a swappable component or a weld?</strong> Anthropic's result dented a standard NIST had called finished. <strong>If the preferred algorithm changes again, can we re-point our systems in an afternoon (crypto-agility), or is one algorithm hardwired so deep into load-bearing systems that migrating means a multi-year rebuild — the same "own the floor" failure, one level down?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏦 Financial Services</div><ul>
+  <li>Long-dated confidentiality is your business: keys, PII, trade secrets, settlement records — many with a secrecy horizon measured in decades. <strong>Have we mapped our harvest-now-decrypt-later exposure the way we map credit and counterparty risk, and can we report a dated PQC migration plan to our board and regulators (operational-resilience regimes already expect it)?</strong></li>
+  <li>The eight-company statement names your core infrastructure providers (cloud, CDN, HSM vendors). <strong>Have we obtained each critical vendor's post-quantum roadmap and crypto-agility commitments in writing — or are we assuming the rails under payments and custody will be re-forged for us, on our timeline?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🧬 Healthcare / Life Sciences</div><ul>
+  <li>Patient and genomic data has the longest shelf-life of any secret you hold — a lifetime, and in genomics effectively forever. <strong>It is the single most valuable target for harvest-now-decrypt-later; are long-lived clinical and genomic stores and their transport channels first in line for hybrid PQC, ahead of lower-sensitivity systems?</strong></li>
+  <li>Validated clinical systems and medical devices move slowly and live for 10–20 years. <strong>Will devices and pipelines we certify and deploy in 2026–2027 still be running quantum-vulnerable cryptography past NIST's 2035 disallowance — and does our procurement now require crypto-agility as a design condition, not a later retrofit?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏭 Manufacturing / Industrials</div><ul>
+  <li>Firmware- and product-signing keys (ML-DSA's domain) and OT devices have lifecycles of 15–20 years and often cannot be patched in the field. <strong>Hardware we ship today with classical signatures will still be deployed past 2035; are we designing crypto-agility and post-quantum signing into products <em>now</em>, so we are not recalling a fleet later?</strong></li>
+  <li>Your supply chain already runs dual-sourcing and qualification discipline. <strong>Have we applied it to cryptography — a tested path to swap algorithms across suppliers and components — or is one vendor's crypto implementation a single point of failure welded into the line?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🛒 Retail / Consumer</div><ul>
+  <li>Most of your post-quantum exposure lives in your vendors — TLS termination, CDN, payment processors, identity providers. <strong>Cloudflare, Google and the other signatories are already deploying hybrid PQC on the public web; have we confirmed our customer-facing and payment paths inherit it, and set a date to verify rather than assume?</strong></li>
+  <li>Harvest-now mostly bites data with a long secret life; much of retail's is short-lived. <strong>Have we honestly separated our genuinely long-lived secrets (identity data, stored credentials, loyalty/financial records) from the transient, so we spend the migration budget where the robbery is real and not everywhere at once?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏛️ Public Sector / Regulated</div><ul>
+  <li>State secrets, citizen data and cables are the archetypal harvest-now target, with secrecy horizons of decades. <strong>National timelines are hardening (NIST/NCSC 2035, G7 2034); can we show that our longest-lived classified and citizen data is being re-locked first, against a key whose year is now officially posted?</strong></li>
+  <li>Sovereignty and continuity make a welded-in algorithm a national risk. <strong>Are we procuring cryptographic agility as a mandatory requirement across public systems — so the realm can re-forge its locks on its own schedule — rather than inheriting whichever algorithm a single foreign vendor chose?</strong></li>
+</ul></div>
+</section>
+
+<section id="tech">
+<h2>4 · Technical Deep-Dive — From the Foundation to the Sealed Hold</h2>
+<p>Read the stack once more, now from the seat of the executive who has perfected the servant, claimed the ground it stands on, and must now look <em>below the floor</em> at the locks on the longest-lived secrets in the hold. The gate admits the agent; the passport names it; the census counts it; the inspector asks for the count; the keyring is which key it holds; the locksmith reads your own locks; the tide table is the quay any ship can dock at; the provenance is the papers that trace the work; the errand bounds what it can reach; the bell discloses when it slips; the locusts are why you be whole before the swarm; the looking-glass is why you measure by an honest outside light; the livery gives it a scoped identity; the steward keeps one office; the surety puts your name on the bond; the second wage asks whose interest it serves; the two harvests sends it to reap; the purse funds it; the foundation is the ground the house stands on. <strong>Every one of those governs what you run and where it stands. The sealed hold is about what you have <em>locked away</em> — and this week made the distinction impossible to ignore: an AI lab used an <em>unreleased</em> model to find a theoretical seam in the exact math meant to keep your long-lived secrets past the quantum era, and then the whole stack that sells you AI co-signed a government call to re-lock faster.</strong> The point is blunt: <strong>the lock holding tonight is not the same question as whether your secret survives to 2035, and confusing the two is how a house that feels safe — "nothing broke" — discovers its decade-long secrets were carried off years ago, pending only a key whose year is now posted on the wall.</strong></p>
+<div class="card"><ul>
+  <li><strong>The event — AI became a cryptanalyst, pointed at the post-quantum standard itself.</strong> <strong>Around 30 Nov–1 Dec 2026 Anthropic published four theoretical papers, produced with <em>unreleased</em> Claude models, describing a quantum algorithm against the structured-lattice problems under ML-KEM (FIPS 203) and ML-DSA (FIPS 204) — the standards NIST finalized in 2024. Impact today: none. Reviewers: "a complete nothingburger." Anthropic: no practical, real-world consequences; classical RSA/ECC unaffected; breaking a deployed key remains effectively impossible for now — migration should continue (The Block; MIT Technology Review; Trail of Bits; Tenable, as reported).</strong> Three engineering truths follow. First, <em>the finding is theoretical and narrow</em> — it lowers long-term confidence in <em>structured lattices</em>, it does not break deployed ML-KEM; hash-based signatures (SLH-DSA / FIPS 205) and classical RSA/ECC are untouched, which is itself an argument for <em>algorithm diversity</em>. Second, <em>the tool is the news</em> — a model turned on open cryptographic problems found a seam human cryptanalysts had not; AI-assisted cryptanalysis is now part of the threat model, and it compresses the timeline every roadmap was quietly assuming. Third, <em>"finished" standards are not frozen</em> — a standard can be dented years after finalization, so the resilient posture is not betting the estate on one algorithm but being able to <em>change</em> it.</li>
+  <li><strong>The response — the whole stack rang one bell: migrate faster.</strong> <strong>On 2 Dec 2026, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle issued a joint statement backing CISA/NSA/ONCD guidance to accelerate the move to NIST post-quantum cryptography; the agencies said the advances "do not present an immediate and widespread threat"; the companies are "working to support organizations and governments in implementing this change across the internet" (OpenAI; CNBC; The Record; cybersecuritynews, as reported).</strong> The engineering reading is the asymmetry the warning encodes. <strong>Harvest-now-decrypt-later</strong> makes migration a race you are already behind: an adversary records your ciphertext today (the cost of <em>storage</em> is trivial) and decrypts it whenever a cryptographically-relevant quantum computer exists. So the effective deadline for any secret is not Q-day; it is <strong>Q-day minus the number of years that secret must stay confidential</strong> — which for charts, deeds and true names is <em>already in the past.</em> That is why "no emergency tonight" and "hurry" are both true, and why the bell rang from sellers and defenders at once.</li>
+  <li><strong>The answer — inventory, re-lock by shelf-life, build crypto-agility.</strong> <strong>Discover where quantum-vulnerable cryptography lives across the estate (you cannot migrate what you cannot see); prioritize re-encryption by <em>confidentiality lifetime</em>, moving long-lived data to hybrid PQC (classical + ML-KEM) first; and abstract the cryptographic layer so algorithms are swappable components, not welds — reusing the same "own the floor" discipline that kept the model a component, now one level down at the cipher.</strong> This is the seam the radar keeps returning to — <em>be able to account for, and act on, what you run</em> — now aimed below the floor: not what the agent is, serves or stands on, but whether the secrets you sealed years ago can be re-locked before the key their thief is waiting for is finally forged.</li>
+</ul></div>
+<p>The strategic core: <strong>nothing broke this week, and that is exactly why a board must act — because harvest-now-decrypt-later turns "the lock holds tonight" into false comfort for any secret that must outlive the key.</strong> The market made the temptation concrete: when the clever men and the serious men both say "no fire tonight," the cheap move is to file the notice and wait for an alarm that, by design, rings too late. The board translation: <strong>do not price the quantum threat by when the lock breaks; price it by how long your cargo must stay secret — and NIST has now named the key's year.</strong> The failure mode is exact: <strong>a house that perfects, governs and grounds its AI — and then leaves its decade-long secrets under a single quantum-vulnerable algorithm it cannot even locate, let alone swap — will pass every audit tonight and discover, the year the key is forged, that the robbery it should have prevented happened quietly, years ago, while everyone agreed there was no emergency.</strong></p>
+<div class="svgwrap">
+<svg viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The sealed hold: you grounded the house, now look below the floor at the locks in the hold. The lock holds tonight — Anthropic's break is theoretical — but the clock that matters is harvest-now-decrypt-later, and NIST has named the key's years. Top left, the dent in the lock, the event: AI as cryptanalyst, theoretical; Anthropic published four papers around 30 November to 1 December against the ML-KEM and ML-DSA lattice math, found with an unreleased model; reviewers called it a complete nothingburger; RSA and elliptic-curve are untouched and safe tonight. Top right, the bell, the response: migrate to NIST post-quantum faster; eight companies — Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle — on 2 December, plus CISA, NSA and ONCD guidance, which said there is no immediate and widespread threat, yet urged hurry. Between them: why do both sellers and defenders say hurry when there is no fire? Because the thief already holds the box — harvest now. Middle, the clock that matters: the effective deadline equals Q-day minus the years a secret must stay secret; steal ciphertext today, when storage is nearly free, and decrypt it when a quantum computer exists; NIST IR 8547 of October 2026 deprecates RSA-2048 and P-256 by 2030 and disallows all quantum-vulnerable public-key cryptography by 2035, with the NCSC and NIST at 2035 and the G7 at 2034; enterprise readiness averages 25 out of 100 per an IBM and Cloud Security Alliance survey of 750 executives. Bottom left, stop, wait for the alarm bell: treat nothing broke as a reason to file and wait; weld one algorithm in deep; be unable to locate your own cryptography; price the threat only by when the lock breaks. Bottom right, start, re-lock before the key is forged: inventory to find every quantum-weak lock; re-lock by shelf-life, long-lived secrets first; move to hybrid post-quantum, classical plus ML-KEM, now; and keep crypto-agility, a fitting never a weld." style="max-width:660px;width:100%;height:auto">
+  <!-- title -->
+  <text x="340" y="20" font-size="13.5" font-weight="700" fill="#e8edf3" text-anchor="middle" font-family="sans-serif">THE SEALED HOLD — you grounded the house; now look below the floor</text>
+  <text x="340" y="38" font-size="11" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">The lock HOLDS tonight (the break is theoretical). The clock is HARVEST-NOW-DECRYPT-LATER — NIST named the key's years.</text>
+
+  <!-- the dent -->
+  <rect x="34" y="58" width="300" height="128" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="52" y="80" font-size="11.5" font-weight="700" fill="#e58fb0" font-family="sans-serif">THE DENT IN THE LOCK (the event)</text>
+  <text x="52" y="100" font-size="10.5" fill="#e8edf3" font-family="sans-serif">AI as cryptanalyst — theoretical</text>
+  <text x="52" y="117" font-size="10.5" fill="#e8edf3" font-family="sans-serif">Anthropic (~30 Nov–1 Dec): 4 papers</text>
+  <text x="52" y="134" font-size="10" fill="#f0b8ce" font-family="sans-serif">vs ML-KEM/ML-DSA (unreleased model)</text>
+  <text x="52" y="154" font-size="10" fill="#f0b8ce" font-family="sans-serif">"a complete nothingburger"</text>
+  <text x="52" y="178" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">▼ RSA/ECC untouched — safe tonight</text>
+
+  <!-- the bell -->
+  <rect x="346" y="58" width="300" height="128" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="364" y="80" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">THE BELL (the response)</text>
+  <text x="364" y="100" font-size="10.5" fill="#e8edf3" font-family="sans-serif">migrate to NIST PQC, FASTER</text>
+  <text x="364" y="117" font-size="10" fill="#a5e5cd" font-family="sans-serif">8 cos: AMZN·ANTH·AAPL·CF·GOOG·</text>
+  <text x="364" y="132" font-size="10" fill="#a5e5cd" font-family="sans-serif">MSFT·OAI·ORCL (2 Dec) + CISA/NSA/ONCD</text>
+  <text x="364" y="154" font-size="10" fill="#a5e5cd" font-family="sans-serif">"no immediate, widespread threat"</text>
+  <text x="364" y="178" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">▼ …yet: hurry</text>
+
+  <!-- arrows down -->
+  <line x1="184" y1="186" x2="184" y2="214" stroke="#e58fb0" stroke-width="2"/>
+  <polygon points="178,214 184,226 190,214" fill="#e58fb0"/>
+  <line x1="496" y1="186" x2="496" y2="214" stroke="#5dcaa5" stroke-width="2"/>
+  <polygon points="490,214 496,226 502,214" fill="#5dcaa5"/>
+  <text x="340" y="204" font-size="9" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">sellers AND defenders say hurry with no fire — because the thief already holds the box ▼</text>
+
+  <!-- the clock -->
+  <rect x="34" y="230" width="612" height="120" rx="9" fill="#161b22" stroke="#34306a"/>
+  <text x="52" y="252" font-size="11.5" font-weight="700" fill="#b9b2f5" font-family="sans-serif">THE CLOCK THAT MATTERS — effective deadline = Q-day − (years a secret must live)</text>
+  <text x="52" y="274" font-size="10.5" fill="#e8edf3" font-family="sans-serif">steal ciphertext today (storage ~free); decrypt it when a quantum computer exists</text>
+  <text x="52" y="291" font-size="10.5" fill="#e8edf3" font-family="sans-serif">NIST IR 8547 (Oct 2026): RSA-2048 / P-256 DEPRECATED 2030</text>
+  <text x="52" y="308" font-size="10.5" fill="#e8edf3" font-family="sans-serif">ALL quantum-vulnerable public-key DISALLOWED 2035 (NCSC/NIST 2035; G7 2034)</text>
+  <text x="52" y="327" font-size="9.5" fill="#cfc9f7" font-family="sans-serif" font-style="italic">readiness averages 25/100 — IBM/CSA, 750 execs, 2026 (as reported)</text>
+
+  <!-- arrow down -->
+  <line x1="340" y1="350" x2="340" y2="372" stroke="#b9b2f5" stroke-width="2"/>
+  <polygon points="334,372 340,384 346,372" fill="#b9b2f5"/>
+  <text x="356" y="366" font-size="9" fill="#9aa7b6" font-family="sans-serif">so ↓</text>
+
+  <!-- stop -->
+  <rect x="34" y="388" width="300" height="118" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="52" y="410" font-size="11.5" font-weight="700" fill="#e58fb0" font-family="sans-serif">STOP: wait for the alarm bell</text>
+  <text x="52" y="430" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· "nothing broke" → file &amp; wait</text>
+  <text x="52" y="447" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· one algorithm welded in deep</text>
+  <text x="52" y="464" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· can't locate your own crypto</text>
+  <text x="52" y="481" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· price threat by "lock breaks"</text>
+  <text x="52" y="500" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">the alarm rings a decade too late</text>
+
+  <!-- start -->
+  <rect x="346" y="388" width="300" height="118" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="364" y="410" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">START: re-lock before the key</text>
+  <text x="364" y="430" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· INVENTORY — find every weak lock</text>
+  <text x="364" y="447" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· RE-LOCK by shelf-life (long-lived 1st)</text>
+  <text x="364" y="464" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· HYBRID PQC (classical + ML-KEM) now</text>
+  <text x="364" y="481" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· CRYPTO-AGILITY — a fitting, not a weld</text>
+  <text x="364" y="500" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">protect what's not yet carried off</text>
+
+  <!-- footer strip -->
+  <text x="340" y="530" font-size="9.5" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">Nothing broke tonight — that is why it is a board matter, not an incident.</text>
+  <text x="340" y="548" font-size="9.5" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif" font-style="italic">Don't price the threat by when the lock breaks · price it by how long your secret must live.</text>
+</svg>
+<div class="legend">
+  <span><i class="dot" style="background:#a5416a"></i>The dent — a theoretical break</span>
+  <span><i class="dot" style="background:#5dcaa5"></i>The bell — migrate faster</span>
+  <span><i class="dot" style="background:#b9b2f5"></i>The clock — harvest now, decrypt later</span>
+</div>
+</div>
+
+<h3>The dent vs the robbery — what is safe tonight, and what is already stolen</h3>
+<table>
+<tr><th>Safe tonight (the lock holds)</th><th>Already at risk (harvest now, decrypt later)</th></tr>
+<tr><td>Anthropic's attack is theoretical — "a nothingburger"</td><td>Long-lived secrets encrypted today can be stored and decrypted later</td></tr>
+<tr><td>Classical RSA/ECC and deployed ML-KEM are not broken</td><td>The thief needs no working quantum computer to <em>steal the box</em></td></tr>
+<tr><td>"No immediate and widespread threat" (CISA/NSA/ONCD)</td><td>Effective deadline = Q-day minus the secret's required lifetime</td></tr>
+<tr><td>A quantum machine to use the method does not exist</td><td>NIST dates the key: deprecate 2030, disallow 2035</td></tr>
+<tr><td>You can finish migration before any practical attack</td><td>You cannot un-steal ciphertext already carried off</td></tr>
+<tr><td>Your posture tonight: no panic</td><td>Your posture now: inventory, re-lock the long-lived, go agile</td></tr>
+</table>
+
+<h3>Why "the sealed hold" is the discipline that matters now</h3>
+<div class="card">
+<p>For a long year the worry was whether the servant was named, scoped, logged, loyal, reaping, funded and standing on ground you own. <strong>This week the question dropped below the floor: an AI lab dented the math under the new locks, and the whole stack told you to re-forge faster — with no fire tonight.</strong> The non-event is the lesson. Governance that stops at "nothing broke" cannot see harvest-now-decrypt-later, because the robbery leaves no alarm: the box is simply carried off, intact, to wait for a key whose year NIST has now posted. The estates that keep their standing will refuse the false comfort of a lock that holds tonight, count what must outlive the key, re-lock those secrets first, and build holds whose locks they can change — because the guild that called this lock finished just showed that no lock is.</p>
+</div>
+
+<h3>How it lands on legacy estates</h3>
+<div class="card">
+<p>Same seam this radar keeps returning to — <strong>be able to account for, and act on, what you run</strong> — now sharpened to <em>be able to find and re-forge the locks on what you sealed years ago.</em> On a legacy estate the cryptography is the least-mapped layer of all: RSA and ECC are scattered through decades of systems, in TLS configs, signing pipelines, databases, HSMs, embedded devices and third-party libraries, documented by no one and owned by everyone. That is why the first move is <strong>inventory</strong>, not migration — a cryptographic bill of materials, because you cannot re-lock a box you cannot find, and legacy estates are mostly boxes no one can find. Then <strong>re-lock by shelf-life</strong>: sort the inventory by how long each secret must stay secret, and move the long-lived first to hybrid PQC (classical + ML-KEM, so you lose nothing if either is later dented). Then <strong>go agile</strong>: wrap cryptography behind an interface you control so the algorithm is a fitting, not a weld — the exact "own the floor" discipline, one level down. And keep the whole refrain: the model is a rented stove; the knowledge is the larder; the gate is the one door; the passport names each agent; the census is the roll; the inspector asks for it; the keyring is which key each agent holds; the locksmith reads your own locks; the tide table is the quay any ship can dock at; the provenance is the papers that trace the work; the errand bounds what an agent can reach; the bell discloses when your own agent slips; the locusts are why you be whole before the swarm; the looking-glass is why you measure by an honest outside light; the livery is why you name every hand; the steward is why you keep one governed office; the surety is why your name is on the bond; the second wage is why you ask whose bread each advising agent eats; the two harvests is why you send it to reap; the purse is why you fund it like an employee; the foundation is why you own the ground the house stands on — and <em>the sealed hold is why, below even the floor, you must find and re-forge the locks on your longest-lived secrets against a key whose year is now named: inventory the hold, re-lock by shelf-life, and keep every lock a fitting you can change, so the secret that must outlive 2035 is not already sitting in a thief's hold tonight.</em></p>
+</div>
+
+<h3>Watch list this week</h3>
+<div class="card"><ul>
+  <li><strong>The event — AI as cryptanalyst.</strong> <strong>Anthropic (≈30 Nov–1 Dec): four theoretical papers, found with <em>unreleased</em> models, attack the lattice math under ML-KEM/ML-DSA; "no practical, real-world consequences" today; "a complete nothingburger"; RSA/ECC untouched (The Block; MIT Technology Review; Trail of Bits; Tenable, as reported).</strong> The threat is theoretical; the capability is new.</li>
+  <li><strong>The response — one bell from the whole stack.</strong> <strong>8 companies (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle) back CISA/NSA/ONCD guidance to accelerate NIST PQC migration (2 Dec); "no immediate and widespread threat" (OpenAI; CNBC; The Record, as reported).</strong> Urgency without emergency = harvest-now.</li>
+  <li><strong>The clock — the key's years are named.</strong> <strong>NIST IR 8547 (final, Oct 2026): RSA-2048 and P-256 deprecated by 2030; all quantum-vulnerable public-key disallowed by 2035 (NIST; TechTarget, as reported).</strong> The effective deadline is earlier, by the secret's lifetime.</li>
+  <li><strong>The standards you migrate to.</strong> <strong>FIPS 203 (ML-KEM, key encapsulation), 204 (ML-DSA, signatures) and 205 (SLH-DSA, hash-based signatures) — finalized 2024; hybrid deployment (classical + PQC) is the recommended path (NIST, background).</strong> Algorithm diversity is now a feature, not a hedge.</li>
+  <li><strong>The readiness gap.</strong> <strong>A 2026 IBM/Cloud Security Alliance survey of 750 executives put average post-quantum readiness at ~25/100 (CSA, as reported).</strong> The bell is ringing into a largely unprepared estate.</li>
+  <li><strong>National clocks stacking up.</strong> <strong>NCSC and NIST target 2035; the G7 targets 2034; Google targets its own migration by 2029 (as reported).</strong> The private timeline and the sovereign one are converging on the same decade.</li>
+  <li><strong>The prior rails still hold.</strong> <strong>EU AI Act high-risk regime live since 2 August 2026; MCP 2026-07-28 is the tool-connection layer; the model has commoditized while lock-in moved to infrastructure (the 22 Sep "Foundation" edition).</strong> Crypto-agility is the same own-the-floor discipline applied to the cipher.</li>
+</ul></div>
+</section>
+
+<section id="quotes">
+<h2>5 · Quotes That Catch the Eye</h2>
+<blockquote style="border-color:var(--coral)"><div class="q">A complete nothingburger.</div><div class="a">— reviewers / headline framing on Anthropic's lattice-cryptography papers (≈1 December 2026, as reported)</div></blockquote>
+<blockquote style="border-color:var(--blue)"><div class="q">[The results] do not have practical, real-world consequences for today's security systems.</div><div class="a">— Anthropic, on its own lattice-cryptography findings (as reported)</div></blockquote>
+<blockquote style="border-color:var(--amber)"><div class="q">[The advances] do not present an immediate and widespread threat.</div><div class="a">— Joint CISA / NSA / ONCD guidance, urging accelerated post-quantum migration all the same (2 December 2026, as reported)</div></blockquote>
+<blockquote style="border-color:var(--teal)"><div class="q">[We are] working to support organizations and governments in implementing this change across the internet.</div><div class="a">— Joint statement of Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle (2 December 2026, as reported)</div></blockquote>
+<blockquote><div class="q">"The lock holds tonight — the people who dented it said so first. That is not the question. The question is which of your secrets must stay secret past 2035, how many are already sitting in a thief's hold against a key NIST has now dated, and whether you can even find them to re-lock them. Harvest now, decrypt later: by the time the alarm rings, the robbery is a decade old."</div><div class="a">— the radar, on why a non-event this week is a board matter</div></blockquote>
+</section>
+
+<section id="numbers">
+<h2>6 · Numbers to Quote in a Meeting</h2>
+<table>
+<tr><th>Metric</th><th>Value</th><th>Source</th></tr>
+<tr><td>AI as cryptanalyst</td><td><span class="v">Anthropic (≈30 Nov–1 Dec 2026): four theoretical papers, found with <em>unreleased</em> Claude models, describe a quantum attack on the lattice math under ML-KEM/ML-DSA; "no practical, real-world consequences" today; RSA/ECC untouched; "a complete nothingburger"</span></td><td>The Block; MIT Technology Review; Trail of Bits; Tenable, as reported</td></tr>
+<tr><td>The joint bell</td><td><span class="v">8 companies — Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle — back CISA/NSA/ONCD guidance to accelerate NIST post-quantum migration (2 Dec 2026)</span></td><td>OpenAI; CNBC; The Record; cybersecuritynews, as reported</td></tr>
+<tr><td>Urgency without emergency</td><td><span class="v">CISA/NSA/ONCD: the advances "do not present an immediate and widespread threat" — yet urge faster migration (harvest-now-decrypt-later)</span></td><td>The Record; cybersecuritynews, as reported</td></tr>
+<tr><td>The key's years</td><td><span class="v">NIST IR 8547 (final, Oct 2026): RSA-2048 and P-256 deprecated by 2030; all quantum-vulnerable public-key cryptography disallowed by 2035</span></td><td>NIST; TechTarget, as reported</td></tr>
+<tr><td>National clocks</td><td><span class="v">NCSC and NIST target 2035; G7 targets 2034; Google targets its own migration by 2029</span></td><td>as reported</td></tr>
+<tr><td>The standards to migrate to</td><td><span class="v">FIPS 203 (ML-KEM), 204 (ML-DSA), 205 (SLH-DSA) — finalized 2024; hybrid (classical + PQC) is the recommended path</span></td><td>NIST, background</td></tr>
+<tr><td>The readiness gap</td><td><span class="v">Average enterprise post-quantum readiness ~25/100 (IBM/Cloud Security Alliance survey of 750 executives, 2026)</span></td><td>Cloud Security Alliance, as reported</td></tr>
+</table>
+</section>
+
+<section id="sowhat">
+<h2>7 · So What — Three Moves for the Next 30 Days</h2>
+<div class="card so"><ol class="moves">
+  <li><strong>Build the cryptographic inventory — you cannot re-lock a box you cannot find.</strong> This week eight hyperscalers and three U.S. agencies told everyone to migrate to NIST post-quantum faster, and most estates cannot say where their quantum-vulnerable cryptography even lives. <strong>This month, stand up a cryptographic bill of materials for your most critical systems: where RSA/ECC is used (TLS, signing, databases, HSMs, embedded devices, third-party libraries), and — the field that orders everything — how many years each protected secret must stay confidential.</strong> Report one number to the board: the share of critical systems whose cryptography is now inventoried versus unknown.</li>
+  <li><strong>Re-lock by shelf-life — move the long-lived secrets to hybrid PQC first, because they may already be stolen.</strong> Harvest-now-decrypt-later means anything whose secret must outlive the early-2030s is a live target today, against a key NIST dates to 2030 and 2035. <strong>This month, sort the inventory by confidentiality lifetime and begin re-encrypting the genuinely long-lived data and channels — IP, personal/clinical data, long-dated contracts, signing keys — in hybrid mode (classical + ML-KEM, so you lose nothing if either is later dented), leaving short-lived data for the orderly roadmap.</strong> Report the share of your longest-lived secrets now protected by post-quantum or hybrid cryptography.</li>
+  <li><strong>Build crypto-agility — keep every lock a fitting, never a weld.</strong> The sharpest lesson of the week was that a standard NIST had called finished could still be dented, so the resilient move is to be able to <em>change</em> algorithms, not to bet on one. <strong>This month, wrap cryptography behind an interface you control for at least your top systems, so the algorithm is a swappable component — the same "own the floor" discipline, one level down at the cipher — and require crypto-agility and a post-quantum roadmap, in writing, from every critical vendor (cloud, CDN, HSM, payment, identity).</strong> Report the share of critical systems and vendors that can swap cryptographic algorithms without a rebuild. <strong>The model is a rented stove; the knowledge is the larder; the gate is the one door; the passport names each agent; the census is the roll; the inspector asks for it; the keyring is which key each agent holds; the locksmith reads your own locks; the tide table is the quay any ship can dock at; the provenance is the papers that trace the work; the errand bounds what an agent can reach; the bell discloses when your own agent slips; the locusts are why you be whole before the swarm; the looking-glass is why you measure by an honest outside light; the livery is why you name every hand; the steward is why you keep one governed office; the surety is why your name is on the bond; the second wage is why you ask whose bread each advising agent eats; the two harvests is why you send it to reap; the purse is why you fund it like an employee; the foundation is why you own the ground the house stands on — and the sealed hold is why, below even the floor, you must find and re-forge the locks on your longest-lived secrets against a key whose year is now named: inventory the hold, re-lock by shelf-life, and keep every lock a fitting you can change, so no secret that must outlive 2035 is already sitting in a thief's hold tonight.</strong></li>
+</ol></div>
+</section>
+
+<footer>
+<p><strong>Sources:</strong> The event — Anthropic (≈30 Nov–1 Dec 2026): four theoretical papers, produced with unreleased Claude models, describing a quantum attack on the structured-lattice math under ML-KEM (FIPS 203) and ML-DSA (FIPS 204); "no practical, real-world consequences" today; classical RSA/ECC untouched; "a complete nothingburger" (The Block; MIT Technology Review; Trail of Bits; Tenable) · The response — joint statement of Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle (2 Dec 2026) backing CISA/NSA/ONCD guidance to accelerate NIST post-quantum migration; "do not present an immediate and widespread threat" (OpenAI; CNBC; The Record; cybersecuritynews) · The clock — NIST IR 8547 (final, Oct 2026): RSA-2048/P-256 deprecated 2030, all quantum-vulnerable public-key disallowed 2035 (NIST; TechTarget); national timelines NCSC/NIST 2035, G7 2034, Google 2029 · The standards — FIPS 203/204/205 finalized 2024, hybrid deployment recommended (NIST) · The readiness gap — average enterprise PQC readiness ~25/100 (IBM/Cloud Security Alliance, 750 executives) · The prior rails — the 22 September "Foundation" edition (model commoditization; infrastructure lock-in), EU AI Act (high-risk regime live since 2 August 2026), MCP 2026-07-28. The "sealed hold" framing — that the lock holds tonight while harvest-now-decrypt-later makes long-lived secrets a live target, so a house must inventory its cryptography, re-lock by shelf-life and build crypto-agility — is expressly the radar's reading, and the brief states plainly that the threat is theoretical. Figures are relayed from vendor and government announcements, cryptography-firm analysis and secondary coverage by the named outlets, surfaced via web search, and are marked "as reported"; direct fetches of several source pages were blocked by the compile environment's network egress proxy, so specific figures should be re-verified against the primary publications before republishing. Full links in <a href="sources.md">sources.md</a>.</p>
+<p>AI Tech Radar · generated 5 December 2026 · <a href="../index.html">← all editions</a> · <a href="../ask/index.html">Ask the Radar</a> · <a href="../ledger/index.html">Prediction Ledger</a> · <a href="../feed.xml">RSS feed</a></p>
+</footer>
+</div>
+
+<div id="tts" class="tts" hidden>
+  <button id="tts-toggle" class="tts-btn" aria-label="Play / pause">▶</button>
+  <button id="tts-stop" class="tts-btn" aria-label="Stop">■</button>
+  <div class="tts-info"><span class="s" id="tts-status">Listen</span><span class="n" id="tts-now"></span></div>
+  <label class="tts-rate">speed
+    <select id="tts-rate">
+      <option value="0.9">0.9×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.15">1.15×</option>
+      <option value="1.3">1.3×</option>
+      <option value="1.5">1.5×</option>
+    </select>
+  </label>
+</div>
+
+<script>
+(function(){
+  var synth = window.speechSynthesis;
+  var launch = document.getElementById('tts-launch');
+  var bar = document.getElementById('tts');
+  if(!synth || typeof SpeechSynthesisUtterance === 'undefined'){
+    if(launch){ launch.textContent = '🔇 Read-aloud not supported here'; launch.disabled = true; }
+    return;
+  }
+  var toggle = document.getElementById('tts-toggle');
+  var stopBtn = document.getElementById('tts-stop');
+  var rateSel = document.getElementById('tts-rate');
+  var statusEl = document.getElementById('tts-status');
+  var nowEl = document.getElementById('tts-now');
+
+  var queue = [], idx = 0, playing = false, paused = false, keepAlive = null, voice = null;
+
+  function pickVoice(){
+    var vs = synth.getVoices() || [];
+    voice = vs.find(function(v){return /en[-_]US/i.test(v.lang) && /samantha|female|google us english/i.test(v.name);})
+         || vs.find(function(v){return /^en/i.test(v.lang);}) || vs[0] || null;
+  }
+  pickVoice();
+  if(typeof synth.onvoiceschanged !== 'undefined'){ synth.onvoiceschanged = pickVoice; }
+
+  function clean(t){
+    return t.replace(/\s+/g,' ').replace(/[·•]/g,', ').replace(/[—–]/g,', ')
+            .replace(/→/g,' to ').replace(/×/g,' times').replace(/&/g,' and ').trim();
+  }
+  function pushItem(el, text){
+    if(text.length > 220){
+      (text.match(/[^.!?]+[.!?]*/g) || [text]).forEach(function(p){ var s=p.trim(); if(s) queue.push({el:el,text:s}); });
+    } else { queue.push({el:el, text:text}); }
+  }
+  function build(){
+    queue = [];
+    var sel = 'header.top h1, header.top .lede, section > h2, section h3, .card p, .card li, .num > div:nth-child(2), .sector .t, .sector li, blockquote .q, section table';
+    document.querySelectorAll(sel).forEach(function(node){
+      if(node.closest('#tts')) return;
+      if(node.tagName === 'TABLE'){
+        node.querySelectorAll('tr').forEach(function(tr,i){
+          if(i===0) return;
+          var cells = Array.prototype.map.call(tr.children, function(td){return td.textContent.trim();});
+          var t = clean(cells.join(', ')); if(t) pushItem(tr, t);
+        });
+      } else { var t = clean(node.textContent); if(t) pushItem(node, t); }
+    });
+  }
+  function highlight(el){
+    var prev = document.querySelector('.tts-reading'); if(prev) prev.classList.remove('tts-reading');
+    if(el){ el.classList.add('tts-reading');
+      var r = el.getBoundingClientRect();
+      if(r.top < 70 || r.bottom > window.innerHeight - 90){ el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }
+  }
+  function speakCurrent(){
+    if(idx >= queue.length){ stop(); return; }
+    var item = queue[idx];
+    highlight(item.el);
+    nowEl.textContent = item.text.length > 70 ? item.text.slice(0,67)+'…' : item.text;
+    var u = new SpeechSynthesisUtterance(item.text);
+    if(voice) u.voice = voice;
+    u.rate = parseFloat(rateSel.value) || 1;
+    u.onend = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    u.onerror = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    synth.speak(u);
+  }
+  function armKeepAlive(){ if(keepAlive) clearInterval(keepAlive); keepAlive = setInterval(function(){ if(playing && !paused){ synth.resume(); } }, 9000); }
+  function start(){
+    if(!queue.length) build();
+    synth.cancel(); idx = 0; playing = true; paused = false;
+    bar.hidden = false; toggle.textContent = '⏸'; statusEl.textContent = 'Playing';
+    armKeepAlive(); speakCurrent();
+  }
+  function pause(){ paused = true; synth.pause(); toggle.textContent = '▶'; statusEl.textContent = 'Paused'; }
+  function resume(){ paused = false; synth.resume(); toggle.textContent = '⏸'; statusEl.textContent = 'Playing'; }
+  function stop(){ playing = false; paused = false; synth.cancel(); toggle.textContent = '▶'; statusEl.textContent = 'Listen'; nowEl.textContent = ''; highlight(null); idx = 0; if(keepAlive){ clearInterval(keepAlive); keepAlive = null; } }
+
+  launch.addEventListener('click', start);
+  toggle.addEventListener('click', function(){
+    if(paused){ resume(); } else if(playing){ pause(); } else { start(); }
+  });
+  stopBtn.addEventListener('click', stop);
+  window.addEventListener('beforeunload', function(){ synth.cancel(); });
+})();
+</script>
+<script>/*themejs*/(function(){var b=document.getElementById("theme-toggle");if(!b)return;function ic(){b.textContent=document.documentElement.getAttribute("data-theme")==="light"?"☀️":"🌙";}ic();b.addEventListener("click",function(){var light=document.documentElement.getAttribute("data-theme")==="light";if(light){document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("radar-theme","dark");}catch(e){}}else{document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("radar-theme","light");}catch(e){}}ic();});})();</script>
+<!-- analytics: GoatCounter (privacy-friendly, no cookies) -->
+<script data-goatcounter="https://ai-radar.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
