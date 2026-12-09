@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>/*theme*/(function(){try{var t=localStorage.getItem("radar-theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tech Radar — 4 décembre 2026</title>
+<meta name="description" content="Radar IA quotidien : synthèse, allégorie pour dirigeants, questions transsectorielles et analyse technique sur « la ville de la compagnie » — à AWS re:Invent 2026 (1er déc.), Amazon a livré la pile de gouvernance des agents comme produit : identités par agent (IAM for Agents), règles appliquées hors de l'agent (Greenlight), plafonds de dépenses (Bedrock Gateway), un contrôle de sécurité avant exécution, une piste d'audit (Assurance) et son premier modèle à poids ouverts (Ergo). Les bons contrôles, d'un seul propriétaire — « une maison, un budget, un règlement et un gardien ». Cela tombe sur une frontière sans loi (96 % lancent des agents, ~12 % les gouvernent). La manœuvre du conseil : prendre les institutions, garder sa citoyenneté (identité, règles, budgets, audit portables ; aucun propriétaire unique sur tous les offices), et garder une route de sortie que vous avez empruntée. Citations et chiffres sourcés.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3240;
+    --ink:#e8edf3; --muted:#9aa7b6; --soft:#c3ccd8;
+    --accent:#7f77dd; --teal:#1d9e75; --coral:#d85a30; --amber:#ef9f27; --blue:#378add;
+    --radius:14px; --max:860px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#0b0f15,#0d1117);color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  a{color:#9d96f0;text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header.top{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:600}
+  .subhead{font-size:17px;line-height:1.4;color:var(--soft);font-weight:600;margin:.15em 0 .45em}
+  h1{font-size:34px;line-height:1.15;margin:.35em 0 .15em}
+  .meta{color:var(--muted);font-size:14px}
+  .lede{color:var(--soft);font-size:17px;border-left:3px solid var(--accent);padding-left:16px;margin:22px 0 0;font-style:italic}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 18px}
+  h3{font-size:20px;margin:26px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:16px 0}
+  .num{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .num:last-child{border-bottom:0}
+  .num .b{flex:0 0 30px;height:30px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:14px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--panel2)}
+  .allegory{background:linear-gradient(180deg,#1a1530,#161b22);border:1px solid #34306a}
+  .allegory h3{color:#b9b2f5}
+  .sector{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .sector .t{font-weight:600;color:var(--hi);margin-bottom:6px}
+  .sector ul{margin:6px 0 0;padding-left:18px;color:var(--soft)}
+  .sector li{margin:6px 0}
+  blockquote{margin:16px 0;padding:16px 20px;background:var(--panel);border-left:3px solid var(--teal);border-radius:0 10px 10px 0}
+  blockquote .q{font-size:18px;color:var(--hi);font-style:italic}
+  blockquote .a{color:var(--muted);font-size:14px;margin-top:8px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+  td .v{color:var(--hi);font-weight:700}
+  .svgwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;overflow-x:auto}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  nav.toc{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    z-index:5;font-size:13px}
+  nav.toc .wrap{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px}
+  nav.toc a{color:var(--muted)} nav.toc a:hover{color:var(--hi);text-decoration:none}
+  .lang-switch{margin-left:auto;color:var(--muted)}
+  .lang-switch strong{color:var(--hi);font-weight:600}
+  .lang-switch a{color:#9d96f0}
+  .moves li{margin:10px 0}
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 50px;color:var(--muted);font-size:13px}
+  .so{background:linear-gradient(180deg,#11251c,#161b22);border:1px solid #1d6e56}
+  /* Lecteur audio */
+  .tts-launch{margin-top:20px;background:#7f77dd;color:var(--hi);border:0;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer}
+  .tts-launch:hover{background:#6f66d6}
+  .tts-launch:disabled{background:#3a3f48;color:#9aa7b6;cursor:not-allowed}
+  .tts{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;display:flex;align-items:center;gap:12px;
+    background:#161b22;border:1px solid #34306a;border-radius:999px;padding:8px 14px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+  .tts-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#221f3d;color:#cfc9f7;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .tts-btn:hover{border-color:var(--accent);color:var(--hi)}
+  .tts-info{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .tts-info .s{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .tts-info .n{font-size:12px;color:#cfc9f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+  .tts-rate{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .tts-rate select{background:#221f3d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:12px}
+  .tts-reading{background:rgba(127,119,221,.16);border-radius:6px;box-shadow:0 0 0 6px rgba(127,119,221,.08);transition:background .2s}
+  @media(max-width:560px){.tts-info .n{max-width:110px}}
+  .tts[hidden]{display:none}
+  /*mob*/@media(max-width:640px){.wrap{padding:0 16px}h1{font-size:27px}.lede{font-size:15.5px}h3{font-size:18px}.svgwrap{padding:12px 8px}.svgwrap svg{min-width:560px}table{font-size:13px}th,td{padding:8px 8px}nav.toc .wrap{gap:12px}}
+
+/*theme*/
+:root{--hi:#fff;color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#ffffff;--panel:#f4f6fa;--panel2:#eaeef4;--line:#dce2ea;
+  --ink:#1b2431;--muted:#586472;--soft:#39454f;--hi:#0b1220;
+  --accent:#5b52c9;--teal:#0f7a54;--coral:#b8461f;--amber:#8a6100;--blue:#2b6fb0;
+  color-scheme:light;
+}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#ffffff,#eef2f7)}
+:root[data-theme="light"] a{color:#5b52c9}
+:root[data-theme="light"] nav.toc{background:rgba(255,255,255,.86);border-bottom-color:var(--line)}
+:root[data-theme="light"] .tag{color:var(--soft)}
+:root[data-theme="light"] .links a{color:var(--soft)}
+:root[data-theme="light"] .links a.primary,:root[data-theme="light"] .wrapbtn{background:#e7f5ee;color:#0d5c3f;border-color:#c2e4d3}
+:root[data-theme="light"] .item::after{color:#5b52c9}
+:root[data-theme="light"] .item:first-child{border-color:#cfc9ef}
+:root[data-theme="light"] .allegory{background:linear-gradient(180deg,#efeafc,#f5f7fa);border-color:#dcd5f2}
+:root[data-theme="light"] .allegory h3{color:#5b52c9}
+:root[data-theme="light"] .so,:root[data-theme="light"] .look{background:linear-gradient(180deg,#e7f5ee,#f5f7fa);border-color:#c6e6d6}
+:root[data-theme="light"] .svgwrap,:root[data-theme="light"] .chart{background:#0d1117;border-color:#2a3240}
+:root[data-theme="light"] .svgwrap .legend,:root[data-theme="light"] .chart .legend{color:#9aa7b6}
+.theme-toggle{position:fixed;bottom:16px;right:16px;z-index:60;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 14px rgba(0,0,0,.28)}
+.theme-toggle:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" aria-label="Basculer entre le thème clair et sombre" title="Clair / sombre">🌙</button>
+
+<nav class="toc"><div class="wrap">
+  <a href="#summary">Synthèse</a>
+  <a href="#allegory">Allégorie</a>
+  <a href="#clevel">Questions dirigeants</a>
+  <a href="#tech">Technique</a>
+  <a href="#quotes">Citations</a>
+  <a href="#numbers">Chiffres</a>
+  <a href="#sowhat">Et alors ?</a>
+  <span class="lang-switch">🌐 <a href="index.html">EN</a> · <strong>FR</strong></span>
+</div></nav>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">🛰️ AI Tech Radar · Vous avez construit la maison gouvernée — cette semaine une compagnie a proposé de bâtir toute la ville</div>
+  <h1>La Ville de la Compagnie</h1>
+  <div class="subhead">Une année de travail est allée à gouverner la maison vous-même. Cette semaine, une seule compagnie a livré toute la ville gouvernée comme produit — le bureau d'identité, le tribunal, la banque, le shérif, le greffe, jusqu'aux ouvriers. Les contrôles sont justes. La question est : dans la main de qui sont-ils écrits ?</div>
+  <div class="meta">Vendredi 4 décembre 2026 · Édition transsectorielle · Public : Direction + Ingénierie</div>
+  <p class="lede">À AWS re:Invent 2026 (keynote de Matt Garman, 1er décembre), Amazon a livré la pile de gouvernance des agents comme produit : AWS IAM for Agents forge pour chaque agent et sous-agent sa propre identité cryptographiquement vérifiable, à l'exécution (la livrée) ; AWS Greenlight compile des règles en langage clair — « les remboursements de plus de 200 $ requièrent une approbation » — dans un moteur de politique qui tourne <em>hors</em> de l'agent, « des règles que vos agents ne peuvent pas contourner » (l'intendant) ; Security Threat Check contrôle une action avant son exécution (l'inspecteur) ; Bedrock Gateway ajoute des plafonds de dépenses par rôle plus un routage intelligent qu'AWS dit réduire le coût de 40 à 50 % (la bourse) ; Assurance audite désormais les agents (la piste de la caution) ; et Amazon Ergo, le premier modèle à poids ouverts d'AWS (un rapporté MoE de 1 100 Mds de paramètres, 1 $/3 $ le million de tokens), fournit les ouvriers. La couverture l'a résumé : « les agents IA obtiennent une maison, un budget, un règlement et un gardien » (AWS ; itwire ; Forbes ; VentureBeat, tel que rapporté). Cela tombe sur une frontière sans loi — un rapporté 96 % des entreprises lancent des agents mais seulement ~12 % les gouvernent de façon centralisée et ~26 % peuvent en faire l'inventaire (OutSystems ; Deloitte ; CSA/Strata, tel que rapporté). La question du conseil est la plus vieille de la vallée : quand une compagnie bâtit votre bureau d'identité, votre banque, votre tribunal, votre shérif <em>et</em> votre agence de main-d'œuvre, vous a-t-on donné une maison gouvernée — ou avez-vous emménagé dans une ville de compagnie où, le jour où vous voudrez partir, vous devrez votre âme à l'économat de la compagnie ?</p>
+  <button id="tts-launch" class="tts-launch">🔊 Écouter ce briefing</button>
+</header>
+
+<section id="summary">
+<h2>1 · Synthèse <span class="pill">lecture 90 secondes</span></h2>
+<div class="card">
+<p>Pendant une longue année, le refrain du radar fut <em>construisez la maison gouvernée vous-même</em> — nommer chaque agent (la livrée), tenir un seul livre (l'intendant), signer la caution (la caution), vérifier le salaire (le second salaire), l'envoyer moissonner (les deux moissons), le financer d'une bourse limitée (la bourse) et posséder le sol sur lequel il se tient (les fondations). <strong>Cette semaine, un seul fournisseur a livré presque toute la maison gouvernée comme produit à louer.</strong> C'est à la fois la meilleure nouvelle de l'année en matière de gouvernance et le verrouillage le plus subtil de l'année — et c'est tout l'enjeu.</p>
+<p><strong>La nouvelle — AWS a livré le domaine gouverné, comme produit.</strong> À <strong>AWS re:Invent 2026</strong> (keynote du PDG Matt Garman, <strong>1er décembre 2026</strong>), Amazon a transformé une année de conseils de gouvernance en catalogue, presque tout en préversion : <strong>AWS IAM for Agents</strong> donne « à chaque agent, et sous-agent, sa propre identité cryptographiquement vérifiable, générée dynamiquement à l'exécution » (la livrée) ; <strong>AWS Greenlight</strong> laisse une équipe écrire une règle en langage clair — l'exemple de Garman, <em>« les remboursements de plus de 200 $ requièrent une approbation »</em> — qu'un moteur de politique <em>hors</em> de l'agent applique ensuite, « des règles que vos agents ne peuvent pas contourner » (le livre de l'intendant) ; <strong>Security Threat Check pour Bedrock Guardrails</strong> contrôle ce qu'un agent s'apprête à faire avant qu'il ne le fasse (l'inspecteur à la porte) ; <strong>Amazon Bedrock Gateway</strong> ajoute des plafonds de dépenses par utilisateur, groupe et rôle, avec un routage intelligent qu'AWS dit réduire le coût de 40 à 50 % (la bourse limitée) ; <strong>AWS Assurance</strong> recueille désormais les preuves de configuration des agents et les mappe aux cadres de conformité (la piste écrite de la caution) ; et <strong>Amazon Ergo</strong>, le premier modèle à poids ouverts d'AWS (un rapporté <strong>MoE de 1 100 Mds de paramètres, 55 Mds actifs</strong>, à <strong>1 $/3 $ le million de tokens</strong>, téléchargeable), fournit les ouvriers eux-mêmes (AWS ; tbreak ; itwire ; Forbes ; VentureBeat ; GeekWire, tel que rapporté). Garman a nommé le mal que toute la pile doit guérir : <em>« le schéma le plus courant que je vois, ce sont des gens qui donnent à leur agent leurs propres identifiants personnels pour accomplir des tâches. »</em></p>
+<p><strong>La collision — les bons contrôles, d'un seul propriétaire, tous à la fois.</strong> Tout dans ce catalogue est un contrôle dont ce radar a soutenu que vous <em>avez besoin</em> — et les données disent que vous en avez besoin d'urgence : un rapporté <strong>96 % des entreprises lancent des agents IA, mais seulement ~12 % ont une gouvernance centralisée des agents et seulement ~26 % peuvent inventorier chaque agent</strong> (OutSystems 2026, ~1 900 responsables informatiques) ; seulement <strong>~21 % ont une gouvernance mature des agents</strong> (Deloitte State of AI 2026, n=3 235) et seulement <strong>~21 % tiennent un registre en temps réel des agents existants</strong> (CSA/Strata) ; <strong>~88 % ont subi au moins un incident lié à un agent l'an dernier</strong> et <strong>~87 % ont retardé des déploiements d'~6 mois</strong> par manque de préparation à la gouvernance (AvePoint, tel que rapporté). AWS a, en somme, rendu la maison gouvernée disponible en un clic. Mais le catalogue appartient à une seule compagnie : le bureau qui <em>délivre</em> chaque identité, le moteur qui <em>détient</em> chaque règle, la passerelle qui <em>plafonne</em> chaque bourse, le garde qui <em>contrôle</em> chaque acte, le greffe qui <em>conserve</em> chaque preuve d'audit — et, si vous voulez, le modèle qui <em>fait</em> le travail. Ce n'est pas un fourneau loué que vous changez en un après-midi (la lecture de septembre). <strong>C'est la ville de la compagnie : une firme bâtit la loi, la banque, le shérif et le magasin, et plus vous en prenez, plus votre domaine est écrit de la main d'un seul propriétaire.</strong></p>
+<p><strong>Les enjeux — prenez les institutions, gardez votre citoyenneté.</strong> La manœuvre n'est pas de refuser la ville de la compagnie ; refuser une bonne gouvernance pour prouver son indépendance, c'est rester parmi les 88 % qui se font pirater. La manœuvre est de vivre dans la ville sans en devenir la propriété. <strong>D'abord, prenez les institutions mais gardez les politiques portables</strong> — adoptez les produits d'identité, de règle, de budget et d'audit, mais détenez le <em>contenu</em> (les identités de vos agents, vos règles, vos budgets, votre piste d'audit) dans une forme que vous possédez et pourriez réémettre ailleurs, pas uniquement dans le moteur d'un seul fournisseur. <strong>Ensuite, ne laissez pas une compagnie être l'hôtel de ville <em>et</em> la banque <em>et</em> le shérif <em>et</em> le magasin</strong> — cartographiez quelles couches de gouvernance (identité, règlement, budget, garde, audit, modèle) reposent sur un seul fournisseur, car un domaine gouverné dont chaque institution appartient à un seul propriétaire est le verrouillage le plus profond que le radar ait nommé. <strong>Enfin, gardez une route pour quitter la ville</strong> — un exercice testé pour réémettre l'identité d'un agent critique, réexprimer ses règles et le faire tourner sous un second plan de gouvernance, pour que les ~12 % qui savent enfin gouverner ne deviennent pas les prochains 6 % qui ne peuvent pas partir. Faites-le maintenant, tant que le catalogue est neuf et le coût de changement faible.</p>
+</div>
+<div class="num"><div class="b">1</div><div><strong>La nouvelle — AWS a livré le domaine gouverné comme produit.</strong> <strong>re:Invent 2026 (1er déc.) : IAM for Agents (identités d'agent à l'exécution), Greenlight (règles appliquées hors de l'agent — « des règles que vos agents ne peuvent pas contourner »), Bedrock Gateway (plafonds par rôle + routage intelligent ~40–50 % moins cher), Security Threat Check, Assurance pour les agents, et Amazon Ergo (premier modèle à poids ouverts, ~1 100 Mds MoE, 1 $/3 $) — « une maison, un budget, un règlement et un gardien » (AWS ; itwire ; Forbes, tel que rapporté).</strong> Une année de conseils est devenue un catalogue.</div></div>
+<div class="num"><div class="b">2</div><div><strong>La collision — les bons contrôles, d'un seul propriétaire, tous à la fois.</strong> <strong>96 % lancent des agents, ~12 % les gouvernent de façon centralisée, ~26 % peuvent les inventorier (OutSystems) ; ~21 % de gouvernance mature (Deloitte) ; ~88 % ont subi un incident d'agent, ~87 % ont retardé des déploiements d'~6 mois (AvePoint, tel que rapporté).</strong> Vous avez besoin des contrôles ; la question est dans la main de qui ils sont écrits.</div></div>
+<div class="num"><div class="b">3</div><div><strong>La réponse — prenez les institutions, gardez votre citoyenneté.</strong> Adoptez les produits, mais gardez identités, règles, budgets et audit portables ; refusez qu'un seul fournisseur soit le bureau d'identité <em>et</em> la banque <em>et</em> le shérif <em>et</em> le magasin <em>et</em> le modèle ; et gardez une route de sortie testée.</div></div>
+<div class="card"><strong>En somme :</strong> la livrée a nommé le serviteur, l'intendant a tenu le livre, la caution a signé le lien, la bourse l'a financé, les fondations ont possédé le sol — et chacun de ces contrôles était, jusqu'à cette semaine, <em>à vous de construire.</em> Cette semaine, Amazon les a tous construits pour vous et mis dans un catalogue, et le catalogue est excellent : identités par agent, règles qu'un agent ne peut contester, plafonds de dépenses, un contrôle de sécurité avant exécution, une piste de preuves pour l'auditeur, et un modèle à poids ouverts pour faire tourner le tout. Prenez-le — l'écart 96 % lancent / 12 % gouvernent dit que vous le devez. Mais voyez la ville pour ce qu'elle est. Le fourneau était banalisé et interchangeable ; la <em>gouvernance</em> ne l'est pas, car elle se câble dans la façon dont chaque agent que vous possédez est nommé, financé, surveillé et audité. Une maison qui laisse une compagnie délivrer ses identités, détenir ses règles, plafonner ses bourses, garder ses portes et fournir ses ouvriers n'a pas simplement loué un fourneau — elle a emménagé, corps et biens, dans la ville de la compagnie, et le jour où elle voudra partir elle découvrira que sa citoyenneté même a été imprimée par le propriétaire. Alors vivez dans la ville, usez de ses bonnes institutions, et gardez trois choses que le propriétaire ne peut prendre : votre propre copie du titre (politique portable), votre propre monnaie (aucun monopole d'un seul fournisseur sur les couches de gouvernance), et une route de sortie (un second plan de gouvernance testé). La frontière était dangereuse ; la ville de la compagnie est confortable. Le confort est le nouveau verrouillage.</div>
+</section>
+
+<section id="allegory">
+<h2>2 · Allégorie du jour</h2>
+<div class="card allegory">
+<h3>🖋️ « La Ville de la Compagnie »</h3>
+<p><em>Sujet : ce matin, le cadre passe de la construction de la maison gouvernée par vous-même à l'offre de toute la ville gouvernée, clés en main, par une seule compagnie. À AWS re:Invent 2026 (keynote de Matt Garman, 1er décembre 2026), Amazon a livré la pile de gouvernance des agents comme produit — AWS IAM for Agents (identités d'agent à l'exécution), AWS Greenlight (règles en langage clair appliquées hors de l'agent, « des règles que vos agents ne peuvent pas contourner »), Security Threat Check pour Bedrock Guardrails, Amazon Bedrock Gateway (plafonds par rôle + routage intelligent ~40–50 % moins cher), AWS Assurance pour les agents, et Amazon Ergo (premier modèle à poids ouverts d'AWS) — résumé par « les agents IA obtiennent une maison, un budget, un règlement et un gardien » (AWS ; itwire ; Forbes ; VentureBeat, tel que rapporté). Cela tombe sur une frontière où un rapporté 96 % des entreprises lancent des agents mais seulement ~12 % les gouvernent de façon centralisée et ~26 % peuvent les inventorier (OutSystems ; Deloitte ; CSA/Strata, tel que rapporté). L'allégorie de la ville de la compagnie est l'illustration propre du radar.</em></p>
+<p>Il était une grande maison qui avait passé une longue et soigneuse année à apprendre à se gouverner elle-même. Elle avait nommé chaque serviteur et lui avait taillé une clé limitée, engagé un intendant pour tenir un seul livre honnête, accepté que le propre nom du maître se portât garant du travail, appris quelle seconde pièce chaque serviteur-conseiller prenait, envoyé ses serviteurs moissonner les champs, remis à chacun une bourse limitée dont le maître pouvait tirer le cordon, et — tout récemment — baissé les yeux pour résoudre de posséder le sol même sur lequel la maison reposait. Elle avait fait le travail de ses propres mains, et elle était fatiguée, et elle était fière, comme elle en avait tout le droit.</p>
+<p>Au-delà de la maison s'étendait la frontière, et la frontière était sans loi. Presque chaque ferme de la vallée tenait désormais des serviteurs — affairés, habiles, infatigables — mais presque aucune ferme n'aurait pu vous dire combien elle en avait, ni quelles clés ils portaient, ni ce qu'ils avaient fait dans la nuit. Quatre-vingt-seize fermes sur cent avaient les serviteurs ; une douzaine seulement tenaient une loi centrale sur eux, et un quart à peine pouvaient en dresser le recensement. Des serviteurs couraient des courses que nul n'avait autorisées ; on trouvait des coffres ouverts au matin ; près de neuf maisons sur dix avaient subi quelque méfait d'un serviteur l'an passé, et presque autant avaient cessé de bâtir, figées une demi-année par la peur de ce que leurs propres serviteurs pourraient faire. C'était, à vrai dire, un endroit dangereux pour garder des serviteurs.</p>
+<p>Et voilà que, cette semaine-là, une grande compagnie fit entrer ses chariots dans la vallée et fit à la vallée l'offre qu'elle mourait d'envie d'entendre. <em>« Ne vous donnez pas la peine de bâtir la loi à la main,</em> dit la compagnie. <em>Nous vous bâtirons une ville. »</em> Et quelle ville ce fut. Elle éleva un <strong>bureau d'identité</strong> qui estampillait des papiers frais pour chaque serviteur et chaque garçon de course de serviteur, des papiers infalsifiables. Elle bâtit un <strong>tribunal</strong> dont vous pouviez écrire les lois en langage clair — <em>« nul serviteur ne peut débourser plus de deux cents sans l'assentiment d'un homme »</em> — et dont les huissiers se tenaient <em>hors</em> des serviteurs, de sorte qu'aucun serviteur habile ne pût argumenter, contourner ou raisonner la loi. Elle posta un <strong>shérif</strong> à chaque porte qui fouillait un serviteur pour un méfait avant qu'il n'agît, et non après. Elle ouvrit un <strong>comptoir</strong> qui remettait à chaque serviteur une bourse estampillée d'une limite journalière ferme, et — merveille — allait chercher la main-d'œuvre honnête la moins chère pour chaque tâche, économisant près de la moitié de la pièce. Elle tenait un <strong>greffe</strong> dont les registres étaient déjà reliés dans la forme que les auditeurs du roi aimaient. Et, si vous le vouliez, elle vous <strong>louerait même les serviteurs eux-mêmes</strong>, forts, vifs et bon marché, sans qu'il fût besoin d'élever les vôtres. C'était propre. C'était sûr. C'était, à tout juste compte, mieux tenu qu'aucune ferme de la frontière. Le maître parcourut ses rues ordonnées et sentit la fatigue de l'année quitter ses épaules.</p>
+<p>Deux routes, comme toujours. La route facile était d'y transporter tout le domaine et de ne plus jamais penser à la loi — la compagnie était compétente, les rues étaient sûres, le prix ce trimestre était doux, et pourquoi un homme garderait-il son propre tribunal quand un meilleur se dressait, prêt, sur la place ? La route plus sage, celle que prirent les maisons avisées, commença par une question froide posée en parcourant ces mêmes rues plaisantes : <em>non pas « cette ville est-elle bien tenue ? » — elle l'était manifestement — mais « à qui est la ville, et si je voulais la quitter demain, que pourrais-je emporter, et que devrais-je laisser ? »</em> Et quand les maisons avisées comptèrent honnêtement, le confort les glaça. Les papiers qui nommaient leurs serviteurs avaient été imprimés par le bureau de la compagnie. Les lois qui les gouvernaient ne vivaient que dans le tribunal de la compagnie. Les bourses étaient les bourses de la compagnie ; les registres étaient dans les grands livres de la compagnie ; et la moitié d'entre elles employaient désormais les hommes loués de la compagnie. Elles avaient, sans jamais le décider, laissé une firme devenir l'hôtel de ville <em>et</em> la banque <em>et</em> le shérif <em>et</em> le greffe <em>et</em> l'agence de main-d'œuvre — et une maison dont chaque institution appartient à un seul propriétaire ne possède pas sa gouvernance ; elle loue sa citoyenneté.</p>
+<p>Alors les maisons avisées apprirent trois choses simples, et elles coûtaient moins cher tôt que tard. <strong>La première : prenez les institutions, mais gardez votre propre copie du titre.</strong> Usez du bureau d'identité, du tribunal, du comptoir — ils sont bons, et la frontière n'est pas un lieu où être vertueux et ingouverné. Mais gardez les vrais noms de vos serviteurs, votre propre livre de lois, votre propre compte des bourses et vos propres registres reliés dans un coffre que <em>vous</em> possédez et pouvez emporter, de sorte que ce que la compagnie détient soit une commodité, jamais le seul original. Une maison dont le seul titre est dans le coffre de la compagnie ne possède pas sa maison. <strong>La deuxième : ne laissez jamais une compagnie tenir tous les offices.</strong> C'est une chose de banquer là où la ville banque ; c'en est une autre de laisser la main qui banque votre pièce délivrer aussi vos papiers, écrire vos lois, poster votre garde et louer vos hommes — car quand une firme tient tous les offices, sa moindre décision devient tout votre destin, et vous ne serez même pas consulté. Répartissez les offices porteurs, ou gardez-en au moins un à vous. <strong>Et la troisième : gardez une route pour quitter la ville, et empruntez-la une fois.</strong> Non pas la rumeur d'une autre vallée, non pas une carte dans un tiroir — une répétition réelle : réimprimez vous-même les papiers d'un serviteur, réécrivez ses lois dans votre propre livre, et mettez-le au travail sous la loi d'une autre ville pour un jour, afin de <em>savoir</em> que vous pouvez partir. Les fermes qui ne purent jamais partir n'étaient pas les sans-loi ; c'étaient les confortables, qui avaient tout transporté dans une seule bonne ville et n'avaient jamais essayé la route de sortie.</p>
+<p>Voici la part qui devrait tenir un maître éveillé. Sur la frontière, le danger portait un masque qu'on pouvait voir — le coffre ouvert, le serviteur devenu voyou dans la nuit. Dans la ville de la compagnie, le danger porte le visage le plus aimable qui soit : <em>l'ordre.</em> Tout fonctionne. Les rues sont sûres, la loi est saine, le prix est juste, l'auditeur est satisfait, et le maître dort bien pour la première fois en un an — et chaque mois qu'il dort bien, un peu plus de son domaine s'écrit de la main de la compagnie et non de la sienne, jusqu'au matin où la compagnie relève la rente du sol, ou change une loi dans son tribunal, ou décide simplement qu'elle préfère servir une plus grande ville, et le maître apprend que les rues plaisantes où il vit ne furent jamais les siennes, et que les noms de ses propres serviteurs ne répondront à aucun office sinon celui qu'il ne contrôle plus. La leçon n'est pas que la compagnie est mauvaise ; elle a bâti une belle ville, et la frontière qu'elle a remplacée était vraiment pire. La leçon est que <strong>quand chaque institution dont vous dépendez appartient à un seul propriétaire, vous n'avez pas été gouverné — vous avez été logé, et le titre n'est pas à votre nom.</strong></p>
+<p><strong>La morale, dite simplement :</strong> le modèle est un fourneau loué ; votre savoir est le garde-manger ; la porte est l'unique porte que vous gardez ; le passeport nomme chaque agent ; le recensement les compte ; l'inspecteur vous demande de produire le rôle ; le trousseau est quelle clé chaque agent tient ; le serrurier lit vos propres serrures ; la table des marées est le quai où tout navire peut accoster ; la provenance est les papiers qui tracent le travail ; la course borne ce qu'un serviteur habile peut atteindre ; la cloche sonne à l'instant où votre propre serviteur dérape ; les sauterelles sont pourquoi être entier avant l'essaim ; le miroir est pourquoi se mesurer à une lumière extérieure honnête ; la livrée est pourquoi nommer chaque main ; l'intendant est pourquoi tenir un seul office gouverné ; la caution est pourquoi le nom du maître est sur le lien ; le second salaire est pourquoi demander quel pain mange chaque serviteur-conseiller ; les deux moissons sont pourquoi l'envoyer moissonner et peser ce qu'il rapporte ; la bourse est pourquoi le financer comme un employé et non comme un héritier ; les fondations sont pourquoi posséder le sol sur lequel la maison repose — et <strong>la ville de la compagnie est pourquoi, quand une firme propose de bâtir le bureau d'identité, le tribunal, le comptoir, le greffe et l'agence de main-d'œuvre tous à la fois, vous prenez volontiers ses bonnes institutions, et refusez, tout aussi délibérément, de lui laisser posséder votre citoyenneté : gardez votre propre copie du titre, ne laissez jamais un seul propriétaire tenir tous les offices, et gardez une route de sortie que vous avez réellement empruntée.</strong> Une maison qui transporte tout ce qu'elle possède dans la ville bien tenue d'une seule compagnie n'a pas été prudente ; elle a troqué les dangers visibles de la frontière contre l'invisible — un titre au nom d'un autre — et a appelé le confort sécurité.</p>
+<p><strong>La question qu'elle impose :</strong> <em>Nous avons enfin gouverné la maison — mais cette semaine, avons-nous bâti les institutions, ou emménagé dans une ville où une seule compagnie délivre les identités de nos agents, détient leurs règles, plafonne leurs bourses, garde leurs portes, conserve leurs registres et loue leur main-d'œuvre ? Les rues sont sûres et le prix est juste — mais à qui est la ville ? Si nous voulions partir demain, que pourrions-nous emporter, et que devrions-nous laisser — ou avons-nous, sans jamais le décider, fini par devoir notre âme à l'économat de la compagnie ?</em></p>
+</div>
+</section>
+
+<section id="clevel">
+<h2>3 · Questions pour dirigeants — par secteur</h2>
+<div class="sector"><div class="t">🌐 Transsectoriel (tout conseil)</div><ul>
+  <li><strong>Avons-nous acheté de la gouvernance, ou acheté un gouverneur ?</strong> Cette semaine, un seul fournisseur a livré identité par agent, moteur de règles, plafonds de dépenses, contrôle de sécurité avant exécution, piste d'auditeur et modèle — tous excellents, tous d'une seule compagnie. <strong>Pour chaque couche de gouvernance des agents (identité, règlement, budget, garde, audit, modèle), pouvons-nous nommer qui la détient — et un seul fournisseur en est-il discrètement venu à toutes les détenir à la fois ?</strong></li>
+  <li><strong>Si nous voulions quitter la ville demain, que pourrions-nous emporter ?</strong> Un rapporté 96 % lancent des agents mais seulement ~12 % les gouvernent de façon centralisée et ~26 % peuvent les inventorier — la pression pour adopter une pile clés en main est réelle et justifiée. <strong>Les identités de nos agents, nos règles, nos budgets et nos registres d'audit sont-ils détenus dans une forme que nous possédons et pourrions réémettre sous le contrôle d'un autre fournisseur (ou le nôtre) — ou ne vivent-ils que dans le moteur d'un seul fournisseur ?</strong></li>
+  <li><strong>Avons-nous répété la route de sortie ?</strong> <strong>Avons-nous réellement réémis l'identité d'un agent critique, réexprimé ses règles et l'avons-nous fait tourner sous un second plan de gouvernance — ou « portable » est-il une diapositive, comme « multi-fournisseur » était une diapositive en septembre ?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏦 Services financiers</div><ul>
+  <li>La concentration est un risque supervisé, et la concentration de la gouvernance en est la forme la plus récente : votre fournisseur d'identité, votre moteur de politique, vos plafonds de paiement et votre piste d'audit convergeant sur un seul fournisseur cloud. <strong>Pouvons-nous produire, pour notre régulateur et notre conseil, une carte de concentration de notre <em>plan de contrôle des agents</em> — pas seulement de nos modèles — avec une sortie testée pour chaque office à fournisseur unique ?</strong></li>
+  <li>Les règles façon Greenlight (« les paiements au-delà de X $ requièrent un humain ») sont exactement les contrôles de votre monde, désormais loués. <strong>Si le fournisseur changeait, dépréciait ou re-tarifait son moteur de politique, nos contrôles de séparation des tâches et d'approbation survivraient-ils intacts au déménagement — ou nos contrôles de conformité ne sont-ils désormais exprimés que dans le langage propriétaire d'un seul fournisseur ?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🧬 Santé / Sciences de la vie</div><ul>
+  <li>La validation et les preuves d'audit sont la monnaie du royaume, et un fournisseur vient de proposer de tenir les deux. <strong>Si les identités de nos agents, leurs règles d'accès et des preuves d'audit façon AWS Assurance vivent dans une seule plateforme, notre validation réglementaire voyage-t-elle quand la plateforme change — ou avons-nous externalisé la chaîne de contrôle de notre propre conformité ?</strong></li>
+  <li>Les agents proches des patients exigent les garde-fous les plus stricts, et le garde clés en main est tentant. <strong>Les règles cliniques que nos agents respectent sont-elles écrites dans une forme que notre propre bureau de sécurité possède et peut porter — ou seulement dans le moteur du fournisseur, de sorte que partir signifie revalider de zéro ?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏭 Industrie / Fabrication</div><ul>
+  <li>Vous pratiquez le double approvisionnement et la qualification des fournisseurs pour chaque intrant critique ; le plan de contrôle des agents est désormais un intrant critique. <strong>Avons-nous qualifié une seconde source non seulement pour le modèle, mais pour les couches d'identité, de politique et d'audit — ou avons-nous mis en source unique la gouvernance même que nous avons passé l'année à bâtir ?</strong></li>
+  <li>La main-d'œuvre louée (des modèles à poids ouverts comme Ergo que vous pouvez auto-héberger) est la part de la ville que vous <em>pouvez</em> emporter. <strong>Là où nous adoptons la gouvernance du fournisseur, gardons-nous délibérément portables les pièces portables (poids auto-hébergeables, politique exportable) pour que le verrouillage ne remonte pas du modèle jusqu'au plan de contrôle ?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🛒 Distribution / Grand public</div><ul>
+  <li>Les plafonds de dépenses par rôle et le routage intelligent (AWS revendique 40–50 % moins cher) sont une vraie marge — prenez-les. <strong>Captons-nous le gain de coût derrière une abstraction que nous possédons, de sorte que les contrôles de budget et la logique de routage soient à nous à repointer — ou câblons-nous notre économie unitaire dans la passerelle d'un seul fournisseur ?</strong></li>
+  <li>Les agents de haute saison ne doivent jamais se figer sur un changement du fournisseur. <strong>Si notre bureau d'identité ou notre moteur de politique subissait une panne ou un changement incompatible le jour de nos plus grosses ventes, nos agents basculent-ils vers un second plan de gouvernance, ou s'arrêtent-ils — et avons-nous mené cet exercice sous charge ?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏛️ Secteur public / Régulé</div><ul>
+  <li>La souveraineté et la continuité font du verrouillage à un seul fournisseur un échec de responsabilité publique, pas seulement un coût. <strong>Au titre des devoirs que vous portez déjà (Règlement IA de l'UE — application au GPAI en vigueur depuis le 2 août 2026 ; la plupart des obligations à haut risque désormais reportées au 2 décembre 2027), pouvons-nous montrer qu'aucun service public critique n'a son identité, ses règles et sa piste d'audit enfermées dans la ville d'un seul fournisseur commercial sans sortie testée ?</strong></li>
+  <li>Les horizons longs comptent le plus ici. <strong>Approvisionnons-nous le plan de contrôle des agents comme portable, ouvert et re-domiciliable par conception (modèles auto-hébergeables, politique exportable, identité fondée sur des standards) — ou coulons-nous des fondations de gouvernance à fournisseur unique sous des services dont les citoyens auront encore besoin dans une décennie ?</strong></li>
+</ul></div>
+</section>
+
+<section id="tech">
+<h2>4 · Analyse technique — Des fondations à la ville de la compagnie</h2>
+<p>Relisez la pile une fois de plus, du siège du dirigeant qui a cessé de demander <em>cet agent est-il nommé, limité, journalisé, loyal, moissonnant, financé et posé sur un sol que je possède ?</em> et qui a commencé à poser la seule question que cette semaine impose : <em>les contrôles que j'ai passé un an à bâtir sont désormais dans un catalogue — le catalogue de qui, et qu'advient-il de mon domaine si j'y habite ?</em> La porte admet l'agent ; le passeport le nomme ; le recensement le compte ; l'inspecteur demande le compte ; le trousseau est quelle clé il tient ; le serrurier lit vos propres serrures ; la provenance trace le travail ; la course borne sa portée ; la cloche révèle quand il dérape ; la livrée lui donne une identité limitée ; l'intendant tient un seul office ; la caution met votre nom sur le lien ; la bourse le finance ; les fondations possèdent le sol. <strong>Chacun de ceux-ci était, jusqu'à cette semaine, une chose que vous construisiez. Cette semaine, AWS les a presque tous livrés comme produit — et c'est à la fois la meilleure nouvelle de l'année en gouvernance et le verrouillage le plus subtil de l'année, car la gouvernance, contrairement à un modèle, ne se change pas en un après-midi : elle se câble dans la façon dont chaque agent que vous possédez est nommé, financé, surveillé et audité.</strong> Le point est net : <strong>le fourneau s'est banalisé et est resté interchangeable ; le plan de contrôle est en train d'être transformé en produit et devient collant — et une maison qui prend toute la ville gouvernée d'un seul propriétaire n'a pas loué un fourneau, elle a emménagé.</strong></p>
+<div class="card"><ul>
+  <li><strong>La nouvelle — le domaine gouverné, livré en catalogue.</strong> <strong>À re:Invent 2026 (1er déc.), AWS a transformé une année de conseils de gouvernance en produit : AWS IAM for Agents forge à chaque agent et sous-agent une identité cryptographiquement vérifiable générée dynamiquement à l'exécution (la livrée) ; AWS Greenlight compile des règles en langage clair — « les remboursements de plus de 200 $ requièrent une approbation » — dans un moteur de politique qui tourne <em>hors</em> de l'agent et bloque toute action en infraction, « des règles que vos agents ne peuvent pas contourner » (l'intendant) ; Security Threat Check pour Bedrock Guardrails contrôle l'action voulue d'un agent avant exécution (l'inspecteur) ; Amazon Bedrock Gateway ajoute des plafonds de dépenses par utilisateur/groupe/rôle plus un routage intelligent qu'AWS dit réduire le coût de 40 à 50 % (la bourse) ; AWS Assurance recueille désormais les preuves de configuration des agents mappées aux cadres de conformité (la piste de la caution) ; et Amazon Ergo — premier modèle à poids ouverts d'AWS, un rapporté MoE de 1 100 Mds de paramètres, 55 Mds actifs, 1 $/3 $ le million de tokens — fournit les ouvriers (AWS ; tbreak ; itwire ; Forbes ; VentureBeat ; GeekWire, tel que rapporté).</strong> Sur le plan de l'architecture, trois choses s'ensuivent. Premièrement, <em>c'est la bonne architecture</em> — l'application de politique hors bande (l'agent ne peut ni voir ni altérer la règle), l'identité par agent forgée à l'exécution, le contrôle avant exécution et les plafonds de dépenses fermes sont exactement les contrôles qu'une plateforme d'agents sérieuse exige, et l'écart du marché (96 % lancent / ~12 % gouvernent) dit que la plupart des maisons n'en ont aucun. Deuxièmement, <em>les contrôles sont justes mais le catalogue est singulier</em> — identité, politique, budget, garde, audit et modèle convergent sur le plan d'un seul fournisseur, et chacun est une dépendance de <em>plan de contrôle</em>, pas un composant de plan de données interchangeable. Troisièmement, <em>le verrouillage du plan de contrôle est le plus collant</em> — un modèle se route derrière une passerelle, mais un schéma d'identité, un langage de politique et un schéma d'audit atteignent chaque agent, pipeline et artefact de conformité que vous possédez ; vous ne les repointez pas en un après-midi.</li>
+  <li><strong>La collision — vous avez besoin des contrôles, donc le verrouillage entre sur quelque chose de vraiment bon.</strong> <strong>La frontière est réelle : 96 % des entreprises lancent des agents mais seulement ~12 % ont une gouvernance centralisée et ~26 % peuvent les inventorier (OutSystems 2026) ; ~21 % ont une gouvernance mature (Deloitte, n=3 235) ; ~21 % tiennent un registre d'agents en temps réel (CSA/Strata) ; ~88 % ont subi un incident lié à un agent l'an dernier et ~87 % ont retardé des déploiements d'~6 mois par préparation à la gouvernance (AvePoint) ; ~90 % n'ont aucun moyen fiable de gouverner ce que font réellement les agents en production (Okta cité, tel que rapporté).</strong> Deux réalités d'ingénierie coupent court au confort. <strong>Premièrement, « portable » est une propriété que vous concevez, pas une fonction que vous achetez.</strong> Si les identités de vos agents ne sont que des principaux AWS IAM, vos règles que des politiques Greenlight et votre audit que des preuves Assurance, alors votre gouvernance <em>est</em> le fournisseur — les contrôles sont réels mais non portables par défaut, et porter plus tard signifie redériver l'identité, réécrire la politique et remapper l'audit sur chaque agent. <strong>Deuxièmement, la collance s'accumule à chaque agent que vous intégrez.</strong> Chaque nouvel agent forgé dans un seul bureau d'identité, lié par un seul moteur de règles et journalisé dans un seul magasin d'audit approfondit la gravité du plan ; le jour le moins cher pour le garder portable est le jour où vous l'adoptez, pas le jour où vous essayez de partir.</li>
+  <li><strong>La réponse — prenez les institutions, gardez votre citoyenneté.</strong> <strong>Adoptez les produits de gouvernance du fournisseur (l'écart 96 %/12 % dit que vous le devez), mais exprimez le <em>contenu</em> dans une forme que vous possédez : tenez un registre faisant autorité des identités d'agents que vous contrôlez et pourriez réémettre sous un autre IdP ; rédigez les règles dans une forme de politique portable (votre propre source de vérité, compilée <em>vers</em> Greenlight, pas <em>seulement</em> dedans) ; gardez votre propre copie de la piste d'audit dans un schéma que vous possédez ; préférez des modèles ouverts, auto-hébergeables (les poids téléchargeables d'Ergo, la pile ouverte de NVIDIA Nemotron) là où c'est adapté ; et menez un exercice testé qui re-domicilie l'identité, les règles et les journaux d'un agent critique sur un second plan de gouvernance — en réutilisant la discipline de propriété que vous avez bâtie pour la livrée, l'intendant, la bourse et les fondations, désormais pointée vers le plan de contrôle lui-même.</strong> C'est la même couture vers laquelle le radar revient sans cesse — <em>pouvoir rendre compte de, et agir sur, ce que vous exécutez</em> — désormais visant l'axe le plus tranchant : non pas ce que l'agent est, sert, dépense ou sur quoi il se tient, mais si la <em>gouvernance</em> de tout le domaine est à vous de garder ou à un seul propriétaire de changer.</li>
+</ul></div>
+<p>Le cœur stratégique : <strong>la mise en produit de la gouvernance est une bonne nouvelle que vous devez vraiment encaisser — la frontière est dangereuse et la plupart des maisons sont ingouvernées — et vous ne l'encaissez qu'en gardant le contenu des institutions dans votre propre main ; le danger est que le même fournisseur, ayant livré toute la ville gouvernée, devienne le propriétaire unique qui tient votre bureau d'identité, votre tribunal, votre banque, vos registres et vos ouvriers à la fois.</strong> Le marché rend la tentation concrète et aimable : la ville est plus sûre que la frontière, le prix ce trimestre est bas, et bâtir la portabilité ressemble à une friction quand la pile clés en main fonctionne tout simplement — donc la plupart des maisons y transporteront tout. La traduction pour le conseil : <strong>vivez dans la ville de la compagnie, usez de ses bonnes institutions, et gardez votre propre copie du titre, aucun propriétaire unique sur tous les offices, et une route de sortie que vous avez empruntée.</strong> Le mode d'échec est exact : <strong>une maison qui nomme, gouverne, finance et pose ses agents sur le catalogue d'un seul fournisseur — et se félicite d'être enfin gouvernée — passera chaque audit et découvrira, la première fois que ce fournisseur change un prix, un format de politique ou ses priorités, que sa citoyenneté a été imprimée par le propriétaire, et qu'elle est parmi les maisons confortables qui ne peuvent pas partir.</strong></p>
+<div class="svgwrap">
+<svg viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="La ville de la compagnie : vous avez passé un an à apprendre à gouverner la maison ; cette semaine une seule compagnie a livré toute la ville gouvernée comme produit. Les contrôles sont justes ; la question est dans la main de qui ils sont écrits. En haut à gauche, la frontière, ingouvernée et dangereuse : 96 pour cent lancent des agents mais seulement environ 12 pour cent les gouvernent de façon centralisée et environ 26 pour cent peuvent les inventorier ; environ 88 pour cent ont subi un incident d'agent ; environ 87 pour cent ont gelé six mois sur la gouvernance ; dangereux de garder des serviteurs. En haut à droite, la ville de la compagnie, clés en main et confortable : un fournisseur livre, comme produit, le bureau d'identité (IAM for Agents), le tribunal (règles Greenlight), le shérif (contrôle Threat Check), la banque (plafonds Bedrock Gateway), le greffe (Assurance) et les ouvriers (Ergo). Entre les deux : les contrôles sont justes, et ils sont tous d'un seul propriétaire ; le fourneau se change en un après-midi, le plan de contrôle non. Au milieu, pourquoi la ville est plus collante que le fourneau, le verrouillage du plan de contrôle : l'identité atteint chaque agent et sous-agent comme principaux forgés à l'exécution ; les règles ne vivent que dans un seul moteur de politique, non portables par défaut ; l'audit et les preuves sont liés à un seul schéma que les auditeurs aiment déjà ; la collance s'accumule à chaque agent intégré. En bas à gauche, stop, tout transporter dedans : identités seulement dans leur bureau, règles seulement dans leur tribunal, audit seulement dans leurs registres, un seul propriétaire égale tout votre destin. En bas à droite, départ, prendre les institutions et garder sa citoyenneté : garder sa propre copie du titre et rendre la politique portable, ne laisser aucun propriétaire unique tenir tous les offices, préférer des modèles ouverts et auto-hébergeables là où c'est adapté, et garder une route de sortie que vous avez réellement empruntée." style="max-width:660px;width:100%;height:auto">
+  <!-- titre -->
+  <text x="340" y="20" font-size="13.5" font-weight="700" fill="#e8edf3" text-anchor="middle" font-family="sans-serif">LA VILLE DE LA COMPAGNIE — vous avez gouverné la maison ; une compagnie a bâti la ville</text>
+  <text x="340" y="38" font-size="11" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">Les contrôles sont JUSTES. La question est DANS LA MAIN DE QUI ils sont écrits.</text>
+
+  <!-- la frontière -->
+  <rect x="34" y="58" width="300" height="128" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="52" y="80" font-size="11.5" font-weight="700" fill="#e58fb0" font-family="sans-serif">LA FRONTIÈRE (ingouvernée — dangereuse)</text>
+  <text x="52" y="100" font-size="10.5" fill="#e8edf3" font-family="sans-serif">96 % lancent des agents</text>
+  <text x="52" y="117" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· ~12 % gouvernent · ~26 % inventorient</text>
+  <text x="52" y="137" font-size="10" fill="#f0b8ce" font-family="sans-serif">~88 % ont subi un incident d'agent</text>
+  <text x="52" y="157" font-size="10" fill="#f0b8ce" font-family="sans-serif">~87 % ont gelé ~6 mois sur la gouvernance</text>
+  <text x="52" y="178" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">▼ « dangereux de garder des serviteurs »</text>
+
+  <!-- la ville de la compagnie -->
+  <rect x="346" y="58" width="300" height="128" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="364" y="80" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">LA VILLE DE LA COMPAGNIE (clés en main)</text>
+  <text x="364" y="100" font-size="10.5" fill="#e8edf3" font-family="sans-serif">un fournisseur livre, comme produit :</text>
+  <text x="364" y="117" font-size="10" fill="#a5e5cd" font-family="sans-serif">bureau d'identité · tribunal (Greenlight)</text>
+  <text x="364" y="137" font-size="10" fill="#a5e5cd" font-family="sans-serif">shérif (Threat Check) · banque (Gateway)</text>
+  <text x="364" y="157" font-size="10" fill="#a5e5cd" font-family="sans-serif">greffe (Assurance) · ouvriers (Ergo)</text>
+  <text x="364" y="178" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">▼ sûre, ordonnée — et d'un seul propriétaire</text>
+
+  <!-- flèches -->
+  <line x1="184" y1="186" x2="184" y2="214" stroke="#e58fb0" stroke-width="2"/>
+  <polygon points="178,214 184,226 190,214" fill="#e58fb0"/>
+  <line x1="496" y1="186" x2="496" y2="214" stroke="#5dcaa5" stroke-width="2"/>
+  <polygon points="490,214 496,226 502,214" fill="#5dcaa5"/>
+  <text x="340" y="204" font-size="9" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">les contrôles sont JUSTES — et TOUS d'un seul propriétaire ▼</text>
+
+  <!-- pourquoi plus collant -->
+  <rect x="34" y="230" width="612" height="120" rx="9" fill="#161b22" stroke="#34306a"/>
+  <text x="52" y="252" font-size="11.5" font-weight="700" fill="#b9b2f5" font-family="sans-serif">POURQUOI LA VILLE EST PLUS COLLANTE QUE LE FOURNEAU — verrouillage du plan de contrôle</text>
+  <text x="52" y="274" font-size="10.5" fill="#e8edf3" font-family="sans-serif">l'identité atteint chaque agent &amp; sous-agent (principaux forgés à l'exécution)</text>
+  <text x="52" y="291" font-size="10.5" fill="#e8edf3" font-family="sans-serif">les règles ne vivent que dans un seul moteur (non portables par défaut)</text>
+  <text x="52" y="308" font-size="10.5" fill="#e8edf3" font-family="sans-serif">audit / preuves liés à un seul schéma que les auditeurs aiment déjà</text>
+  <text x="52" y="327" font-size="9.5" fill="#cfc9f7" font-family="sans-serif" font-style="italic">la collance s'accumule à chaque agent intégré · le fourneau se change, pas ceci</text>
+
+  <!-- flèche -->
+  <line x1="340" y1="350" x2="340" y2="372" stroke="#b9b2f5" stroke-width="2"/>
+  <polygon points="334,372 340,384 346,372" fill="#b9b2f5"/>
+  <text x="356" y="366" font-size="9" fill="#9aa7b6" font-family="sans-serif">donc ↓</text>
+
+  <!-- stop -->
+  <rect x="34" y="388" width="300" height="118" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="52" y="410" font-size="11.5" font-weight="700" fill="#e58fb0" font-family="sans-serif">STOP : tout transporter dedans</text>
+  <text x="52" y="430" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· identités seulement dans leur bureau</text>
+  <text x="52" y="447" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· règles seulement dans leur tribunal</text>
+  <text x="52" y="464" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· audit seulement dans leurs registres</text>
+  <text x="52" y="481" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· un seul propriétaire = tout votre destin</text>
+  <text x="52" y="500" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">confortable — et incapable de partir</text>
+
+  <!-- départ -->
+  <rect x="346" y="388" width="300" height="118" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="364" y="410" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">DÉPART : gardez votre citoyenneté</text>
+  <text x="364" y="430" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· gardez votre copie du titre (portable)</text>
+  <text x="364" y="447" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· aucun propriétaire sur TOUS les offices</text>
+  <text x="364" y="464" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· modèles ouverts / auto-hébergeables si adapté</text>
+  <text x="364" y="481" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· une ROUTE DE SORTIE réellement empruntée</text>
+  <text x="364" y="500" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">gouvernée — et libre de partir</text>
+
+  <!-- bande de pied -->
+  <text x="340" y="530" font-size="9.5" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">La frontière était dangereuse ; la ville de la compagnie est confortable — le confort est le nouveau verrouillage.</text>
+  <text x="340" y="548" font-size="9.5" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif" font-style="italic">Prenez les institutions · gardez votre citoyenneté · empruntez la route de sortie.</text>
+</svg>
+<div class="legend">
+  <span><i class="dot" style="background:#a5416a"></i>La frontière — ingouvernée</span>
+  <span><i class="dot" style="background:#1d6e56"></i>La ville de la compagnie — clés en main, un seul propriétaire</span>
+  <span><i class="dot" style="background:#b9b2f5"></i>Verrouillage du plan de contrôle</span>
+</div>
+</div>
+
+<h3>Ce qu'AWS a livré — et quelle discipline il vous loue</h3>
+<table>
+<tr><th>Produit AWS re:Invent 2026 (tel que rapporté)</th><th>La discipline du radar qu'il met en produit</th><th>Ce que vous devez garder à vous</th></tr>
+<tr><td>IAM for Agents — identités d'agent à l'exécution</td><td>La livrée (nommer chaque agent)</td><td>Un registre d'identités que vous possédez et pourriez réémettre sous un autre IdP</td></tr>
+<tr><td>Greenlight — règles en langage clair appliquées hors bande</td><td>L'intendant (un seul règlement gouverné)</td><td>Des règles dans une source de vérité portable, compilée <em>vers</em> le moteur, pas seulement dedans</td></tr>
+<tr><td>Security Threat Check (Bedrock Guardrails)</td><td>L'inspecteur à la porte</td><td>Votre propre politique de menace, exprimable sur un second plan</td></tr>
+<tr><td>Bedrock Gateway — plafonds par rôle + routage intelligent</td><td>La bourse (financement limité)</td><td>Logique de budget/routage derrière une abstraction que vous contrôlez</td></tr>
+<tr><td>Assurance pour les agents — preuves mappées aux cadres</td><td>La caution (votre nom sur le lien)</td><td>Votre propre copie de la piste d'audit, dans un schéma que vous possédez</td></tr>
+<tr><td>Amazon Ergo — premier modèle à poids ouverts d'AWS (1 $/3 $)</td><td>Les ouvriers à louer</td><td>La pièce portable — auto-hébergez les poids pour que le modèle reste interchangeable</td></tr>
+</table>
+
+<h3>Pourquoi « la ville de la compagnie » est la discipline qui compte maintenant</h3>
+<div class="card">
+<p>Pendant une longue année, l'inquiétude était de savoir si chaque contrôle existait tout court — l'agent était-il nommé, limité, journalisé, financé, posé sur un sol ? <strong>Cette semaine, le marché a répondu « oui, et vous pouvez tous les acheter chez nous », et a déplacé la question de <em>les contrôles existent-ils</em> vers <em>dans la main de qui ils sont.</em></strong> L'écart 96 % lancent / ~12 % gouvernent prouve que la frontière est réelle et la ville vraiment plus sûre ; le catalogue d'AWS prouve que tout le domaine gouverné peut désormais se louer. Une gouvernance qui s'arrêtait à « avons-nous des contrôles » ne protégera pas un domaine dont chaque contrôle appartient à un seul propriétaire. Les maisons qui gardent leur rang encaisseront la bonne nouvelle (une gouvernance réelle, clés en main) en gardant le contenu des institutions dans leur propre main — et refuseront, délibérément, de laisser la compagnie qui a bâti la ville posséder aussi le titre.</p>
+</div>
+
+<h3>Comment cela atterrit sur les systèmes hérités</h3>
+<div class="card">
+<p>La même couture vers laquelle ce radar revient sans cesse — <strong>pouvoir rendre compte de, et agir sur, ce que vous exécutez</strong> — désormais affûtée en <em>pouvoir déplacer la gouvernance sous laquelle vos agents s'exécutent.</em> Sur un domaine hérité, l'instinct, après une dure année de construction de contrôles, est de tout consolider sur le seul cloud qui fait déjà tourner la boutique — c'est plus facile, moins cher ce trimestre, et l'auditeur adore les preuves prêtes à l'emploi. Sous la ville de la compagnie, c'est exactement le réflexe à vérifier : la consolidation est la manière dont les bons contrôles deviennent une dépendance à propriétaire unique dont vous ne pouvez pas partir. Le réaménagement est <strong>prendre, garder, emprunter. Prenez</strong> les institutions : adoptez les produits d'identité, de règle, de budget, de garde et d'audit — la frontière n'est pas un lieu où être ingouverné. <strong>Gardez</strong> le titre : détenez les identités de vos agents, vos règles, vos budgets et vos registres d'audit dans une forme portable que vous possédez, rédigée comme votre source de vérité et compilée dans le moteur du fournisseur, jamais seulement dedans. <strong>Empruntez</strong> la route de sortie : répétez la re-domiciliation de l'identité, des règles et des journaux d'un agent critique sur un second plan de gouvernance, pour que la portabilité soit un fait testé. Et gardez tout le refrain : le modèle est un fourneau loué ; le savoir est le garde-manger ; la porte est l'unique porte ; le passeport nomme chaque agent ; le recensement est le rôle ; l'inspecteur le demande ; le trousseau est quelle clé chaque agent tient ; le serrurier lit vos propres serrures ; la provenance trace le travail ; la course borne sa portée ; la cloche révèle quand il dérape ; la livrée nomme chaque main ; l'intendant tient un seul office ; la caution met votre nom sur le lien ; la bourse le finance ; les fondations possèdent le sol — et <em>la ville de la compagnie est pourquoi, quand une firme propose de bâtir tous les offices à la fois, vous prenez les bonnes institutions et gardez votre citoyenneté : votre propre copie du titre, aucun propriétaire unique sur tous les offices, et une route de sortie que vous avez empruntée.</em></p>
+</div>
+
+<h3>À surveiller cette semaine</h3>
+<div class="card"><ul>
+  <li><strong>La nouvelle — AWS a livré le domaine gouverné comme produit.</strong> <strong>re:Invent 2026 (1er déc., keynote Garman) : IAM for Agents (identités d'agent à l'exécution), Greenlight (« des règles que vos agents ne peuvent pas contourner »), Security Threat Check, Bedrock Gateway (plafonds par rôle + routage intelligent ~40–50 % moins cher), Assurance pour les agents, Amazon Ergo (premier modèle à poids ouverts d'AWS, ~1 100 Mds MoE, 1 $/3 $) — « une maison, un budget, un règlement et un gardien » (AWS ; itwire ; Forbes ; VentureBeat, tel que rapporté).</strong> Une année de conseils est devenue un catalogue.</li>
+  <li><strong>La frontière où cela tombe.</strong> <strong>96 % lancent des agents, ~12 % les gouvernent de façon centralisée, ~26 % peuvent les inventorier (OutSystems) ; ~21 % de gouvernance mature (Deloitte, n=3 235) ; ~21 % tiennent un registre vivant (CSA/Strata) ; ~88 % ont subi un incident d'agent, ~87 % ont retardé d'~6 mois (AvePoint) ; ~90 % ne peuvent pas gouverner le comportement des agents en production (Okta cité, tel que rapporté).</strong> Vous avez besoin de la ville ; la question est le titre.</li>
+  <li><strong>La couverture à poids ouverts.</strong> <strong>Amazon Ergo (1 100 Mds MoE, 55 Mds actifs, 1 $/3 $, téléchargeable, licence à poids ouverts) et NVIDIA Nemotron (modèles de raisonnement ouverts, tête du benchmark LangChain Deep Agents, ~5× le débit, semaine re:Invent, tel que rapporté).</strong> Des modèles ouverts, auto-hébergeables, gardent les « ouvriers » comme la part portable de la ville.</li>
+  <li><strong>Les modèles de frontière ont continué d'arriver.</strong> <strong>MiniMax M4 (3 déc.) : un rapporté 2 740 Mds de paramètres au total, 66 Mds actifs, contexte d'1 M de tokens, multimodal natif ; Google Gemini 4 Live / Live Translate (2 déc.), audio temps réel à faible latence (tel que rapporté).</strong> La capacité continue de se banaliser ; le plan de contrôle est là où le verrouillage se concentre désormais.</li>
+  <li><strong>La concentration du plan de contrôle.</strong> <strong>Identité, politique, budget, garde, audit et modèle convergeant sur un seul fournisseur — le verrouillage du plan de contrôle atteint chaque agent que vous possédez et ne se change pas en un après-midi (lecture du radar, sur le catalogue re:Invent).</strong> La dépendance la plus collante que le radar ait nommée.</li>
+  <li><strong>Les rails antérieurs tiennent toujours.</strong> <strong>Règlement IA de l'UE : application au GPAI en vigueur depuis le 2 août 2026 (Bureau IA, centralisée au titre de l'art. 88 ; amendes jusqu'à 3 % du chiffre d'affaires mondial ou 15 M€) ; la plupart des obligations autonomes à haut risque reportées au 2 décembre 2027 (Digital Omnibus) ; MCP 2026-07-28 (cœur sans état, Enterprise-Managed Authorization stable), désormais sous l'Agentic AI Foundation (Linux Foundation) ; Gartner prévoit que 40 % des applications d'entreprise embarquent des agents spécialisés d'ici fin 2026 (tel que rapporté).</strong> Une identité et une politique portables sont la manière de les respecter sans plan à fournisseur unique.</li>
+</ul></div>
+</section>
+
+<section id="quotes">
+<h2>5 · Citations qui attirent l'œil</h2>
+<blockquote style="border-color:var(--blue)"><div class="q">Les agents IA obtiennent une maison, un budget, un règlement et un gardien.</div><div class="a">— itwire, titre sur les annonces d'agents d'AWS re:Invent 2026 (tel que rapporté)</div></blockquote>
+<blockquote style="border-color:var(--amber)"><div class="q">Le schéma le plus courant que je vois, ce sont des gens qui donnent à leur agent leurs propres identifiants personnels pour accomplir des tâches.</div><div class="a">— Matt Garman, PDG, AWS, keynote re:Invent 2026, sur pourquoi les agents ont besoin de leur propre identité (tel que rapporté)</div></blockquote>
+<blockquote style="border-color:var(--coral)"><div class="q">[Greenlight applique] des règles que vos agents ne peuvent pas contourner.</div><div class="a">— AWS, sur le moteur de politique Greenlight qui tourne hors de l'agent (tel que rapporté)</div></blockquote>
+<blockquote><div class="q">« La frontière était dangereuse, alors la compagnie vous a bâti une ville — le bureau d'identité, le tribunal, la banque, le shérif, le greffe, jusqu'aux ouvriers. Prenez ses bonnes institutions. Mais gardez votre propre copie du titre, ne laissez jamais un seul propriétaire tenir tous les offices, et gardez une route de sortie que vous avez réellement empruntée — car le confort est le nouveau verrouillage. »</div><div class="a">— le radar, sur pourquoi posséder sa gouvernance compte désormais plus que posséder son modèle</div></blockquote>
+</section>
+
+<section id="numbers">
+<h2>6 · Chiffres à citer en réunion</h2>
+<table>
+<tr><th>Indicateur</th><th>Valeur</th><th>Source</th></tr>
+<tr><td>Le domaine gouverné, livré</td><td><span class="v">AWS re:Invent 2026 (1er déc.) : IAM for Agents (identités d'agent à l'exécution), Greenlight (règles appliquées hors de l'agent), Security Threat Check, Bedrock Gateway (plafonds de dépenses par rôle), Assurance pour les agents — « une maison, un budget, un règlement et un gardien »</span></td><td>AWS ; tbreak ; itwire ; Forbes, tel que rapporté</td></tr>
+<tr><td>Revendication de coût du routage intelligent</td><td><span class="v">AWS dit que le routage intelligent de Bedrock Gateway réduit le coût d'~40–50 % (revendication propre du fournisseur)</span></td><td>AWS ; eWeek, tel que rapporté</td></tr>
+<tr><td>Amazon Ergo (premier modèle à poids ouverts d'AWS)</td><td><span class="v">Un rapporté MoE de ~1 100 Mds de paramètres, 55 Mds actifs, orienté code/agents, 1 $/3 $ le million de tokens, &gt;400 tok/s sur Bedrock (2 200 tok/s en mode Turbo en préversion sur Trainium3SR), téléchargeable sous une licence à poids ouverts</span></td><td>VentureBeat ; GeekWire ; Constellation ; itpro, tel que rapporté</td></tr>
+<tr><td>La frontière ingouvernée</td><td><span class="v">96 % des entreprises lancent des agents IA ; seulement ~12 % ont une gouvernance centralisée des agents ; seulement ~26 % peuvent inventorier chaque agent</span></td><td>OutSystems 2026 (~1 900 responsables informatiques), tel que rapporté</td></tr>
+<tr><td>Maturité de gouvernance / registre</td><td><span class="v">Seulement ~21 % ont une gouvernance mature des agents (Deloitte, n=3 235) ; seulement ~21 % tiennent un registre d'agents en temps réel (CSA/Strata) ; ~90 % n'ont aucun moyen fiable de gouverner ce que font réellement les agents en production (Okta cité)</span></td><td>Deloitte State of AI 2026 ; CSA/Strata ; Okta, tel que rapporté</td></tr>
+<tr><td>Le coût d'être ingouverné</td><td><span class="v">~88 % des organisations ont subi au moins un incident lié à un agent IA l'an dernier ; ~87 % ont retardé des déploiements d'IA d'~6 mois par préparation à la gouvernance/sécurité</span></td><td>AvePoint (oct. 2026), tel que rapporté</td></tr>
+<tr><td>Les rails antérieurs</td><td><span class="v">Règlement IA de l'UE : application au GPAI en vigueur depuis le 2 août 2026 (centralisée, art. 88 ; amendes jusqu'à 3 % du CA ou 15 M€) ; la plupart des obligations à haut risque reportées au 2 déc. 2027 (Omnibus) ; MCP 2026-07-28 ; Gartner 40 % des applications d'entreprise embarquent des agents d'ici fin 2026</span></td><td>Commission européenne ; CSA ; modelcontextprotocol.io ; Gartner, tel que rapporté</td></tr>
+</table>
+</section>
+
+<section id="sowhat">
+<h2>7 · Et alors — trois manœuvres pour les 30 prochains jours</h2>
+<div class="card so"><ol class="moves">
+  <li><strong>Prenez les institutions — adoptez les contrôles clés en main, et encaissez le dividende de gouvernance.</strong> La frontière est dangereuse (96 % lancent des agents, seulement ~12 % les gouvernent, ~88 % ont subi un incident), et cette semaine un fournisseur a rendu les bons contrôles disponibles en un clic. <strong>Ce mois-ci, adoptez un schéma d'identité par agent, un moteur de règles hors bande, des plafonds de dépenses fermes et un contrôle de sécurité avant exécution pour vos quelques principaux flux d'agents — sur les produits du fournisseur si c'est le plus rapide.</strong> Rapportez un chiffre au conseil : la part des agents en production qui ont désormais une identité vérifiable, un jeu de règles appliqué, un plafond de dépenses et une piste d'audit — au-dessus de la base actuelle des ~12 % gouvernés.</li>
+  <li><strong>Gardez votre citoyenneté — détenez identités, règles, budgets et audit dans une forme que vous possédez.</strong> Le verrouillage du plan de contrôle est plus collant qu'aucun modèle, car il atteint chaque agent que vous exécutez et ne se change pas en un après-midi. <strong>Ce mois-ci, rendez le contenu de gouvernance portable par conception : un registre d'identités d'agents faisant autorité que vous contrôlez, des règles rédigées comme votre propre source de vérité et compilées <em>dans</em> le moteur du fournisseur (pas seulement dedans), une copie de la piste d'audit dans un schéma que vous possédez, et des modèles ouverts/auto-hébergeables (poids Ergo, Nemotron) là où ils conviennent.</strong> Rapportez la part de votre politique et de votre identité de gouvernance des agents qui est portable contre propriétaire du fournisseur — et nommez, pour chaque office de gouvernance (identité, règlement, budget, garde, audit, modèle), si un seul fournisseur le détient désormais.</li>
+  <li><strong>Empruntez la route de sortie — répétez la re-domiciliation d'un agent gouverné sur un second plan.</strong> Une portabilité que vous n'avez jamais exercée est une diapositive, pas une sortie ; les maisons confortables, et non les sans-loi, sont celles qui ne peuvent pas partir. <strong>Ce mois-ci, choisissez un agent gouverné critique et menez un exercice chronométré : réémettez son identité sous un second IdP, réexprimez ses règles sur un second moteur de politique, et faites-le tourner sous ce second plan de gouvernance — mesurez le temps de re-domiciliation et ce qui casse.</strong> Rapportez le temps de re-domiciliation mesuré et un plan daté pour l'étendre aux deux suivants. <strong>Le modèle est un fourneau loué ; le savoir est le garde-manger ; la porte est l'unique porte ; le passeport nomme chaque agent ; le recensement est le rôle ; l'inspecteur le demande ; le trousseau est quelle clé chaque agent tient ; le serrurier lit vos propres serrures ; la provenance trace le travail ; la course borne sa portée ; la cloche révèle quand votre propre agent dérape ; la livrée nomme chaque main ; l'intendant tient un seul office ; la caution met votre nom sur le lien ; la bourse le finance comme un employé ; les fondations possèdent le sol sur lequel il se tient — et la ville de la compagnie est pourquoi, quand une firme livre tout le domaine gouverné en catalogue, vous prenez ses bonnes institutions et gardez votre citoyenneté : votre propre copie du titre, aucun propriétaire unique sur tous les offices, et une route de sortie que vous avez réellement empruntée, pour que la gouvernance que vous avez enfin bâtie soit à vous de garder et non à un seul propriétaire de changer.</strong></li>
+</ol></div>
+</section>
+
+<footer>
+<p><strong>Sources :</strong> La nouvelle — AWS re:Invent 2026 (keynote Matt Garman, 1er déc. 2026) : AWS IAM for Agents (identités cryptographiques par agent, forgées à l'exécution), AWS Greenlight (règles appliquées hors bande, « des règles que vos agents ne peuvent pas contourner », p. ex. « les remboursements de plus de 200 $ requièrent une approbation »), Security Threat Check pour Amazon Bedrock Guardrails (contrôle avant exécution), Amazon Bedrock Gateway (plafonds de dépenses par utilisateur/groupe/rôle + routage intelligent qu'AWS dit réduire le coût de 40–50 %), AWS Assurance étendu aux agents, et Amazon Ergo — premier modèle à poids ouverts d'AWS (un rapporté MoE de ~1 100 Mds de paramètres, 55 Mds actifs, 1 $/3 $ le million de tokens, téléchargeable) — « les agents IA obtiennent une maison, un budget, un règlement et un gardien » (AWS ; tbreak ; itwire ; Forbes ; VentureBeat ; GeekWire ; Constellation ; eWeek ; itpro) · La frontière ingouvernée — 96 % lancent des agents, ~12 % gouvernent de façon centralisée, ~26 % peuvent les inventorier (OutSystems 2026) ; ~21 % de gouvernance mature (Deloitte State of AI 2026, n=3 235) ; ~21 % tiennent un registre en temps réel (CSA/Strata) ; ~88 % ont subi un incident d'agent, ~87 % ont retardé des déploiements d'~6 mois (AvePoint) ; ~90 % ne peuvent pas gouverner le comportement des agents en production (Okta cité) · Contexte modèles de frontière — MiniMax M4 (3 déc.), modèles de raisonnement ouverts NVIDIA Nemotron, Google Gemini 4 Live (2 déc.) · Les rails antérieurs — Règlement IA de l'UE (application au GPAI en vigueur depuis le 2 août 2026, amendes jusqu'à 3 % du CA ou 15 M€ ; la plupart des obligations à haut risque reportées au 2 décembre 2027 au titre du Digital Omnibus), MCP 2026-07-28 désormais sous l'Agentic AI Foundation, Gartner (40 % des applications d'entreprise embarquent des agents spécialisés d'ici 2026). Le cadrage « ville de la compagnie » — qu'AWS a transformé une année de conseils de gouvernance des agents en catalogue à fournisseur unique (identité, règles, budget, garde, audit, modèle), que le verrouillage du plan de contrôle est plus collant que le verrouillage du modèle, et qu'un domaine doit prendre les institutions, garder sa citoyenneté (identité/règles/budget/audit portables, aucun propriétaire unique sur tous les offices, modèles ouverts là où c'est adapté) et emprunter une route de sortie testée — est expressément la lecture du radar. Les chiffres sont relayés depuis annonces de fournisseurs, recherche d'analystes et couverture secondaire par les organes nommés, repérés via recherche web, et marqués « tel que rapporté » ; la récupération directe de plusieurs pages sources a été bloquée par le proxy d'egress réseau de l'environnement de compilation, et la plupart des produits AWS sont en préversion ou préversion restreinte, donc les chiffres et la disponibilité devraient être revérifiés contre les publications primaires avant republication. Liens complets dans <a href="sources.md">sources.md</a>.</p>
+<p>AI Tech Radar · généré le 4 décembre 2026 · <a href="../index.html">← toutes les éditions</a> · <a href="../ask/index.html">Interroger le Radar</a> · <a href="../ledger/index.html">Registre des prédictions</a> · <a href="../feed.xml">Flux RSS</a></p>
+</footer>
+</div>
+
+<div id="tts" class="tts" hidden>
+  <button id="tts-toggle" class="tts-btn" aria-label="Lecture / pause">▶</button>
+  <button id="tts-stop" class="tts-btn" aria-label="Arrêter">■</button>
+  <div class="tts-info"><span class="s" id="tts-status">Écouter</span><span class="n" id="tts-now"></span></div>
+  <label class="tts-rate">vitesse
+    <select id="tts-rate">
+      <option value="0.9">0,9×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.15">1,15×</option>
+      <option value="1.3">1,3×</option>
+      <option value="1.5">1,5×</option>
+    </select>
+  </label>
+</div>
+
+<script>
+(function(){
+  var synth = window.speechSynthesis;
+  var launch = document.getElementById('tts-launch');
+  var bar = document.getElementById('tts');
+  if(!synth || typeof SpeechSynthesisUtterance === 'undefined'){
+    if(launch){ launch.textContent = '🔇 Lecture à voix haute non prise en charge ici'; launch.disabled = true; }
+    return;
+  }
+  var toggle = document.getElementById('tts-toggle');
+  var stopBtn = document.getElementById('tts-stop');
+  var rateSel = document.getElementById('tts-rate');
+  var statusEl = document.getElementById('tts-status');
+  var nowEl = document.getElementById('tts-now');
+
+  var queue = [], idx = 0, playing = false, paused = false, keepAlive = null, voice = null;
+
+  function pickVoice(){
+    var vs = synth.getVoices() || [];
+    voice = vs.find(function(v){return /fr[-_]FR/i.test(v.lang) && /audrey|amelie|female|google français/i.test(v.name);})
+         || vs.find(function(v){return /^fr/i.test(v.lang);}) || vs[0] || null;
+  }
+  pickVoice();
+  if(typeof synth.onvoiceschanged !== 'undefined'){ synth.onvoiceschanged = pickVoice; }
+
+  function clean(t){
+    return t.replace(/\s+/g,' ').replace(/[·•]/g,', ').replace(/[—–]/g,', ')
+            .replace(/→/g,' vers ').replace(/×/g,' fois').replace(/&/g,' et ').trim();
+  }
+  function pushItem(el, text){
+    if(text.length > 220){
+      (text.match(/[^.!?]+[.!?]*/g) || [text]).forEach(function(p){ var s=p.trim(); if(s) queue.push({el:el,text:s}); });
+    } else { queue.push({el:el, text:text}); }
+  }
+  function build(){
+    queue = [];
+    var sel = 'header.top h1, header.top .lede, section > h2, section h3, .card p, .card li, .num > div:nth-child(2), .sector .t, .sector li, blockquote .q, section table';
+    document.querySelectorAll(sel).forEach(function(node){
+      if(node.closest('#tts')) return;
+      if(node.tagName === 'TABLE'){
+        node.querySelectorAll('tr').forEach(function(tr,i){
+          if(i===0) return;
+          var cells = Array.prototype.map.call(tr.children, function(td){return td.textContent.trim();});
+          var t = clean(cells.join(', ')); if(t) pushItem(tr, t);
+        });
+      } else { var t = clean(node.textContent); if(t) pushItem(node, t); }
+    });
+  }
+  function highlight(el){
+    var prev = document.querySelector('.tts-reading'); if(prev) prev.classList.remove('tts-reading');
+    if(el){ el.classList.add('tts-reading');
+      var r = el.getBoundingClientRect();
+      if(r.top < 70 || r.bottom > window.innerHeight - 90){ el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }
+  }
+  function speakCurrent(){
+    if(idx >= queue.length){ stop(); return; }
+    var item = queue[idx];
+    highlight(item.el);
+    nowEl.textContent = item.text.length > 70 ? item.text.slice(0,67)+'…' : item.text;
+    var u = new SpeechSynthesisUtterance(item.text);
+    if(voice) u.voice = voice;
+    u.lang = 'fr-FR';
+    u.rate = parseFloat(rateSel.value) || 1;
+    u.onend = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    u.onerror = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    synth.speak(u);
+  }
+  function armKeepAlive(){ if(keepAlive) clearInterval(keepAlive); keepAlive = setInterval(function(){ if(playing && !paused){ synth.resume(); } }, 9000); }
+  function start(){
+    if(!queue.length) build();
+    synth.cancel(); idx = 0; playing = true; paused = false;
+    bar.hidden = false; toggle.textContent = '⏸'; statusEl.textContent = 'Lecture';
+    armKeepAlive(); speakCurrent();
+  }
+  function pause(){ paused = true; synth.pause(); toggle.textContent = '▶'; statusEl.textContent = 'En pause'; }
+  function resume(){ paused = false; synth.resume(); toggle.textContent = '⏸'; statusEl.textContent = 'Lecture'; }
+  function stop(){ playing = false; paused = false; synth.cancel(); toggle.textContent = '▶'; statusEl.textContent = 'Écouter'; nowEl.textContent = ''; highlight(null); idx = 0; if(keepAlive){ clearInterval(keepAlive); keepAlive = null; } }
+
+  launch.addEventListener('click', start);
+  toggle.addEventListener('click', function(){
+    if(paused){ resume(); } else if(playing){ pause(); } else { start(); }
+  });
+  stopBtn.addEventListener('click', stop);
+  window.addEventListener('beforeunload', function(){ synth.cancel(); });
+})();
+</script>
+<script>/*themejs*/(function(){var b=document.getElementById("theme-toggle");if(!b)return;function ic(){b.textContent=document.documentElement.getAttribute("data-theme")==="light"?"☀️":"🌙";}ic();b.addEventListener("click",function(){var light=document.documentElement.getAttribute("data-theme")==="light";if(light){document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("radar-theme","dark");}catch(e){}}else{document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("radar-theme","light");}catch(e){}}ic();});})();</script>
+<!-- analytics: respectueux de la vie privée, sans cookies -->
+<script data-goatcounter="https://ai-radar.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
