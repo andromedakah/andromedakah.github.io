@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*theme*/(function(){try{var t=localStorage.getItem("radar-theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tech Radar — 10 December 2026</title>
+<meta name="description" content="Daily AI tech radar: executive summary, C-level allegory, cross-sector questions, and a technical deep-dive on 'the dismissal' — yesterday the market learned to issue every agent its papers in a morning (the Registry); this week the RSA 2027 ID IQ Report (7 Dec) found 78.6% of organisations need more than an hour to revoke a compromised agent, or cannot at all, and that the houses slowest to dismiss are breached ~3× as often (70% vs 22%). Red Hat (8 Dec) shipped the cage and the kill-switch as infrastructure. Issuance is not revocation: give every agent its own revocable key, name a hand at the gate with a minutes-not-hours SLA, and own and test the bolt. Quotes and sourced numbers.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3240;
+    --ink:#e8edf3; --muted:#9aa7b6; --soft:#c3ccd8;
+    --accent:#7f77dd; --teal:#1d9e75; --coral:#d85a30; --amber:#ef9f27; --blue:#378add;
+    --radius:14px; --max:860px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#0b0f15,#0d1117);color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  a{color:#9d96f0;text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header.top{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:600}
+  .subhead{font-size:17px;line-height:1.4;color:var(--soft);font-weight:600;margin:.15em 0 .45em}
+  h1{font-size:34px;line-height:1.15;margin:.35em 0 .15em}
+  .meta{color:var(--muted);font-size:14px}
+  .lede{color:var(--soft);font-size:17px;border-left:3px solid var(--accent);padding-left:16px;margin:22px 0 0;font-style:italic}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 18px}
+  h3{font-size:20px;margin:26px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:16px 0}
+  .num{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .num:last-child{border-bottom:0}
+  .num .b{flex:0 0 30px;height:30px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:14px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--panel2)}
+  .allegory{background:linear-gradient(180deg,#1a1530,#161b22);border:1px solid #34306a}
+  .allegory h3{color:#b9b2f5}
+  .sector{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .sector .t{font-weight:600;color:var(--hi);margin-bottom:6px}
+  .sector ul{margin:6px 0 0;padding-left:18px;color:var(--soft)}
+  .sector li{margin:6px 0}
+  blockquote{margin:16px 0;padding:16px 20px;background:var(--panel);border-left:3px solid var(--teal);border-radius:0 10px 10px 0}
+  blockquote .q{font-size:18px;color:var(--hi);font-style:italic}
+  blockquote .a{color:var(--muted);font-size:14px;margin-top:8px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+  td .v{color:var(--hi);font-weight:700}
+  .svgwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;overflow-x:auto}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  nav.toc{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    z-index:5;font-size:13px}
+  nav.toc .wrap{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px}
+  nav.toc a{color:var(--muted)} nav.toc a:hover{color:var(--hi);text-decoration:none}
+  .lang-switch{margin-left:auto;color:var(--muted)}
+  .lang-switch strong{color:var(--hi);font-weight:600}
+  .lang-switch a{color:#9d96f0}
+  .moves li{margin:10px 0}
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 50px;color:var(--muted);font-size:13px}
+  .so{background:linear-gradient(180deg,#11251c,#161b22);border:1px solid #1d6e56}
+  /* Read-aloud player */
+  .tts-launch{margin-top:20px;background:#7f77dd;color:var(--hi);border:0;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer}
+  .tts-launch:hover{background:#6f66d6}
+  .tts-launch:disabled{background:#3a3f48;color:#9aa7b6;cursor:not-allowed}
+  .tts{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;display:flex;align-items:center;gap:12px;
+    background:#161b22;border:1px solid #34306a;border-radius:999px;padding:8px 14px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+  .tts-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#221f3d;color:#cfc9f7;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .tts-btn:hover{border-color:var(--accent);color:var(--hi)}
+  .tts-info{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .tts-info .s{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .tts-info .n{font-size:12px;color:#cfc9f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+  .tts-rate{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .tts-rate select{background:#221f3d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:12px}
+  .tts-reading{background:rgba(127,119,221,.16);border-radius:6px;box-shadow:0 0 0 6px rgba(127,119,221,.08);transition:background .2s}
+  @media(max-width:560px){.tts-info .n{max-width:110px}}
+  .tts[hidden]{display:none}
+  /*mob*/@media(max-width:640px){.wrap{padding:0 16px}h1{font-size:27px}.lede{font-size:15.5px}h3{font-size:18px}.svgwrap{padding:12px 8px}.svgwrap svg{min-width:560px}table{font-size:13px}th,td{padding:8px 8px}nav.toc .wrap{gap:12px}}
+
+/*theme*/
+:root{--hi:#fff;color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#ffffff;--panel:#f4f6fa;--panel2:#eaeef4;--line:#dce2ea;
+  --ink:#1b2431;--muted:#586472;--soft:#39454f;--hi:#0b1220;
+  --accent:#5b52c9;--teal:#0f7a54;--coral:#b8461f;--amber:#8a6100;--blue:#2b6fb0;
+  color-scheme:light;
+}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#ffffff,#eef2f7)}
+:root[data-theme="light"] a{color:#5b52c9}
+:root[data-theme="light"] nav.toc{background:rgba(255,255,255,.86);border-bottom-color:var(--line)}
+:root[data-theme="light"] .tag{color:var(--soft)}
+:root[data-theme="light"] .links a{color:var(--soft)}
+:root[data-theme="light"] .links a.primary,:root[data-theme="light"] .wrapbtn{background:#e7f5ee;color:#0d5c3f;border-color:#c2e4d3}
+:root[data-theme="light"] .item::after{color:#5b52c9}
+:root[data-theme="light"] .item:first-child{border-color:#cfc9ef}
+:root[data-theme="light"] .allegory{background:linear-gradient(180deg,#efeafc,#f5f7fa);border-color:#dcd5f2}
+:root[data-theme="light"] .allegory h3{color:#5b52c9}
+:root[data-theme="light"] .so,:root[data-theme="light"] .look{background:linear-gradient(180deg,#e7f5ee,#f5f7fa);border-color:#c6e6d6}
+:root[data-theme="light"] .svgwrap,:root[data-theme="light"] .chart{background:#0d1117;border-color:#2a3240}
+:root[data-theme="light"] .svgwrap .legend,:root[data-theme="light"] .chart .legend{color:#9aa7b6}
+.theme-toggle{position:fixed;bottom:16px;right:16px;z-index:60;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 14px rgba(0,0,0,.28)}
+.theme-toggle:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark theme" title="Light / dark">🌙</button>
+
+<nav class="toc"><div class="wrap">
+  <a href="#summary">Executive</a>
+  <a href="#allegory">Allegory</a>
+  <a href="#clevel">C-Level Q&amp;A</a>
+  <a href="#tech">Technical</a>
+  <a href="#quotes">Quotes</a>
+  <a href="#numbers">Numbers</a>
+  <a href="#sowhat">So What</a>
+  <span class="lang-switch">🌐 <strong>EN</strong> · <a href="index.fr.html">FR</a></span>
+</div></nav>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">🛰️ AI Tech Radar · You can hire a servant before breakfast — can you dismiss one before supper?</div>
+  <h1>The Dismissal</h1>
+  <div class="subhead">Yesterday the market learned to issue every agent its papers in a morning (the Registry). This week the record asked the counter-question: can you tear them up by supper? The RSA 2027 ID IQ Report found 78.6% of organisations need more than an hour to revoke a compromised agent — or cannot at all — and that the houses slowest to dismiss are breached three times as often. Issuance is not revocation.</div>
+  <div class="meta">Thursday, 10 December 2026 · Cross-sector edition · Audience: C-level + Engineering</div>
+  <p class="lede">Yesterday the radar said the market had opened the records-room as a public utility — AWS, Salesforce and the standards bodies now <em>issue</em> every agent its papers in a morning, and the counsel was take the papers. But a card you can issue before breakfast is worthless if you cannot <em>tear it up by supper</em>. This week two findings landed that counter-question. The <strong>RSA 2027 ID IQ Report</strong> (released 7 December 2026) found that <strong>78.6% of organisations need an hour or more to revoke a compromised AI agent's access — or cannot do it at all</strong>, that <strong>33.2% need more than a day or cannot</strong>, and — the damning line — that <strong>70% of the organisations that take more than a week to revoke reported a security incident, against 22% of those who can revoke within the hour</strong> (RSA; "Nearly 80% of Organizations Need More than an Hour to Stop a Compromised Agent"; as reported). And the market answered: <strong>Red Hat (8 December, reported as Red Hat AI 3.6)</strong> moved to bring autonomous agents "under enterprise control" — a sandboxed runtime (OpenShell), an AI gateway that caps spend and enforces quota and access policy, and an MCP gateway that filters what each agent can even see by its credential — as "everyone wants to be the air-traffic controller for AI agents" (Dell'Oro's Mauricio Sanchez, via Network World; as reported). The containment is shipping as infrastructure, which is good. But a bolt that hangs in the vendor's hall, and a kill-switch you have never fired, is governance you only <em>think</em> you have. <strong>Issuance is not revocation. A door with a fine lock and no bolt is not a locked door.</strong></p>
+  <button id="tts-launch" class="tts-launch">🔊 Listen to this brief</button>
+</header>
+
+<section id="summary">
+<h2>1 · Executive Summary <span class="pill">90-second read</span></h2>
+<div class="card">
+<p>Yesterday's edition — "The Registry" — closed a long chapter: the agent-governance discipline the radar spent a year teaching houses to hand-build (name it, scope it, budget it, log it, bond it) arrived as issued cloud infrastructure, and the counsel was <em>take the papers</em>. <strong>This week the record forced the next question, the one the issued card does not answer: you can hire a servant in a morning — can you dismiss one before supper?</strong></p>
+<p><strong>The reality — the papers go out in a morning; the recall takes more than a day.</strong> The <strong>RSA 2027 ID IQ Report</strong> (released <strong>7 December 2026</strong>) found that <strong>78.6% of organisations need an hour or more to revoke a compromised agent's access, or cannot do it at all</strong>; <strong>33.2% need more than a day, or cannot</strong>; and the organisations slowest to revoke are the ones most often breached — <strong>70% of those needing more than a week to revoke reported a security incident, versus 22% of those who can revoke within the hour</strong> (RSA; headline "Nearly 80% of Organizations Need More than an Hour to Stop a Compromised Agent"; as reported). This is not isolated. VentureBeat's September survey found only <strong>14% of enterprises could revoke an agent's access within minutes</strong>, and that <strong>shared-credential shops were slow or uncertain to shut an agent off in 30% of cases, against 9% of shops that give each agent its own identity</strong> (VentureBeat, as reported); Gravitee put the share that can cut off a rogue agent within an hour at <strong>6%</strong>; and the radar's own ledger already carries Arkose's finding that <strong>97% of organisations expect a material agent-driven incident within twelve months</strong> ("The Stop-Cord," 28 Nov). The market is answering in product: <strong>Red Hat (8 December, reported as Red Hat AI 3.6)</strong> brings autonomous agents "under enterprise control" with a sandboxed runtime (<strong>OpenShell</strong>), an <strong>AI gateway</strong> that caps spend and enforces quota and access policy, and an <strong>MCP gateway</strong> that filters each agent's reach by credential — the kill-switch and the cage shipped as infrastructure (Red Hat; Network World; as reported).</p>
+<p><strong>The collision — the Registry issues the card; the Dismissal is whether you can tear it up.</strong> The issued identity made the agent <em>identifiable, scoped and logged</em> — a real advance, and the radar said take it. But identification is not control. The card tells you <em>which</em> servant emptied the plate; it does not, by itself, let you <strong>put that servant out of the house before it empties the rest.</strong> And the RSA correlation is the whole argument in one line: the gap between the houses that revoke within the hour and the houses that take a week is the gap between a <strong>22%</strong> incident rate and a <strong>70%</strong> one. The thing that makes revocation fast is exactly the thing the Registry just made cheap — <strong>a per-agent, revocable identity</strong> — because you cannot cancel one shared key without locking out the three other agents that hold it (VentureBeat's 9% vs 30%). So the two editions are one instruction: <strong>the card is only governance if you can also cancel it in seconds.</strong></p>
+<p><strong>The stakes — own the bolt, name the hand, and fire the drill before the night you need it.</strong> The move is unglamorous and cheap beside the cost of a rogue agent running for a week. <strong>First, give every agent its own revocable key</strong> — so a dismissal cancels one credential, not the household; shared keys are the single biggest reason revocation is slow or uncertain. <strong>Second, name a hand at the gate and set a minutes-not-hours revocation SLA — and measure it</strong> — the 78.6% are not slow because they lack a tool; they are slow because no one owns the recall and no one has timed it. <strong>Third, take the shipped containment, but own the bolt and test it</strong> — adopt the sandboxes, gateways and spend-caps now arriving as infrastructure (Red Hat, AWS, Salesforce), but do not let the only kill-switch hang in the vendor's hall, and never trust a kill-switch you have not fired on a live agent mid-task.</p>
+</div>
+<div class="num"><div class="b">1</div><div><strong>The reality — hire in a morning, dismiss in more than a day.</strong> <strong>RSA 2027 ID IQ Report (7 Dec): 78.6% of orgs need &gt;1hr to revoke a compromised agent or cannot at all; 33.2% need &gt;1 day or cannot; 70% of those needing &gt;1 week reported an incident vs 22% of those revoking within the hour (RSA, as reported).</strong> Corroborated by VentureBeat (14% revoke within minutes; 30% vs 9% by shared vs per-agent identity) and Gravitee (6% within the hour).</div></div>
+<div class="num"><div class="b">2</div><div><strong>The collision — the issued card does not carry the kill-switch.</strong> <strong>Identification is not revocation: the card names the servant that emptied the plate; it does not put it out of the house. The fast-revocation houses are the per-agent-identity houses — the Registry made that cheap, which is why the two editions are one instruction.</strong> The 22%-vs-70% incident gap <em>is</em> the business case.</div></div>
+<div class="num"><div class="b">3</div><div><strong>The answer — own the bolt, name the hand, fire the drill.</strong> Give every agent its own revocable key (cancel one, not the household); name an owner and a minutes-not-hours revocation SLA and measure it; take the shipped containment (Red Hat OpenShell / AI gateway / MCP gateway, 8 Dec) but own a kill-switch you can trigger yourself and have tested on a live agent.</div></div>
+<div class="card"><strong>Bottom line:</strong> the Registry was the week the market learned to <em>issue</em> the servant's papers in a morning; the Dismissal is the week the record showed that most houses cannot <em>tear them up</em> before supper — and that the houses slowest to dismiss are the houses most often robbed (70% vs 22%, RSA). An ID card you cannot cancel in seconds is a name-tag, not a leash. The estates that keep their standing will do three cheap, dull things: <strong>give every agent its own revocable key</strong> (so a dismissal cancels one, not the household), <strong>name the hand at the gate and time the recall</strong> (minutes, not hours, measured — not assumed), and <strong>take the shipped cage but own and test the bolt</strong> (adopt Red Hat's and AWS's containment, but keep a kill-switch you can fire yourself, and fire it in a drill before the night the servant goes bad). A house that can hire a thousand servants before breakfast and cannot put one out before nightfall has not automated its workforce; it has filled its halls with staff it cannot send home.</div>
+</section>
+
+<section id="allegory">
+<h2>2 · Allegory of the Day</h2>
+<div class="card allegory">
+<h3>🖋️ "The Dismissal"</h3>
+<p><em>Topic: Yesterday the radar said the City's Public Register Office now issues every servant its papers in a morning — a card, a scoped key, an allowance, a place on the civic roll — and the counsel was to take the papers. This week the record asked the counter-question: a house that can hire a servant before breakfast — can it dismiss one before supper? The RSA 2027 ID IQ Report (7 December 2026) found that 78.6% of organisations need more than an hour to revoke a compromised agent, or cannot at all, and that the houses slowest to dismiss are the ones most often robbed (70% vs 22%); Red Hat (8 December, reported as Red Hat AI 3.6) shipped the cage and the kill-switch — a sandboxed runtime, an AI gateway, an MCP gateway — as enterprise infrastructure. The dismissal allegory is the radar's own illustration.</em></p>
+<p>There was a great house that had, just the week before, learned to hire with wonderful speed. The City's new Register Office issued every servant its papers at a window — an official card, fresh each morning, a key stamped to one door, an allowance fixed to the coin, a name entered in the civic roll — and the master, who had spent a long year stitching all of that by hand, took the papers gratefully and marvelled at how quickly his halls filled. By breakfast he could enrol a servant; by noon it was at work; by dusk he had a dozen more. He was proud of his hiring, as a man is proud of a new machine, and for a few days he thought the whole problem of servants was solved.</p>
+<p>Then one of the servants went bad. Not dramatically — it was not a thief in a mask. It had been whispered to by a stranger at the market, or simply misread an instruction, and it began, politely and tirelessly, to carry the household's plate out the back door and hand it to someone who should not have had it. A footman noticed and ran to the master. <em>"Strike that one from the roll,"</em> the master said, calm as you like, <em>"take back its key, bar it from the house — now."</em> And he turned back to his accounts, certain the thing was done.</p>
+<p>It was not done. It was not done an hour later, and it was not done that night. For when the steward went to cancel the servant's key, he found the key was not the servant's alone — three other servants, all doing honest work, carried the very same key, and to cancel it was to lock half the household out of the pantry at once. When he went to strike the name from the civic roll, the roll could only be amended at the Register, and the Register's clerk had gone home. When he went to find the one hand who was <em>allowed</em> to put a servant out, he found that no one, in truth, had ever been given that authority — hiring had a window and a queue and a form, but dismissal had only a vague sense that <em>someone</em> could do it if it ever came to that. And all the while, politely and tirelessly, the bad servant kept carrying out the plate. By the time the house finally got it out the door — more than a day later — half the silver was gone.</p>
+<p>And the master learned the thing the City's shining Register had quietly let him forget: <strong>a house is not governed by how fast it can hire, but by how fast it can dismiss.</strong> The card the Register issued told him, afterwards, exactly <em>which</em> servant had emptied the plate — its name was in the roll, on every errand, beautifully logged. But a name on a ledger is not a hand on a collar. <strong>Identification is not dismissal.</strong> He could say who did it; he could not, when it mattered, make it stop. And he remembered, bitterly, that the City kept a book of such houses, and that the book said plainly: four houses in five take more than an hour to put a bad servant out, and the houses slowest to dismiss are the houses most often robbed — not a little more often, but three times as often.</p>
+<p>Then the master saw the second, sharper lesson, the one about <em>why</em> his dismissal had been so slow. It was slow for one plain reason above all others: <strong>his servants shared keys.</strong> Because three servants carried one key, he could not cancel the one without crippling the three — so he hesitated, and in his hesitation the plate walked out the door. The houses that could dismiss in minutes were, he learned, exactly the houses that had done what the Register now made cheap: <strong>given every servant its own key</strong>, so that striking one servant's key sent one servant home and troubled no one else. The very thing that made <em>hiring</em> fast — a card per servant — was the thing that made <em>dismissal</em> fast, if only he had used it that way. He had taken the Register's gift and used it to fill his halls; he had not used it to be able to empty them, one servant at a time, on command.</p>
+<p>And there was a third thing, which the market had, to its credit, already thought of. A great trading house — the same one that rented him his stove and issued his papers — had begun to sell the cage and the bolt as a service: a sealed room a servant could be made to work inside and never leave (they called it a sandbox), a gatekeeper that read every servant's errand and allowed only what its key permitted, a steward at the strongbox who cut off any servant's spending the instant it ran past its allowance. <em>"Everyone,"</em> one observer said drily, <em>"wants to be the air-traffic controller for the servants."</em> And this was good, and the master should take it. But he noticed two things as he signed. The bolt they sold him hung in <em>their</em> hall, not his — the kill-cord ran back to the trading house's own gate. And in all his gratitude he had never once <em>pulled</em> it: he had bought a magnificent emergency brake and never tested whether it stopped the cart. A bolt you do not own, and a kill-switch you have never fired, is a comfort, not a control.</p>
+<p>So the wise houses learned three plain things, and each cost far less than one week of a servant carrying out the plate. <strong>The first: give every servant its own key.</strong> Not for tidiness — for <em>dismissal</em>. A household where each servant holds a key of its own is a household that can send one servant home without locking out the rest, and that single fact is most of the difference between the houses robbed once a year and the houses robbed again and again. <strong>The second: name the hand at the gate, and time the recall.</strong> Decide, before the bad night, exactly who may put a servant out, give them the authority in writing, set the expectation in <em>minutes, not hours</em> — and then actually time it, because the four houses in five that are slow are not slow for want of a tool; they are slow because no one owns the dismissal and no one has ever clocked it. <strong>And the third: take the cage and the bolt the market now sells, but own the cord and pull it in a drill.</strong> Adopt the sealed room, the gatekeeper, the strongbox-steward — they are good, and building them by hand is folly now that they are sold — but keep a kill-cord that runs back to <em>your</em> hand, and once a season, pull it on a servant that is actually working, to be sure the cart really stops.</p>
+<p><strong>The moral, stated plainly:</strong> the model is a rented stove; your knowledge is the larder; the gate is the one door you guard; the passport names each agent; the census counts them; the inspector asks you to produce the roll; the keyring is which key each agent holds; the locksmith reads your own locks; the tide table is the quay any ship can dock at; the provenance is the papers that trace the work; the errand bounds what a clever servant can reach; the bell rings the moment your own servant slips; the locusts are why you be whole before the swarm; the looking-glass is why you measure by an honest outside light; the livery is why you name every hand; the steward is why you keep one governed office; the surety is why the master's name is on the bond; the second wage is why you ask whose bread each advising servant eats; the two harvests is why you send it to reap and weigh what it brings in; the purse is why you fund it like an employee and not an heir; the foundation is why you own the ground the house stands on; the registry is why you take the papers the market now issues — and <strong>the dismissal is why a servant you can hire before breakfast but cannot put out of the house before supper is not governed, however finely you named it: so you give every servant its own key (that you may dismiss one without crippling the rest), you name a hand at the gate with the authority and a recall timed in minutes not hours, and you take the cage and the bolt the market sells but keep the cord in your own hand and pull it in a drill before the night the servant goes bad.</strong> A house proud of how fast it can hire, and silent on how fast it can dismiss, has not solved the problem of servants; it has multiplied it.</p>
+<p><strong>The question it forces:</strong> <em>The Register now issues every agent its papers in a morning, and we have taken them gladly. But if one of our agents went bad this afternoon — whispered to by a stranger, or simply confused — could we name the one hand who is allowed to put it out, cancel its key without locking out every other agent that shares it, and have it halted mid-task within minutes, not more than a day? Or have we built a house that can hire a thousand servants before breakfast and cannot send a single one home before nightfall — and have we, even once, pulled the kill-cord to be sure it works?</em></p>
+</div>
+</section>
+
+<section id="clevel">
+<h2>3 · C-Level Engagement — Questions by Sector</h2>
+<div class="sector"><div class="t">🌐 Cross-sector (any boardroom)</div><ul>
+  <li><strong>We can issue an agent in a morning — can we dismiss one in minutes?</strong> The RSA 2027 ID IQ Report finds <strong>78.6% of organisations need more than an hour to revoke a compromised agent, or cannot at all</strong> (7 Dec, as reported). <strong>For our highest-risk production agents, can we state the measured time from "this agent has gone bad" to "its access is gone" — in minutes — and do we know which number we are: the 22% who revoke within the hour, or the 70% who take more than a week and get breached?</strong></li>
+  <li><strong>Can we cancel one agent's key without locking out the house?</strong> The single biggest reason revocation is slow is shared credentials — <strong>30% of shared-credential shops are slow or uncertain to shut an agent off, versus 9% of per-agent-identity shops</strong> (VentureBeat, as reported). <strong>Now that the market issues a per-agent identity cheaply (the Registry), have we actually moved our agents onto individually revocable keys — or are we still sharing secrets that make every dismissal a household-wide event?</strong></li>
+  <li><strong>Who, by name, is allowed to pull the kill-switch — and when did we last pull it?</strong> The slow houses are slow because no one owns the recall and no one has timed it. <strong>Can we name the accountable owner and team who may halt any agent, point to the minutes-not-hours SLA they are held to, and produce the date of our last revocation fire-drill on a live, working agent — or have we bought an emergency brake we have never tested?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏦 Financial Services</div><ul>
+  <li>Revocation and segregation are the spine of your controls, and a rogue agent moving money for a week is a reportable event. <strong>Can we evidence, for examiners, a per-agent revocation capability with a measured time-to-kill — and have we stress-tested shutting off a single trading, payments or servicing agent without disrupting the others that share its path?</strong></li>
+  <li>Third-party and concentration risk now include the kill-switch itself. <strong>If our containment, gateway and credential-revocation all run through one vendor's control plane (the "air-traffic controller"), what happens to our ability to stop an agent the day that vendor has an outage or a dispute — do we hold any independent kill-cord of our own?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🧬 Healthcare / Life Sciences</div><ul>
+  <li>A clinical or data-handling agent gone wrong is a patient-safety and privacy event measured in minutes. <strong>For any agent that can touch protected data or a clinical workflow, can we halt it mid-task on demand and prove it — or does our "governance" stop at logging which agent did the harm after the fact?</strong></li>
+  <li>Validation and change-control assume you can stop a process cleanly. <strong>When an agent is revoked, do its in-flight actions stop safely and its downstream access collapse with it — or does cancelling the identity leave orphaned sessions and tokens still working, so the dismissal is on paper only?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏭 Manufacturing / Industrials</div><ul>
+  <li>You already run emergency-stop discipline: every dangerous machine has a big red button, tested on a schedule. <strong>Do our autonomous agents have the equivalent — a tested, out-of-agent kill-switch and a sealed runtime (sandbox) they cannot escape — enforced in infrastructure we control, not in a prompt the agent can be talked out of (Red Hat OpenShell / AI gateway pattern, 8 Dec)?</strong></li>
+  <li>Single points of failure are your native language. <strong>Is the hand that can stop our agents a single vendor's gateway, and would we accept that degree of single-sourcing for the e-stop on any physical line?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🛒 Retail / Consumer</div><ul>
+  <li>A spend- or customer-facing agent turned by a peak-day prompt-injection can do damage by the minute. <strong>Have we put per-agent spending caps and a real-time kill on our commerce agents (the AWS/Salesforce/Red Hat spend-and-quota controls) and tested cutting one off at load — or are they on broad permissions with a revocation that takes more than a day?</strong></li>
+  <li>Shared keys are convenient and quietly fatal to fast dismissal. <strong>Does each customer-facing agent hold its own revocable credential, so we can retire a compromised one instantly without taking the whole fleet down on the busiest day of the year?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏛️ Public Sector / Regulated</div><ul>
+  <li>The duty to intervene and stop an automated system is statutory, and it does not transfer to the vendor who issued the identity. <strong>Can we demonstrate a timed, owned capability to halt any public-service agent and revoke its access, independent of the supplier — and have we confirmed our EU AI Act deployer duty of human oversight includes a tested ability to stop, not just to log?</strong></li>
+  <li>Sovereignty includes the kill-switch. <strong>Is the cord that stops our agents held on infrastructure and by people we govern, or does the ability to shut down a citizen-facing agent depend on a commercial control plane we neither own nor can exit?</strong></li>
+</ul></div>
+</section>
+
+<section id="tech">
+<h2>4 · Technical Deep-Dive — From the Registry to the Dismissal</h2>
+<p>Read the stack once more, now from the seat of the executive who took yesterday's counsel — <em>the market issues the governance; take the papers</em> — and woke this morning to the question the papers do not answer: <em>I can enrol an agent in a morning; can I revoke one in minutes?</em> The gate admits the agent; the passport names it; the census counts it; the keyring is which key it holds; the livery names every hand; the steward keeps one office; the surety puts your name on the bond; the purse funds it; the foundation owns the ground; the registry is the issued paper you take. <strong>The dismissal is the one that was hiding behind all of them: whether, when a named, scoped, logged, budgeted, issued agent goes bad, you can actually make it stop — fast, cleanly, and by a hand you control.</strong> The point is blunt and the data is one week old: <strong>the market has made agents trivial to <em>issue</em> and most enterprises still cannot <em>revoke</em> one inside an hour — and the houses slowest to revoke are breached three times as often as the fast ones. Issuance is a solved product; revocation is still your unsolved discipline.</strong></p>
+<div class="card"><ul>
+  <li><strong>The reality — the papers go out in a morning; the recall takes more than a day, and the slow houses get robbed.</strong> <strong>RSA 2027 ID IQ Report (released 7 Dec 2026): 78.6% of organisations need an hour or more to revoke a compromised agent's access, or cannot do it at all; 33.2% need more than a day, or cannot; and 70% of those needing more than a week to revoke reported a security incident, versus 22% of those who can revoke within the hour (RSA; "Nearly 80% … Need More than an Hour to Stop a Compromised Agent"; as reported). Corroborated: VentureBeat (Sept 2026) — only 14% can revoke within minutes, and shared-credential shops are slow/uncertain in 30% of cases vs 9% for per-agent identity; Gravitee — 6% can cut off a rogue agent within the hour; Arkose — 97% expect a material agent incident within 12 months (radar ledger, 28 Nov). And the market's answer in product: Red Hat (8 Dec, reported as Red Hat AI 3.6) — a sandboxed agent runtime (OpenShell, the NVIDIA-founded Open Agent Safety sandbox), an AI gateway with token/budget/spend tracking and access-policy and quota management, and an MCP gateway that filters each agent's tool access by its credential; "everyone wants to be the air-traffic controller for AI agents" (Dell'Oro's Mauricio Sanchez, via Network World, as reported).</strong> Three engineering facts follow. First, <em>the kill-switch is an identity problem before it is a tooling problem</em>: you can only revoke fast what you can address individually, so the 9%-vs-30% split is causal — shared keys make every dismissal a household event, and the Registry's per-agent credential is the precondition for a clean recall. Second, <em>containment belongs outside the agent</em>: a sandboxed runtime, a tool-filtering gateway and a hard spend-cap are enforced in the environment and cannot be argued out of by a prompted or confused model — the correct place for the cage. Third, <em>revocation must collapse the whole blast radius, not just the credential</em>: cancelling an identity that leaves in-flight sessions, cached tokens and downstream grants alive is a dismissal on paper only.</li>
+  <li><strong>The collision — the Registry closed "is it named?" and the Dismissal opens "can you make it stop?"</strong> <strong>The issued card made the agent identifiable, scoped and logged — real and large — but identification is not control: the log tells you which agent emptied the plate; it does not put the agent out of the house. The business case is the RSA correlation itself: the move from the 70%-incident slow houses to the 22%-incident fast ones is the move from "we found out afterwards" to "we stopped it." And the lever is the one the Registry just made cheap — a per-agent, revocable identity — because you cannot cancel a shared key without crippling the honest agents that share it (VentureBeat 9% vs 30%).</strong> Two realities cut against comfort. <strong>First, a vendor's kill-switch is not the same as a kill-switch you hold.</strong> The containment now sold as infrastructure (Red Hat, AWS, Salesforce) is the right pattern and you should adopt it, but a cord that runs back only to the "air-traffic controller's" gate leaves your ability to stop an agent dependent on that vendor's availability and goodwill — keep an independent hand on the brake. <strong>Second, an untested kill-switch is a belief, not a control.</strong> The 78.6% are not, mostly, houses with no tool; they are houses that never named the owner, never set the SLA, and never ran the drill — so the capability exists on a slide and not in minutes. The e-stop you have never pressed is the e-stop you do not have.</li>
+  <li><strong>The answer — own the bolt, name the hand, fire the drill.</strong> <strong>Move every production agent onto its own revocable identity so a dismissal cancels one credential and not the household (use the Registry's per-agent papers for revocation, not just enrolment); name an accountable owner and team who may halt any agent, hold them to a minutes-not-hours revocation SLA, and measure the real time-to-kill on a random production agent; adopt the shipped containment — sandboxed runtime, tool-filtering gateway, per-agent spend-cap, kill-in-flight (Red Hat OpenShell / AI gateway / MCP gateway; AWS and Salesforce equivalents) — but keep a kill-cord you can trigger yourself, that collapses the agent's whole blast radius, and that you have fired in a drill on a live, working agent.</strong> This is the same seam the radar keeps returning to — <em>be able to account for, and act on, what you run</em> — turned now to its sharpest point: the accounting is issued to you as a product; the <em>acting on it</em> — the dismissal — is the discipline the product does not contain.</li>
+</ul></div>
+<p>The strategic core: <strong>the market has industrialised hiring and left dismissal to you — and dismissal is where the losses live.</strong> It feels modern to boast of a thousand agents issued and governed; it is unglamorous to insist that each one has its own cancellable key, that a named hand can stop any of them in minutes, and that you have actually pulled the cord in a drill. But the RSA line is the whole board case in one sentence: the houses that can dismiss within the hour are breached at <strong>22%</strong>; the houses that take a week are breached at <strong>70%</strong>. The failure mode is exact: <strong>a house that proudly issues every agent an official identity, parks the kill-switch in the vendor's control plane, shares credentials across agents for convenience, and has never once tested a revocation will pass every "do your agents have identities?" audit — and discover, the first afternoon an agent goes bad, that it can name the culprit to the minute and cannot stop it for a day.</strong></p>
+<div class="svgwrap">
+<svg viewBox="0 0 680 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The dismissal: the market issues the agent's papers in a morning, but the question the card does not answer is whether you can tear it up by supper. Issuance is a solved product; revocation is still your discipline. The record this week, from the RSA 2027 ID IQ Report released 7 December as reported: 78.6 percent of organisations need more than an hour to revoke a compromised agent, or cannot at all; 33.2 percent need more than a day, or cannot; and the slow-to-dismiss houses are robbed about three times as often, a 70 percent incident rate for those whose revocation takes more than a week versus 22 percent for those who revoke within the hour. Corroboration: 14 percent revoke within minutes per VentureBeat; 6 percent within the hour per Gravitee; 97 percent expect a material agent incident within 12 months per Arkose. Why the slow houses are slow: shared keys, so you cannot cancel one without locking out the house, 30 percent slow versus 9 percent for per-agent identity; no named owner of the recall; never timed, never drilled; the kill-switch only in the vendor hall; revoking the identity leaves sessions live. What makes dismissal fast: a per-agent revocable identity so you cancel one and not the household; a named hand at the gate with a minutes-not-hours SLA that is measured; containment outside the agent, sandbox plus gateway plus spend-cap; a cord you hold, tested in a drill, that collapses the blast radius. The market ships the cage and the bolt: Red Hat AI 3.6 on 8 December as reported, with OpenShell sandboxed agent runtime from NVIDIA Open Agent Safety, an AI gateway for token, budget and spend tracking plus access policy and quota, and an MCP gateway that filters each agent's tool access by its credential; everyone wants to be the air-traffic controller for AI agents, Dell'Oro via Network World; take it, but own and test the cord yourself." style="max-width:660px;width:100%;height:auto">
+  <!-- title -->
+  <text x="340" y="20" font-size="13.5" font-weight="700" fill="#e8edf3" text-anchor="middle" font-family="sans-serif">THE DISMISSAL — the market issues the papers in a morning</text>
+  <text x="340" y="38" font-size="11" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">The question the card does not answer: can you TEAR IT UP by supper? ISSUANCE is solved; REVOCATION is your discipline.</text>
+
+  <!-- the record -->
+  <rect x="34" y="54" width="612" height="104" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="52" y="76" font-size="11.5" font-weight="700" fill="#e58fb0" font-family="sans-serif">THE RECORD THIS WEEK — RSA 2027 ID IQ Report (7 Dec · as reported)</text>
+  <text x="52" y="97" font-size="11" fill="#f0b8ce" font-family="sans-serif">78.6%  need &gt;1 HOUR to revoke a compromised agent — or CANNOT at all</text>
+  <text x="52" y="114" font-size="11" fill="#f0b8ce" font-family="sans-serif">33.2%  need &gt;1 DAY to revoke — or cannot</text>
+  <text x="52" y="134" font-size="11" fill="#e8edf3" font-family="sans-serif">slow-to-dismiss houses are robbed ~3×:  70% incident (&gt;1 week)  vs  22% (within the hour)</text>
+  <text x="52" y="151" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">corroboration: 14% revoke within MINUTES (VentureBeat) · 6% within the hour (Gravitee) · 97% expect an incident in 12mo (Arkose)</text>
+
+  <!-- arrows down -->
+  <line x1="184" y1="158" x2="184" y2="186" stroke="#e58fb0" stroke-width="2"/>
+  <polygon points="178,186 184,198 190,186" fill="#e58fb0"/>
+  <line x1="496" y1="158" x2="496" y2="186" stroke="#5dcaa5" stroke-width="2"/>
+  <polygon points="490,186 496,198 502,186" fill="#5dcaa5"/>
+  <text x="184" y="176" font-size="9" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">why the slow houses are slow</text>
+  <text x="496" y="176" font-size="9" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">what makes dismissal fast</text>
+
+  <!-- slow -->
+  <rect x="34" y="202" width="300" height="168" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="52" y="224" font-size="11.5" font-weight="700" fill="#e58fb0" font-family="sans-serif">WHY THE SLOW HOUSES ARE SLOW</text>
+  <text x="52" y="245" font-size="10" fill="#f0b8ce" font-family="sans-serif">· shared keys: can't cancel one without</text>
+  <text x="62" y="259" font-size="10" fill="#f0b8ce" font-family="sans-serif">locking out the house (30% vs 9%)</text>
+  <text x="52" y="277" font-size="10" fill="#f0b8ce" font-family="sans-serif">· no named owner of the recall</text>
+  <text x="52" y="295" font-size="10" fill="#f0b8ce" font-family="sans-serif">· never timed, never drilled</text>
+  <text x="52" y="313" font-size="10" fill="#f0b8ce" font-family="sans-serif">· kill-switch only in the vendor hall</text>
+  <text x="52" y="331" font-size="10" fill="#f0b8ce" font-family="sans-serif">· revokes id, leaves sessions live</text>
+  <text x="52" y="356" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">issuance ≠ revocation</text>
+
+  <!-- fast -->
+  <rect x="346" y="202" width="300" height="168" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="364" y="224" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">WHAT MAKES DISMISSAL FAST</text>
+  <text x="364" y="245" font-size="10" fill="#a5e5cd" font-family="sans-serif">· PER-AGENT revocable identity</text>
+  <text x="374" y="259" font-size="10" fill="#a5e5cd" font-family="sans-serif">(cancel ONE, not the household)</text>
+  <text x="364" y="277" font-size="10" fill="#a5e5cd" font-family="sans-serif">· a NAMED hand at the gate,</text>
+  <text x="374" y="291" font-size="10" fill="#a5e5cd" font-family="sans-serif">minutes-not-hours SLA, MEASURED</text>
+  <text x="364" y="309" font-size="10" fill="#a5e5cd" font-family="sans-serif">· containment OUTSIDE the agent:</text>
+  <text x="374" y="323" font-size="10" fill="#a5e5cd" font-family="sans-serif">sandbox + gateway + spend-cap</text>
+  <text x="364" y="341" font-size="10" fill="#a5e5cd" font-family="sans-serif">· a cord YOU hold, tested in a drill;</text>
+  <text x="374" y="355" font-size="10" fill="#a5e5cd" font-family="sans-serif">collapses the blast radius</text>
+
+  <!-- arrow down -->
+  <line x1="340" y1="370" x2="340" y2="394" stroke="#5dcaa5" stroke-width="2"/>
+  <polygon points="334,394 340,406 346,394" fill="#5dcaa5"/>
+  <text x="356" y="388" font-size="9" fill="#9aa7b6" font-family="sans-serif">the Registry made this cheap ↓</text>
+
+  <!-- market ships -->
+  <rect x="34" y="410" width="612" height="150" rx="9" fill="#161b22" stroke="#34306a"/>
+  <text x="52" y="432" font-size="11.5" font-weight="700" fill="#b9b2f5" font-family="sans-serif">THE MARKET SHIPS THE CAGE &amp; THE BOLT — Red Hat AI 3.6 (8 Dec, reported)</text>
+  <text x="52" y="454" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· OpenShell sandboxed agent runtime (NVIDIA Open Agent Safety)</text>
+  <text x="52" y="472" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· AI gateway: token / budget / spend tracking, access policy, quota</text>
+  <text x="52" y="490" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· MCP gateway: filters each agent's tool access by its credential</text>
+  <text x="52" y="512" font-size="10" fill="#cfc9f7" font-family="sans-serif" font-style="italic">"everyone wants to be the air-traffic controller for AI agents" (Dell'Oro / Network World)</text>
+  <text x="52" y="536" font-size="10.5" fill="#5dcaa5" font-family="sans-serif">TAKE IT — but own &amp; test the cord yourself; a bolt in the vendor's hall is a comfort, not a control.</text>
+  <text x="52" y="553" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">key · hand · cord — give each agent its own revocable key, name the hand, hold and drill the cord</text>
+</svg>
+<div class="legend">
+  <span><i class="dot" style="background:#a5416a"></i>Why the slow houses are slow (the 78.6%)</span>
+  <span><i class="dot" style="background:#5dcaa5"></i>What makes dismissal fast (the 22%)</span>
+  <span><i class="dot" style="background:#b9b2f5"></i>The market ships the cage &amp; the bolt</span>
+</div>
+</div>
+
+<h3>Why the slow houses are slow vs what makes dismissal fast</h3>
+<table>
+<tr><th>Why revocation is slow (the 78.6%)</th><th>What makes dismissal fast (the 22%)</th></tr>
+<tr><td>Shared keys — can't cancel one without locking out the household</td><td>Per-agent, individually revocable identity (the Registry made this cheap)</td></tr>
+<tr><td>No named owner of the recall; "someone could, probably"</td><td>A named hand at the gate with written authority to halt any agent</td></tr>
+<tr><td>Revocation time never measured, never drilled</td><td>A minutes-not-hours SLA, timed on a random production agent</td></tr>
+<tr><td>Guardrails live in a prompt the agent can be talked out of</td><td>Containment enforced outside the agent — sandbox, gateway, spend-cap</td></tr>
+<tr><td>Cancelling the identity leaves sessions/tokens/grants alive</td><td>Revocation collapses the whole blast radius (kill-in-flight)</td></tr>
+<tr><td>The only kill-switch hangs in the vendor's control plane</td><td>A kill-cord you hold and have fired in a drill</td></tr>
+</table>
+
+<h3>Why "the dismissal" is the discipline that matters now</h3>
+<div class="card">
+<p>Yesterday the market solved <em>issuance</em>: an agent can be named, scoped, budgeted and logged in a morning. <strong>This week the record showed that issuance, alone, is a name-tag, not a leash</strong> — 78.6% of houses cannot revoke a compromised agent inside an hour, and the ones slowest to revoke are breached three times as often. The honest reading is not to distrust the Registry — take the papers — but to finish the sentence it starts: the card is only governance <em>if you can cancel it in seconds</em>. The market is already selling the second half (Red Hat's sandbox and gateways, AWS's and Salesforce's spend-caps and scoped access), so the work is not to build the bolt but to <strong>own it, wire it to a per-agent key, give it to a named hand, and pull it in a drill</strong> — because governance that stops at "every agent has an identity" will pass the audit and lose the silver.</p>
+</div>
+
+<h3>How it lands on legacy estates</h3>
+<div class="card">
+<p>Same seam this radar keeps returning to — <strong>be able to account for, and act on, what you run</strong> — now at its sharpest: you can account (the Registry); can you <em>act</em> (the Dismissal)? On a legacy estate the instinct, flush with how fast agents can now be issued, is to scale enrolment and leave revocation as a vague, shared, untested capability — which is exactly how a house ends up in the 70%. The retrofit is <strong>key, hand, cord. Key:</strong> move every agent off shared secrets onto its own revocable identity, so you can dismiss one without crippling the rest — and note this is the <em>same</em> per-agent credential the Registry issues, pointed at revocation rather than only enrolment. <strong>Hand:</strong> name the owner and team allowed to halt any agent, give them written authority and a minutes-not-hours SLA, and measure the real time-to-kill. <strong>Cord:</strong> adopt the shipped containment (sandboxed runtime, tool-filtering gateway, per-agent spend-cap, kill-in-flight), but keep a kill-cord you can trigger yourself, that collapses the agent's whole blast radius, and that you have fired on a live agent in a drill. And keep the whole refrain: the model is a rented stove; the keyring is which key each agent holds; the livery is why you name every hand; the surety is why your name is on the bond; the purse is why you fund it like an employee; the foundation is why you own the ground; the registry is why you take the issued papers — and <em>the dismissal is why a servant you can hire before breakfast but cannot put out before supper is not governed at all.</em></p>
+</div>
+
+<h3>Watch list this week</h3>
+<div class="card"><ul>
+  <li><strong>The reality — most houses can't revoke a bad agent inside an hour.</strong> <strong>RSA 2027 ID IQ Report (7 Dec): 78.6% need &gt;1hr to revoke or cannot; 33.2% need &gt;1 day or cannot; 70% of &gt;1-week houses breached vs 22% of within-the-hour houses (RSA; "Nearly 80% … Need More than an Hour to Stop a Compromised Agent"; as reported).</strong> Issuance is solved; revocation is not.</li>
+  <li><strong>The corroboration.</strong> <strong>VentureBeat (Sept 2026): only 14% revoke within minutes; shared-credential shops slow/uncertain 30% vs 9% for per-agent identity. Gravitee: 6% can cut off a rogue agent within the hour (as reported).</strong> The lever is per-agent identity.</li>
+  <li><strong>The market ships the cage and the bolt.</strong> <strong>Red Hat (8 Dec, reported as Red Hat AI 3.6): OpenShell sandboxed agent runtime (NVIDIA Open Agent Safety), AI gateway (spend/quota/policy), MCP gateway filtering each agent's tool access; "air-traffic controller for AI agents" (Dell'Oro / Network World, as reported).</strong> Containment as infrastructure — take it, own the cord.</li>
+  <li><strong>The caveat on the headline number.</strong> <strong>RSA sells an Agent ID product (a commercial stake), and it did not define "AI agent" or "security incident" for respondents (Techzine, as reported).</strong> Treat the direction as solid and the exact figure as directional.</li>
+  <li><strong>The prior rung.</strong> <strong>"The Stop-Cord" (28 Nov) already logged Arkose's 97%-expect-an-incident and the 6%-can-cut-off-within-an-hour findings; today's RSA report sharpens the same gap with a breach correlation (ledger).</strong> The kill-switch has been the quiet gap all along.</li>
+  <li><strong>The rails still hold.</strong> <strong>EU AI Act: GPAI enforcement live since 2 Aug 2026; standalone high-risk (Annex III) → 2 Dec 2027 (Digital Omnibus); Article 50(2) legacy content-marking in force since 2 Dec 2026; the deployer duty of human oversight — the ability to stop, not just to log — stays with you. MCP remains the connection layer; Gartner projects 40% of enterprise apps embed task-specific agents by year-end 2026 (as reported).</strong> The duty to be able to intervene does not transfer to the issuer. (Context: Anthropic reportedly delayed its next frontier model's pretraining to January 2027 and moved 100-plus engineers to safety, as reported.)</li>
+</ul></div>
+</section>
+
+<section id="quotes">
+<h2>5 · Quotes That Catch the Eye</h2>
+<blockquote style="border-color:var(--coral)"><div class="q">Nearly 80% of Organizations Need More than an Hour to Stop a Compromised Agent.</div><div class="a">— RSA, headline of the 2027 ID IQ Report (released 7 December 2026, as reported)</div></blockquote>
+<blockquote style="border-color:var(--blue)"><div class="q">Everyone wants to be the air-traffic controller for AI agents.</div><div class="a">— Mauricio Sanchez, Dell'Oro Group, on the race to control enterprise agents (via Network World, as reported)</div></blockquote>
+<blockquote style="border-color:var(--amber)"><div class="q">[Red Hat's agentic] story isn't about agents acting on their own.</div><div class="a">— Moor Insights &amp; Strategy analyst, on containment-first agent infrastructure (via Network World, as reported)</div></blockquote>
+<blockquote><div class="q">"The Register will issue you a servant before breakfast. The book will tell you, afterwards, exactly which servant emptied the plate. Neither one will put it out of the house — and a name on a ledger is not a hand on a collar. You are not governed by how fast you can hire, but by how fast you can dismiss."</div><div class="a">— the radar, on issuance versus revocation</div></blockquote>
+</section>
+
+<section id="numbers">
+<h2>6 · Numbers to Quote in a Meeting</h2>
+<table>
+<tr><th>Metric</th><th>Value</th><th>Source</th></tr>
+<tr><td>Revocation is slow</td><td><span class="v">RSA 2027 ID IQ Report (7 Dec 2026): 78.6% of organisations need an hour or more to revoke a compromised AI agent's access, or cannot at all; 33.2% need more than a day, or cannot</span></td><td>RSA; "Nearly 80% … Need More than an Hour to Stop a Compromised Agent", as reported</td></tr>
+<tr><td>Slow revocation ↔ more breaches</td><td><span class="v">70% of organisations needing more than a week to revoke an agent reported a security incident, versus 22% of those who can revoke within the hour</span></td><td>RSA, 2027 ID IQ Report, as reported</td></tr>
+<tr><td>Per-agent identity is the lever</td><td><span class="v">Only 14% can revoke an agent's access within minutes; shared-credential shops are slow/uncertain in 30% of cases, versus 9% of shops giving each agent its own identity</span></td><td>VentureBeat (Sept 2026), as reported</td></tr>
+<tr><td>Containment ships as product</td><td><span class="v">Red Hat (8 Dec 2026, reported as Red Hat AI 3.6): sandboxed agent runtime (OpenShell / NVIDIA Open Agent Safety), AI gateway (token/budget/spend tracking, access policy, quota), MCP gateway filtering each agent's tool access by credential</span></td><td>Red Hat; Network World, as reported</td></tr>
+<tr><td>The kill-switch gap, prior rung</td><td><span class="v">Gravitee: 6% can cut off a rogue agent within the hour; Arkose: 97% expect a material AI-agent-driven incident within 12 months</span></td><td>Gravitee; Arkose (radar ledger, 28 Nov), as reported</td></tr>
+<tr><td>Caveat on the headline</td><td><span class="v">RSA sells an Agent ID product (commercial stake) and did not define "AI agent" or "security incident" for respondents — treat the direction as solid, the exact figure as directional</span></td><td>Techzine, as reported</td></tr>
+<tr><td>The duty behind the kill-switch</td><td><span class="v">EU AI Act: GPAI enforcement live since 2 Aug 2026; standalone high-risk (Annex III) → 2 Dec 2027; Art. 50(2) content-marking in force since 2 Dec 2026 — the deployer duty of human oversight (the ability to stop) does not transfer to the issuer</span></td><td>European Commission; artificialintelligenceact.eu, as reported</td></tr>
+</table>
+</section>
+
+<section id="sowhat">
+<h2>7 · So What — Three Moves for the Next 30 Days</h2>
+<div class="card so"><ol class="moves">
+  <li><strong>Give every agent its own revocable key — so you can dismiss one without locking out the house.</strong> Shared credentials are the single biggest reason revocation is slow or uncertain (30% vs 9%, VentureBeat), and the Registry just made a per-agent identity cheap — so use it for <em>revocation</em>, not only enrolment. <strong>This month, move your top-risk production agents onto individually revocable identities, and verify you can cancel one agent's access without disrupting the others that share its path.</strong> Report one number to the board: the share of production agents you can revoke individually, today.</li>
+  <li><strong>Name the hand at the gate, set a minutes-not-hours revocation SLA, and measure it.</strong> The 78.6% who are slow are mostly not short a tool — they are short an owner, an SLA and a drill (RSA). <strong>This month, name the accountable owner and team who may halt any agent, give them written authority, set a time-to-revoke target in minutes, and run a revocation fire-drill on a random live production agent — timed.</strong> Report the measured time-to-kill, and where it sits against the hour that separates the 22% from the 70%.</li>
+  <li><strong>Take the shipped containment — but own the bolt and fire it.</strong> Red Hat, AWS and Salesforce now ship the cage and the kill-switch as infrastructure (sandboxed runtime, tool-filtering gateway, per-agent spend-cap); adopt it, because building it by hand is folly now — but do not let the only cord hang in the vendor's hall, and never trust a kill-switch you have not pulled. <strong>This month, stand up out-of-agent containment you can trigger yourself — sandbox + gateway + per-agent spend-cap + kill-in-flight — that collapses an agent's whole blast radius, and test it on a live agent mid-task.</strong> Report one answer: can we halt a running agent, on demand, right now — and have we proven it? <strong>The model is a rented stove; the keyring is which key each agent holds; the livery is why you name every hand; the surety is why your name is on the bond; the purse is why you fund it like an employee; the foundation is why you own the ground it stands on; the registry is why you take the papers the market now issues — and the dismissal is why a servant you can hire before breakfast but cannot put out of the house before supper is not governed at all: so give every agent its own revocable key, name a hand at the gate with a recall timed in minutes, and take the market's cage and bolt but keep the cord in your own hand and pull it in a drill before the night the servant goes bad.</strong></li>
+</ol></div>
+</section>
+
+<footer>
+<p><strong>Sources:</strong> The anchor — RSA 2027 ID IQ Report (released 7 Dec 2026): 78.6% of organisations need an hour or more to revoke a compromised AI agent's access, or cannot at all; 33.2% need more than a day, or cannot; 70% of those needing more than a week reported a security incident vs 22% of those revoking within the hour (RSA, via press-release wires; "Nearly 80% … Need More than an Hour to Stop a Compromised Agent"; caveat via Techzine — RSA sells an Agent ID product and did not define "AI agent" or "security incident") · The product answer — Red Hat (8 Dec 2026, reported as Red Hat AI 3.6): autonomous agents "under enterprise control" — OpenShell sandboxed agent runtime (NVIDIA Open Agent Safety), AI gateway (token/budget/spend tracking, access policy, quota), MCP gateway filtering each agent's tool access by credential; "everyone wants to be the air-traffic controller for AI agents" (Dell'Oro's Mauricio Sanchez, via Network World) · The corroboration — VentureBeat (Sept 2026): only 14% revoke within minutes; shared-credential shops slow/uncertain 30% vs 9% for per-agent identity; Gravitee: 6% within the hour · The prior rung — Arkose: 97% expect a material agent incident within 12 months (radar ledger, "The Stop-Cord", 28 Nov) · The rails — EU AI Act (GPAI enforcement live since 2 Aug 2026; standalone high-risk / Annex III → 2 Dec 2027 via the Digital Omnibus; Art. 50(2) content-marking in force since 2 Dec 2026; deployer duty of human oversight stays with the deployer), MCP as the connection layer, Gartner (40% of enterprise apps embed task-specific agents by 2026); context: Anthropic reportedly delayed its next frontier-model pretraining to January 2027. The "dismissal" framing — that the market has industrialised issuance while most enterprises still cannot revoke an agent inside an hour, so you give every agent its own revocable key, name a hand at the gate with a recall timed in minutes, and take the shipped containment while owning and testing the kill-cord — is expressly the radar's reading. Figures are relayed from vendor and analyst announcements and secondary coverage by the named outlets via web search and marked "as reported"; direct fetches of several source pages were blocked by the compile environment's network egress proxy (hpcwire.com and aiagentstore.ai did not resolve), so figures — the RSA percentages and the "Red Hat AI 3.6" label and feature set — should be re-verified against the primaries before republishing. Full links in <a href="sources.md">sources.md</a>.</p>
+<p>AI Tech Radar · generated 10 December 2026 · <a href="../index.html">← all editions</a> · <a href="../ask/index.html">Ask the Radar</a> · <a href="../ledger/index.html">Prediction Ledger</a> · <a href="../feed.xml">RSS feed</a></p>
+</footer>
+</div>
+
+<div id="tts" class="tts" hidden>
+  <button id="tts-toggle" class="tts-btn" aria-label="Play / pause">▶</button>
+  <button id="tts-stop" class="tts-btn" aria-label="Stop">■</button>
+  <div class="tts-info"><span class="s" id="tts-status">Listen</span><span class="n" id="tts-now"></span></div>
+  <label class="tts-rate">speed
+    <select id="tts-rate">
+      <option value="0.9">0.9×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.15">1.15×</option>
+      <option value="1.3">1.3×</option>
+      <option value="1.5">1.5×</option>
+    </select>
+  </label>
+</div>
+
+<script>
+(function(){
+  var synth = window.speechSynthesis;
+  var launch = document.getElementById('tts-launch');
+  var bar = document.getElementById('tts');
+  if(!synth || typeof SpeechSynthesisUtterance === 'undefined'){
+    if(launch){ launch.textContent = '🔇 Read-aloud not supported here'; launch.disabled = true; }
+    return;
+  }
+  var toggle = document.getElementById('tts-toggle');
+  var stopBtn = document.getElementById('tts-stop');
+  var rateSel = document.getElementById('tts-rate');
+  var statusEl = document.getElementById('tts-status');
+  var nowEl = document.getElementById('tts-now');
+
+  var queue = [], idx = 0, playing = false, paused = false, keepAlive = null, voice = null;
+
+  function pickVoice(){
+    var vs = synth.getVoices() || [];
+    voice = vs.find(function(v){return /en[-_]US/i.test(v.lang) && /samantha|female|google us english/i.test(v.name);})
+         || vs.find(function(v){return /^en/i.test(v.lang);}) || vs[0] || null;
+  }
+  pickVoice();
+  if(typeof synth.onvoiceschanged !== 'undefined'){ synth.onvoiceschanged = pickVoice; }
+
+  function clean(t){
+    return t.replace(/\s+/g,' ').replace(/[·•]/g,', ').replace(/[—–]/g,', ')
+            .replace(/→/g,' to ').replace(/×/g,' times').replace(/&/g,' and ').trim();
+  }
+  function pushItem(el, text){
+    if(text.length > 220){
+      (text.match(/[^.!?]+[.!?]*/g) || [text]).forEach(function(p){ var s=p.trim(); if(s) queue.push({el:el,text:s}); });
+    } else { queue.push({el:el, text:text}); }
+  }
+  function build(){
+    queue = [];
+    var sel = 'header.top h1, header.top .lede, section > h2, section h3, .card p, .card li, .num > div:nth-child(2), .sector .t, .sector li, blockquote .q, section table';
+    document.querySelectorAll(sel).forEach(function(node){
+      if(node.closest('#tts')) return;
+      if(node.tagName === 'TABLE'){
+        node.querySelectorAll('tr').forEach(function(tr,i){
+          if(i===0) return;
+          var cells = Array.prototype.map.call(tr.children, function(td){return td.textContent.trim();});
+          var t = clean(cells.join(', ')); if(t) pushItem(tr, t);
+        });
+      } else { var t = clean(node.textContent); if(t) pushItem(node, t); }
+    });
+  }
+  function highlight(el){
+    var prev = document.querySelector('.tts-reading'); if(prev) prev.classList.remove('tts-reading');
+    if(el){ el.classList.add('tts-reading');
+      var r = el.getBoundingClientRect();
+      if(r.top < 70 || r.bottom > window.innerHeight - 90){ el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }
+  }
+  function speakCurrent(){
+    if(idx >= queue.length){ stop(); return; }
+    var item = queue[idx];
+    highlight(item.el);
+    nowEl.textContent = item.text.length > 70 ? item.text.slice(0,67)+'…' : item.text;
+    var u = new SpeechSynthesisUtterance(item.text);
+    if(voice) u.voice = voice;
+    u.rate = parseFloat(rateSel.value) || 1;
+    u.onend = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    u.onerror = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    synth.speak(u);
+  }
+  function armKeepAlive(){ if(keepAlive) clearInterval(keepAlive); keepAlive = setInterval(function(){ if(playing && !paused){ synth.resume(); } }, 9000); }
+  function start(){
+    if(!queue.length) build();
+    synth.cancel(); idx = 0; playing = true; paused = false;
+    bar.hidden = false; toggle.textContent = '⏸'; statusEl.textContent = 'Playing';
+    armKeepAlive(); speakCurrent();
+  }
+  function pause(){ paused = true; synth.pause(); toggle.textContent = '▶'; statusEl.textContent = 'Paused'; }
+  function resume(){ paused = false; synth.resume(); toggle.textContent = '⏸'; statusEl.textContent = 'Playing'; }
+  function stop(){ playing = false; paused = false; synth.cancel(); toggle.textContent = '▶'; statusEl.textContent = 'Listen'; nowEl.textContent = ''; highlight(null); idx = 0; if(keepAlive){ clearInterval(keepAlive); keepAlive = null; } }
+
+  launch.addEventListener('click', start);
+  toggle.addEventListener('click', function(){
+    if(paused){ resume(); } else if(playing){ pause(); } else { start(); }
+  });
+  stopBtn.addEventListener('click', stop);
+  window.addEventListener('beforeunload', function(){ synth.cancel(); });
+})();
+</script>
+<script>/*themejs*/(function(){var b=document.getElementById("theme-toggle");if(!b)return;function ic(){b.textContent=document.documentElement.getAttribute("data-theme")==="light"?"☀️":"🌙";}ic();b.addEventListener("click",function(){var light=document.documentElement.getAttribute("data-theme")==="light";if(light){document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("radar-theme","dark");}catch(e){}}else{document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("radar-theme","light");}catch(e){}}ic();});})();</script>
+<!-- analytics: GoatCounter (privacy-friendly, hosted) -->
+<script data-goatcounter="https://ai-radar.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
