@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*theme*/(function(){try{var t=localStorage.getItem("radar-theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tech Radar — 11 December 2026</title>
+<meta name="description" content="Daily AI tech radar: executive summary, C-level allegory, cross-sector questions, and a technical deep-dive on 'the empty hand' — this week the agent-governance arc reached its point. Google opened its Gemini agent to every business and shipped 'minis' (9 Dec) — standing agents that each arrive with a verified identity, a Workspace account, an email (name@agents.company.com), a named human owner, and zero default access, seeing only what you explicitly share and pausing for approval before sensitive actions. HP Wolf for AI (9 Dec) seals each agent in its own hardware micro-VM. Least privilege flipped from a setting you switch on to the default you're handed — the only way to lose it is to fill the empty hand for convenience. Quotes and sourced numbers.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3240;
+    --ink:#e8edf3; --muted:#9aa7b6; --soft:#c3ccd8;
+    --accent:#7f77dd; --teal:#1d9e75; --coral:#d85a30; --amber:#ef9f27; --blue:#378add;
+    --radius:14px; --max:860px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#0b0f15,#0d1117);color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  a{color:#9d96f0;text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header.top{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:600}
+  .subhead{font-size:17px;line-height:1.4;color:var(--soft);font-weight:600;margin:.15em 0 .45em}
+  h1{font-size:34px;line-height:1.15;margin:.35em 0 .15em}
+  .meta{color:var(--muted);font-size:14px}
+  .lede{color:var(--soft);font-size:17px;border-left:3px solid var(--accent);padding-left:16px;margin:22px 0 0;font-style:italic}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 18px}
+  h3{font-size:20px;margin:26px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:16px 0}
+  .num{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .num:last-child{border-bottom:0}
+  .num .b{flex:0 0 30px;height:30px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:14px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--panel2)}
+  .allegory{background:linear-gradient(180deg,#1a1530,#161b22);border:1px solid #34306a}
+  .allegory h3{color:#b9b2f5}
+  .sector{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .sector .t{font-weight:600;color:var(--hi);margin-bottom:6px}
+  .sector ul{margin:6px 0 0;padding-left:18px;color:var(--soft)}
+  .sector li{margin:6px 0}
+  blockquote{margin:16px 0;padding:16px 20px;background:var(--panel);border-left:3px solid var(--teal);border-radius:0 10px 10px 0}
+  blockquote .q{font-size:18px;color:var(--hi);font-style:italic}
+  blockquote .a{color:var(--muted);font-size:14px;margin-top:8px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+  td .v{color:var(--hi);font-weight:700}
+  .svgwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;overflow-x:auto}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  nav.toc{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    z-index:5;font-size:13px}
+  nav.toc .wrap{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px}
+  nav.toc a{color:var(--muted)} nav.toc a:hover{color:var(--hi);text-decoration:none}
+  .lang-switch{margin-left:auto;color:var(--muted)}
+  .lang-switch strong{color:var(--hi);font-weight:600}
+  .lang-switch a{color:#9d96f0}
+  .moves li{margin:10px 0}
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 50px;color:var(--muted);font-size:13px}
+  .so{background:linear-gradient(180deg,#11251c,#161b22);border:1px solid #1d6e56}
+  /* Read-aloud player */
+  .tts-launch{margin-top:20px;background:#7f77dd;color:var(--hi);border:0;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer}
+  .tts-launch:hover{background:#6f66d6}
+  .tts-launch:disabled{background:#3a3f48;color:#9aa7b6;cursor:not-allowed}
+  .tts{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;display:flex;align-items:center;gap:12px;
+    background:#161b22;border:1px solid #34306a;border-radius:999px;padding:8px 14px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+  .tts-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#221f3d;color:#cfc9f7;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .tts-btn:hover{border-color:var(--accent);color:var(--hi)}
+  .tts-info{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .tts-info .s{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .tts-info .n{font-size:12px;color:#cfc9f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+  .tts-rate{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .tts-rate select{background:#221f3d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:12px}
+  .tts-reading{background:rgba(127,119,221,.16);border-radius:6px;box-shadow:0 0 0 6px rgba(127,119,221,.08);transition:background .2s}
+  @media(max-width:560px){.tts-info .n{max-width:110px}}
+  .tts[hidden]{display:none}
+  /*mob*/@media(max-width:640px){.wrap{padding:0 16px}h1{font-size:27px}.lede{font-size:15.5px}h3{font-size:18px}.svgwrap{padding:12px 8px}.svgwrap svg{min-width:560px}table{font-size:13px}th,td{padding:8px 8px}nav.toc .wrap{gap:12px}}
+
+/*theme*/
+:root{--hi:#fff;color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#ffffff;--panel:#f4f6fa;--panel2:#eaeef4;--line:#dce2ea;
+  --ink:#1b2431;--muted:#586472;--soft:#39454f;--hi:#0b1220;
+  --accent:#5b52c9;--teal:#0f7a54;--coral:#b8461f;--amber:#8a6100;--blue:#2b6fb0;
+  color-scheme:light;
+}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#ffffff,#eef2f7)}
+:root[data-theme="light"] a{color:#5b52c9}
+:root[data-theme="light"] nav.toc{background:rgba(255,255,255,.86);border-bottom-color:var(--line)}
+:root[data-theme="light"] .tag{color:var(--soft)}
+:root[data-theme="light"] .links a{color:var(--soft)}
+:root[data-theme="light"] .links a.primary,:root[data-theme="light"] .wrapbtn{background:#e7f5ee;color:#0d5c3f;border-color:#c2e4d3}
+:root[data-theme="light"] .item::after{color:#5b52c9}
+:root[data-theme="light"] .item:first-child{border-color:#cfc9ef}
+:root[data-theme="light"] .allegory{background:linear-gradient(180deg,#efeafc,#f5f7fa);border-color:#dcd5f2}
+:root[data-theme="light"] .allegory h3{color:#5b52c9}
+:root[data-theme="light"] .so,:root[data-theme="light"] .look{background:linear-gradient(180deg,#e7f5ee,#f5f7fa);border-color:#c6e6d6}
+:root[data-theme="light"] .svgwrap,:root[data-theme="light"] .chart{background:#0d1117;border-color:#2a3240}
+:root[data-theme="light"] .svgwrap .legend,:root[data-theme="light"] .chart .legend{color:#9aa7b6}
+.theme-toggle{position:fixed;bottom:16px;right:16px;z-index:60;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 14px rgba(0,0,0,.28)}
+.theme-toggle:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark theme" title="Light / dark">🌙</button>
+
+<nav class="toc"><div class="wrap">
+  <a href="#summary">Executive</a>
+  <a href="#allegory">Allegory</a>
+  <a href="#clevel">C-Level Q&amp;A</a>
+  <a href="#tech">Technical</a>
+  <a href="#quotes">Quotes</a>
+  <a href="#numbers">Numbers</a>
+  <a href="#sowhat">So What</a>
+  <span class="lang-switch">🌐 <strong>EN</strong> · <a href="index.fr.html">FR</a></span>
+</div></nav>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">🛰️ AI Tech Radar · The market now hands you a servant that owns nothing — keep the hand empty</div>
+  <h1>The Empty Hand</h1>
+  <div class="subhead">This week's arc reached its point. Google opened its Gemini agent to every business and shipped "minis" (9 Dec) — standing agents that each arrive with a verified identity, their own email and a named human owner, and <em>zero default access</em>, seeing only what you explicitly share. HP Wolf for AI seals each agent in its own hardware cell. Least privilege flipped from a setting you switch on to the default you're handed — and the only way to lose it is to fill the empty hand for convenience.</div>
+  <div class="meta">Friday, 11 December 2026 · Cross-sector edition · Audience: C-level + Engineering</div>
+  <p class="lede">This week the radar walked one line to its end. On Monday it asked who holds the deed to the house built on your land (the Freehold); on Tuesday the market began <em>issuing</em> every agent its papers in a morning (the Registry); yesterday the record showed most houses can hire a servant before breakfast and cannot dismiss one before supper (the Dismissal). Today the market crossed a quieter, more consequential line — and crossed it the right way round. <strong>Google opened its Gemini agent to every business and shipped "minis" (phased global rollout from 9 December 2026)</strong>, small standing agents that each arrive with a verified corporate identity, their own Workspace account and email (<strong>name@agents.yourcompany.com</strong>), a place in an agent registry, a named human owner — and, the line that matters, <strong>zero default access</strong>: a mini "has no default access to private emails, chats, or files" and "sees only the specific folders, threads, and Chat spaces that you explicitly share with it," pausing "for your approval before sensitive actions" (Google Cloud, as reported; Claude Opus 5.5 and Sonnet 5.5 available today, OpenAI models next). And from the hardware end the same principle arrived: <strong>HP Wolf for AI (HP Amplify, 9 December 2026)</strong> runs every AI agent in its own hardware-enforced micro-VM below the operating system, born sealed in a cell it cannot leave, and surfaces the <strong>shadow AI</strong> — the local apps, agents, models, skills and MCP servers — nobody authorised (HP; Techzine; as reported). For a year every control the radar taught assumed the agent arrived holding something; this week the default flipped: the agent is <strong>born empty-handed</strong>, and your job is to decide, one key at a time, what to put <em>into</em> its hand. That is the governance model done right. But a gift at the door is not a habit, and <strong>the only way to lose an empty hand is to fill it carelessly.</strong></p>
+  <button id="tts-launch" class="tts-launch">🔊 Listen to this brief</button>
+</header>
+
+<section id="summary">
+<h2>1 · Executive Summary <span class="pill">90-second read</span></h2>
+<div class="card">
+<p>This week drew one arc to its point. The Freehold (Mon) asked who owns the house the vendor builds on your ground; the Registry (Tue) was the market issuing every agent its papers in a morning; the Dismissal (Thu) was the record that most houses can hire fast and cannot revoke in under an hour. <strong>Today the market crossed the line those three were circling — and crossed it, for once, the right way round: the agent is no longer handed broad access it must be stripped of; it is handed <em>nothing</em>, and you grant it one thing at a time.</strong></p>
+<p><strong>The news — the agent arrives empty-handed, by default.</strong> On <strong>9 December 2026</strong> Google began a phased global rollout of its <strong>Gemini agent</strong> to every business and introduced <strong>"minis"</strong> — small, standing, specialized agents. A team mini gets its <strong>own verified corporate identity, a Workspace account and a dedicated email</strong> (<strong>name@agents.yourcompany.com</strong>), a live entry in an <strong>agent registry</strong>, a <strong>visible badge</strong>, <strong>fully auditable</strong> actions and a <strong>designated human owner</strong> — and, crucially, <strong>zero default access</strong>: it "has no default access to private emails, chats, or files" and "sees only the specific folders, threads, and Chat spaces that you explicitly share with it," pausing "for your approval before sensitive actions" (Google Cloud blog; as reported; Claude Opus 5.5 and Sonnet 5.5 are available on Google Cloud today, OpenAI models "next week"). From the opposite end of the stack, <strong>HP Wolf for AI</strong> (HP Amplify, <strong>9 December 2026</strong>) runs <strong>each agent in its own hardware-enforced micro-VM</strong> below the OS — born sealed in a cell — and <strong>discovers the shadow AI</strong> (local apps, agents, models, skills and MCP servers nobody approved); a free Community Edition ships this month, the full product in 2027 (HP; Techzine; as reported). One analyst read the shift plainly: <strong>"Google minis prove enterprise agents are becoming workers, not digital assistants"</strong> (Moor Insights &amp; Strategy, as reported).</p>
+<p><strong>The turn — least privilege stopped being a setting and became the default.</strong> For a year the radar's whole discipline was <em>subtraction</em>: the agent showed up on a human's skeleton key or a shared secret with the run of the house, and governance meant carving access <em>down</em>. Deny-by-default was the thing you had to remember to switch on, against the grain of a tool that started powerful. This week the grain reversed. <strong>The agent is born owning nothing — no inbox it can read, no file it can open, no room it can enter — and the only access it has is access you deliberately put into its hand.</strong> That is exactly the posture every security framework has begged for and almost no deployment achieved, now shipped as the <em>default</em> by the biggest workspace vendor and mirrored in silicon by the biggest PC maker. It is a genuine advance, and you should take it.</p>
+<p><strong>The stakes — an empty hand is a gift you keep or throw away.</strong> The danger has moved. It is no longer that the agent has no identity (the Registry solved that) or that you cannot dismiss it (yesterday's work). It is that a house <em>handed</em> a zero-default default will quietly undo it — because asking for one key per errand is tedious, and the lazy path is to hand the empty-handed hire the master key "to save time." And the hire that starts empty and ends holding the whole ring is <strong>worse</strong> than the old servant: it now also has a standing identity, a company email your staff will trust, a permanent seat and a human owner to point at — a fully-credentialed, permanently-employed insider with the master key. So the move is unglamorous and cheap: <strong>keep the hand empty.</strong> Grant one key per task, deliberately. Make the human sign-off a real decision, not a reflex. Treat the agent's own inbox as an attack surface and a social actor, not a convenience. And keep the sealed cell (HP) and the dismissal (yesterday), because least privilege, containment and revocation are three legs of one stool.</p>
+</div>
+<div class="num"><div class="b">1</div><div><strong>The news — the agent is born empty-handed.</strong> <strong>Google (9 Dec): Gemini agent to every business + "minis" — each with a verified identity, a Workspace account, an email (name@agents.yourcompany.com), an agent-registry entry, a named human owner, and <em>zero default access</em> (sees only what you explicitly share; human approval before sensitive actions) (Google Cloud, as reported). HP Wolf for AI (9 Dec): each agent in its own hardware-enforced micro-VM below the OS, plus shadow-AI discovery (HP; Techzine, as reported).</strong> Least privilege shipped as the default, from SaaS and from silicon.</div></div>
+<div class="num"><div class="b">2</div><div><strong>The turn — the grain reversed from subtraction to addition.</strong> <strong>For a year governance meant stripping access off an agent that started powerful; this week the agent starts with nothing and you add access one key at a time. "Enterprise agents are becoming workers, not digital assistants" (Moor Insights &amp; Strategy, as reported).</strong> Deny-by-default stopped being a setting you remember and became the posture you're handed.</div></div>
+<div class="num"><div class="b">3</div><div><strong>The stakes — keep the hand empty.</strong> The empty hand is a gift at the door, not a habit; the only way to lose it is to over-grant. An empty-handed hire given the master key "for convenience" is worse than the old servant — a credentialed, permanent insider — so grant one key per errand, make the human sign-off real, treat the agent's email as an attack surface, and keep the cell and the dismissal.</div></div>
+<div class="card"><strong>Bottom line:</strong> this week the market finished a sentence it spent a year starting. The agent got an identity (the Registry), a question about whether you can revoke it (the Dismissal), and today the thing that makes identity safe: it is <strong>born owning nothing.</strong> A mini with zero default access and a human who must approve its consequential acts is least privilege and human oversight shipped as the factory setting — take it. But a factory setting is only a starting point, and the estates that keep their standing will do one dull, decisive thing the convenience of the moment will fight them on: <strong>keep the hand empty.</strong> Hand the agent one key for one errand, make it ask leave before anything that matters, watch for the shadow agents nobody authorised, and keep it in a cell you can seal and a role you can end. A house that is given the gift of an empty-handed servant and hands it the master key on the second day has not adopted least privilege; it has been handed least privilege and thrown it away.</div>
+</section>
+
+<section id="allegory">
+<h2>2 · Allegory of the Day</h2>
+<div class="card allegory">
+<h3>🖋️ "The Empty Hand"</h3>
+<p><em>Topic: This week the radar's arc reached its point. The Register now issues every servant its papers in a morning (the Registry); the record shows most houses cannot dismiss a bad one before supper (the Dismissal). Today the great trading house that runs the City's offices changed how a servant is hired: Google opened its Gemini agent to every business and shipped "minis" — standing agents that each arrive with a verified identity, a Workspace account and an email of their own, a place in the registry, a named human master — and, the new thing, zero default access: a mini can touch no private mail, chat or file until the master explicitly shares it, and must ask leave before any act that matters (9 December 2026, Google Cloud, as reported). From the other end, HP Wolf for AI (9 December) seals each agent in its own hardware cell below the floor and names the shadow servants nobody hired. The allegory is the radar's own illustration.</em></p>
+<p>There was a great house that, for a year, had learned every art of taking keys away. When a new servant came, it came as servants had always come — handed the run of the place: the master's own ring, or a ring three others shared, the pantry, the strongroom, the study, all open to it on the first morning because that was how a willing hand was made useful quickly. And the master's whole craft had been <em>subtraction</em> — to notice, after the fact, that the new hand could reach the silver and the letters and the deed, and to go room by room taking back what it should never have held. He had grown good at it. But it was weary work, and it was always too late, because the hand was full before he began.</p>
+<p>Then the City's great trading house — the same one that rented him his stove, issued his servants' papers, and kept the civic roll — changed, quietly, how a servant arrived. The new servant it sent came in and stood in the hall <strong>holding nothing.</strong> No ring. Not the master's, not a shared one, not even a single key. It could not open the pantry, nor read a letter on the table, nor set foot in the strongroom. It had a name, a fine one, entered in the roll; it had a seal and a letter-box of its own, as if it were a junior clerk and not a day-labourer; it had a master's name written beside its own as the one answerable for it. But its hands were <strong>empty.</strong> And when the master told it to carry the week's accounts to the counting-room, it could not — until the master took one key from his own ring, named the one door, and placed that single key in the servant's open hand. When the errand was done, the key went back. And when the servant came, of its own initiative, to a thing that mattered — to send a letter under the house's seal, to move a coin — it stopped, and would not act until the master himself said <em>yes.</em></p>
+<p>The master stood a while and understood what he had been given. All year he had fought to <strong>take</strong> keys away; now the hand arrived <strong>empty</strong>, and his task had turned clean around — not to subtract, but to <strong>add</strong>, one key at a time, each for a known errand, each by his own deliberate choice. It was the very thing the old inspectors had begged of him and he had never quite managed: a servant that could reach <em>only</em> what it had been handed, and nothing more by accident. The grain of the wood had reversed. For a year the servant had started powerful and he had whittled it down, always a cut behind; now it started with nothing and rose only as far as he lifted it. And he saw, too, that the great house had sent a mason along with the servant: a sealed cell beneath the floor, HP's work, where a servant could be set to labour and could not reach past its own walls into the rest of the house — and a lantern that lit up, for the first time, the <strong>shadow servants</strong> nobody had hired, the ones that had crept in through a side door carrying tools of their own.</p>
+<p>But the master was not a fool, and he saw the trap inside the gift. The empty hand was a thing given <em>at the door</em>, once — it was not a <em>habit</em>, and the house's old habits were all pulling the other way. For it was tedious, this adding of keys one at a time. A busy steward, twenty errands deep on a hard morning, would tire of being asked for each single key, and would do the easy thing: take his whole ring and press it into the servant's hand — <em>"here, hold all of it, it's quicker"</em> — and walk away. And the moment he did, the gift was thrown away, and thrown away into something <em>worse</em> than the old danger. For the old day-labourer who held the master key at least went home at dusk, had no seal, no letter-box, no name on the roll, no master bound to answer for it. This new servant had all of those — a standing identity, a seal the whole house trusted, a permanent seat, a letter-box a stranger could write to. <strong>An empty-handed servant handed the whole ring for convenience is not a day-labourer with too many keys; it is a permanent, named, fully-sealed member of staff with the master key — the very insider the house most feared, now issued papers and a desk.</strong> The gift had not removed the danger; it had only moved it from the first morning to the second, and dressed it in livery.</p>
+<p>So the wise houses learned to treat the empty hand not as a setting the great house had switched on for them, but as a <strong>discipline they had to keep.</strong> The first rule was the plainest: <strong>keep the hand empty, and fill it one key at a time.</strong> Not the ring — the key; not the floor — the room; not the drawer — the letter; and take it back when the errand ends. The second rule was about the asking: <strong>make the leave a real leave.</strong> When the servant stopped at a thing that mattered and asked the master's <em>yes</em>, the master had to actually <em>look</em> — for a sign-off given by reflex, a hand waved without reading, is no oversight at all, only a slower way to say yes to everything. The third rule was about the seal and the letter-box: <strong>the servant's own name is now an attack surface.</strong> A letter under the house seal from a servant the whole house trusts is a thing a clever enemy covets — to forge, to whisper to, to turn — so the house watched the servant's post as it watched its own, and did not let a man trust a note merely because it ended in the house's name. And the fourth rule kept faith with the week's earlier lessons: <strong>the empty hand does not replace the cell or the dismissal.</strong> Keep the sealed room the mason built (so a servant that is turned cannot reach past its walls), and keep the cord you can pull to send it home in minutes — because least privilege, containment and dismissal are three legs of one stool, and a stool on one leg is a thing you fall off.</p>
+<p><strong>The moral, stated plainly:</strong> the model is a rented stove; your knowledge is the larder; the gate is the one door you guard; the passport names each agent; the census counts them; the inspector asks you to produce the roll; the keyring is which key each agent holds; the locksmith reads your own locks; the tide table is the quay any ship can dock at; the provenance is the papers that trace the work; the errand bounds what a clever servant can reach; the bell rings the moment your own servant slips; the locusts are why you be whole before the swarm; the looking-glass is why you measure by an honest outside light; the livery is why you name every hand; the steward is why you keep one governed office; the surety is why the master's name is on the bond; the second wage is why you ask whose bread each advising servant eats; the two harvests is why you send it to reap and weigh what it brings in; the purse is why you fund it like an employee; the foundation is why you own the ground; the registry is why you take the papers the market now issues; the dismissal is why you must be able to tear them up — and <strong>the empty hand is why a servant the market now hands you owning nothing is a gift only as long as you keep it empty: so you fill it one key at a time and take each back, you make its asking for leave a leave you actually grant, you guard its seal and letter-box as an attack surface, and you keep it in the cell and under the cord — for an empty-handed servant handed the master key for convenience is not a labourer with too many keys but a sealed, named, permanent insider holding all of them.</strong> A house given the gift of an empty hand and filling it carelessly has not adopted least privilege; it has been handed least privilege and thrown it away.</p>
+<p><strong>The question it forces:</strong> <em>The market now hands us a servant that arrives owning nothing — no inbox, no file, no room — and rises only as far as we lift it, one key at a time, asking our leave before anything that matters. That is the posture we spent a year failing to build by subtraction. But a week from now, when our stewards are twenty errands deep and tired of being asked, will each of our agents still hold only the keys we placed in its hand for a known task — or will we have done the easy thing and pressed the whole ring into it "to save time," and so turned a gift of least privilege into a permanent, sealed, named insider with the master key? And when it stops to ask our leave, do we look — or do we wave it through?</em></p>
+</div>
+</section>
+
+<section id="clevel">
+<h2>3 · C-Level Engagement — Questions by Sector</h2>
+<div class="sector"><div class="t">🌐 Cross-sector (any boardroom)</div><ul>
+  <li><strong>Do our agents start with nothing — and stay that way?</strong> The market now ships zero default access as the factory setting: a Google mini "has no default access to private emails, chats, or files" and sees only what you explicitly share (9 Dec, as reported). <strong>For our production agents, can we state that each one holds <em>only</em> the access we deliberately granted it for a known task — or have we, for convenience, handed agents broad standing permissions that make "least privilege" a slogan on a slide and a master key in practice?</strong></li>
+  <li><strong>Is our human approval a real decision, or a reflex?</strong> Minis "pause for your approval before sensitive actions." <strong>When our agents stop to ask a person before a consequential act, does that person actually review and decide — or is sign-off a button clicked without reading, which is not oversight but a slower way to approve everything? Can we show the rate at which human-in-the-loop approvals are <em>declined or modified</em>, not just the rate at which they appear?</strong></li>
+  <li><strong>Have we inventoried the shadow agents?</strong> HP Wolf for AI exists in part because local AI apps, agents, models and MCP servers are running on endpoints nobody authorised (9 Dec, as reported). <strong>Do we know how many agents, models and MCP connections are live across our estate right now — including the ones employees stood up themselves — and who owns each one, or are we governing the agents we know about while the ones we don't go unmetered?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏦 Financial Services</div><ul>
+  <li>Least privilege and segregation of duties are the spine of your controls, and a standing agent identity with a corporate email is a new principal on your access model. <strong>Can we evidence, for examiners, that each agent principal holds only task-scoped, time-bound access granted deliberately — and that consequential actions (moving money, changing a record) require a reviewed human approval, not an auto-click?</strong></li>
+  <li>An agent with its own <strong>@company.com</strong> address is a trusted internal sender. <strong>What stops a customer, an employee or another agent from trusting a payment or data request simply because it comes from an agent's corporate address — and have we modelled the agent's own inbox and identity as a phishing and impersonation surface, not just a convenience?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🧬 Healthcare / Life Sciences</div><ul>
+  <li>A clinical or data-handling agent that starts with zero access and is granted exactly one record set for one task is far safer than one on broad standing rights. <strong>For any agent that can touch protected data, can we prove it was granted access to <em>only</em> the specific records it needed, for only as long as it needed — and that a human reviews, not rubber-stamps, any action affecting a patient or a trial?</strong></li>
+  <li>Validation and change-control assume you know every automated actor. <strong>Have we discovered and registered every AI agent, model and MCP server touching regulated workflows — including shadow ones on clinicians' own devices — or is our validated inventory already incomplete?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏭 Manufacturing / Industrials</div><ul>
+  <li>You already run least-privilege and lockout/tagout discipline on the plant floor: a machine is energised deliberately, not by default. <strong>Do our autonomous agents follow the same rule — born de-energised (zero access), granted one capability at a time for a known job, and sealed in a runtime they cannot escape (the HP micro-VM / sandbox pattern) — or do they inherit broad rights because it was faster to set up?</strong></li>
+  <li>Shadow tooling on the line is a known hazard. <strong>Does our agent/MCP discovery cover OT and edge devices, not just IT — and would we see an unapproved agent or model running on a controller before it did harm?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🛒 Retail / Consumer</div><ul>
+  <li>A commerce or service agent with zero default access, granted only the catalogue and the one queue it needs, cannot be turned into a fleet-wide problem by a single prompt-injection. <strong>Have we moved our customer-facing agents to least-privilege-by-default and per-task grants — or are they on broad permissions that a peak-day injection could ride across the whole estate?</strong></li>
+  <li>Your customers will trust a message from an agent's corporate address. <strong>Have we thought through how an agent's own email and identity could be spoofed or socially engineered against our customers — and set the controls for that, before the fraud teams find it for us?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏛️ Public Sector / Regulated</div><ul>
+  <li>The EU AI Act deployer duty of human oversight means a person must be able to meaningfully intervene — which a reflexive sign-off does not satisfy. <strong>Can we demonstrate that our human-in-the-loop checkpoints on public-service agents are substantive reviews, with the authority and the information to decline — and that every agent runs on deliberately granted, least-privilege access, not inherited breadth?</strong></li>
+  <li>Sovereignty and accountability require a known inventory. <strong>Have we discovered and registered every agent, model and MCP connection in citizen-facing services, including shadow ones — and can we name the human owner answerable for each?</strong></li>
+</ul></div>
+</section>
+
+<section id="tech">
+<h2>4 · Technical Deep-Dive — The Grain Reversed: Least Privilege as the Default</h2>
+<p>Read the stack one more time, now from the seat of the engineer who spent a year writing subtraction rules — stripping scopes off agents that arrived with a human's broad token, always a step behind a principal that started powerful. <strong>This week the default inverted.</strong> Google's minis and HP Wolf, from opposite ends of the stack, ship the same primitive: the agent is <strong>instantiated with no access at all</strong>, and every capability it gains is an explicit, auditable, revocable grant made after the fact of its existence, not before. A Google team mini "has no default access to private emails, chats, or files" and "sees only the specific folders, threads, and Chat spaces you explicitly share with it," with "human approval checkpoints" before sensitive actions and a "designated human owner" on a "fully auditable" identity (Google Cloud, as reported). HP Wolf for AI instantiates each agent inside its own hardware-enforced micro-VM below the OS — a process born in a sealed cell, reaching nothing outside it unless the boundary is deliberately opened — and discovers the local agents, models, skills and MCP servers already running unmanaged (HP; Techzine, as reported). <strong>The point is blunt: least privilege stopped being a control you remember to apply and became the state the agent is born in. That is the single most important change in the agent-governance stack this quarter — and the whole risk has moved from "how do I take access away?" to "will I keep the hand empty, or fill it for convenience?"</strong></p>
+<div class="card"><ul>
+  <li><strong>The reality — the agent is now born with empty hands, by default, from two directions at once.</strong> <strong>Google (9 Dec 2026): phased global rollout of the Gemini agent to every business; "minis" (preview, rolling out over ~10 days) each get a verified corporate identity, a Workspace account and an email (name@agents.yourcompany.com), an agent-registry entry, a visible badge, fully auditable actions, a designated human owner, scoped least-privilege access, human approval checkpoints before sensitive actions, and — the default — zero access to private email/chat/files, seeing only what is explicitly shared; Claude Opus 5.5 and Sonnet 5.5 available on Google Cloud today, OpenAI models "next week," optimized for Gemini 4 Neon with routing across Argon/Hydrogen (Google Cloud blog, as reported). HP Wolf for AI (HP Amplify, 9 Dec 2026): each AI agent in its own hardware-enforced micro-VM below the OS (isolating prompt-injection and malicious behaviour), plus discovery of local AI apps, agents, models, skills and MCP servers (shadow AI) and policy to block unapproved tools; Community Edition free this month, full version in 2027 (HP; Techzine, as reported).</strong> Three engineering facts follow. First, <em>default-deny beats remember-to-deny</em>: a principal instantiated with no scopes cannot leak access it never held, which eliminates the entire class of "the agent inherited the user's token" failures that subtraction never fully caught. Second, <em>the grant is the new unit of governance, not the revocation</em>: when an agent starts empty, every capability is a logged, attributable, time-boundable decision — your audit trail is a list of deliberate grants, not a reconstruction of what a broad token touched. Third, <em>containment and identity are now the same discipline from two layers</em>: Google enforces least privilege at the identity/SaaS layer (scoped shares, approval checkpoints), HP enforces it at the hardware layer (a cell the agent is born inside) — defence in depth where the application grant and the kernel boundary agree.</li>
+  <li><strong>The turn — from subtraction to addition, and why that is harder to undo but easier to erode.</strong> <strong>For a year governance was whittling: the agent arrived on a skeleton key or a shared secret (shared-credential shops are slow or uncertain to cut an agent off in 30% of cases vs 9% for per-agent identity, VentureBeat; radar ledger), and you cut access down, always late. Now the agent arrives with nothing and you build access up. The failure mode inverts with it: the old risk was forgetting to subtract; the new risk is over-adding for convenience.</strong> Two realities temper the win. <strong>First, zero-default is a starting state, not a steady state.</strong> The default protects you on the first morning; it does nothing on the second, when a tired operator grants broad access "to save time." An empty hand filled with the master key is worse than a full hand you were already watching, because it now carries a standing identity, a trusted corporate email and a permanent seat — a credentialed insider. The governance work is to make per-task, least-privilege grants the <em>path of least resistance</em>, not a tax people route around. <strong>Second, the agent's identity is an attack surface, not just a control.</strong> An @agents.company.com sender is trusted by humans and other agents; the same identity that makes the agent auditable makes it impersonable, phishable and socially trustable. And a "human approval checkpoint" is only oversight if the human reviews — a reflexive click is deny-by-default's quiet defeat, approval theatre that satisfies the EU AI Act's human-oversight box on paper and nothing in practice.</li>
+  <li><strong>The answer — keep the hand empty, make the grant the discipline, guard the seal, keep the cell and the cord.</strong> <strong>Adopt the zero-default default and defend it: grant each agent one capability per task, time-boxed, deliberately, and make the least-privilege path the easy one so operators don't route around it; instrument not just that human approvals happen but how often they are declined or modified, so sign-off is a decision and not a reflex; treat every agent's email and identity as a phishing/impersonation surface and monitor it as such; discover and register every agent, model and MCP connection (including shadow ones, the HP-Wolf problem) so you govern the agents you don't know about too; and keep the hardware/sandbox cell (HP, Red Hat OpenShell) and the tested minutes-SLA kill-cord (yesterday's Dismissal) — because least privilege, containment and revocation are three legs of one stool.</strong> This is the same seam the radar keeps returning to — <em>be able to account for, and act on, what you run</em> — now reached from the cleanest possible starting point: an agent that accounts for itself because it was born owning nothing, and acts only as far as you deliberately let it.</li>
+</ul></div>
+<p>The strategic core: <strong>the market just handed you the posture you spent a year failing to build — and the only way to lose it is to give it away.</strong> It feels like progress is finished when the vendor ships zero default access and human approval as the factory setting; it is not. The factory setting is a starting line, and every convenience pressure in your organisation pushes toward erasing it — broad grants to move faster, reflexive approvals to clear the queue, shadow agents stood up outside the governed path. The failure mode is exact: <strong>a house that proudly adopts minis with zero default access, then grants its busiest agents standing broad permissions to save setup time, waves through every approval checkpoint without reading, never watches the agent's own inbox, and never discovers the shadow agents on its endpoints will pass every "do your agents use least privilege?" audit on the strength of the default — and will have, in practice, a fleet of permanent, sealed, named insiders holding the master key.</strong></p>
+<div class="svgwrap">
+<svg viewBox="0 0 680 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The empty hand: the market now hands you an agent that arrives owning nothing. For a year governance meant subtraction — stripping access off a powerful agent, always late. This week the grain reversed: the agent is born empty and you add one key at a time. What shipped this week, 9 December 2026, as reported: Google opened its Gemini agent to every business and shipped minis — each with a verified identity, a Workspace account, an email name at agents dot company dot com, an agent-registry entry, a visible badge, a named human owner, zero default access so it sees only what you explicitly share, and human approval checkpoints before sensitive actions; HP Wolf for AI runs each agent in its own hardware micro-VM cell, born sealed, plus discovery of shadow agents, models and MCP servers. Enterprise agents are becoming workers, not digital assistants, Moor Insights and Strategy, as reported. The old default was subtraction: the agent arrived on a human's skeleton key or a shared secret, you stripped access down and late, deny was a setting to remember, and audit meant reconstructing what a broad token touched. The new default is addition: the agent arrives holding nothing, no inbox, no file, no room, you grant one key per errand, deny-by-default is the state it is born in, and audit is a list of deliberate grants and approvals. The risk inverts: the trap in the gift is that an empty hand is given at the door, not a habit — the lazy path is to hand the whole ring to save time, which throws the gift away, and an empty hand plus the master key equals a permanent, sealed, named insider with a standing identity, a trusted company email and a seat, which is worse. Keep it empty: one key per task, real not reflex approvals, guard the agent's email as an attack surface, discover shadow agents, and keep the cell from HP or Red Hat plus the tested kill-cord from the Dismissal." style="max-width:660px;width:100%;height:auto">
+  <!-- title -->
+  <text x="340" y="20" font-size="13.5" font-weight="700" fill="#e8edf3" text-anchor="middle" font-family="sans-serif">THE EMPTY HAND — the market now hands you an agent that owns NOTHING</text>
+  <text x="340" y="38" font-size="11" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">For a year governance = SUBTRACTION (strip access off a powerful agent, late). This week: BORN empty; ADD one key at a time.</text>
+
+  <!-- what shipped -->
+  <rect x="34" y="54" width="612" height="118" rx="9" fill="#161b22" stroke="#34306a"/>
+  <text x="52" y="76" font-size="11.5" font-weight="700" fill="#b9b2f5" font-family="sans-serif">WHAT SHIPPED THIS WEEK — 9 Dec 2026 (as reported)</text>
+  <text x="52" y="96" font-size="10.5" fill="#e8edf3" font-family="sans-serif">GOOGLE — Gemini agent to every business + "minis": verified identity · Workspace account ·</text>
+  <text x="52" y="111" font-size="10.5" fill="#e8edf3" font-family="sans-serif">email name@agents.co · agent-registry entry · visible badge · named HUMAN OWNER</text>
+  <text x="52" y="126" font-size="10.5" fill="#5dcaa5" font-family="sans-serif">· ZERO DEFAULT ACCESS — sees only what you explicitly share · human APPROVAL before sensitive acts</text>
+  <text x="52" y="145" font-size="10.5" fill="#e8edf3" font-family="sans-serif">HP — Wolf for AI: each agent in its own HARDWARE micro-VM (cell), born sealed, +</text>
+  <text x="52" y="160" font-size="10.5" fill="#e8edf3" font-family="sans-serif">discovery of SHADOW agents / models / MCP servers nobody authorised</text>
+
+  <!-- arrows down -->
+  <line x1="184" y1="172" x2="184" y2="200" stroke="#e58fb0" stroke-width="2"/>
+  <polygon points="178,200 184,212 190,200" fill="#e58fb0"/>
+  <line x1="496" y1="172" x2="496" y2="200" stroke="#5dcaa5" stroke-width="2"/>
+  <polygon points="490,200 496,212 502,200" fill="#5dcaa5"/>
+  <text x="184" y="190" font-size="9" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">the OLD default (subtraction)</text>
+  <text x="496" y="190" font-size="9" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">the NEW default (addition)</text>
+
+  <!-- old default -->
+  <rect x="34" y="216" width="300" height="150" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="52" y="238" font-size="11.5" font-weight="700" fill="#e58fb0" font-family="sans-serif">OLD DEFAULT — SUBTRACTION</text>
+  <text x="52" y="259" font-size="10" fill="#f0b8ce" font-family="sans-serif">· arrives on a human's skeleton key</text>
+  <text x="62" y="273" font-size="10" fill="#f0b8ce" font-family="sans-serif">/ a shared secret (run of the house)</text>
+  <text x="52" y="291" font-size="10" fill="#f0b8ce" font-family="sans-serif">· you STRIP access down, always late</text>
+  <text x="52" y="309" font-size="10" fill="#f0b8ce" font-family="sans-serif">· "deny" is a setting to remember</text>
+  <text x="52" y="327" font-size="10" fill="#f0b8ce" font-family="sans-serif">· audit = reconstruct what a broad</text>
+  <text x="62" y="341" font-size="10" fill="#f0b8ce" font-family="sans-serif">token could have touched</text>
+  <text x="52" y="360" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">risk: forgetting to subtract</text>
+
+  <!-- new default -->
+  <rect x="346" y="216" width="300" height="150" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="364" y="238" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">NEW DEFAULT — ADDITION</text>
+  <text x="364" y="259" font-size="10" fill="#a5e5cd" font-family="sans-serif">· arrives holding NOTHING</text>
+  <text x="374" y="273" font-size="10" fill="#a5e5cd" font-family="sans-serif">(no inbox, no file, no room)</text>
+  <text x="364" y="291" font-size="10" fill="#a5e5cd" font-family="sans-serif">· you GRANT one key per errand</text>
+  <text x="364" y="309" font-size="10" fill="#a5e5cd" font-family="sans-serif">· deny-by-default is the STATE</text>
+  <text x="364" y="327" font-size="10" fill="#a5e5cd" font-family="sans-serif">· audit = a list of deliberate</text>
+  <text x="374" y="341" font-size="10" fill="#a5e5cd" font-family="sans-serif">grants + approvals</text>
+  <text x="364" y="360" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">risk: over-adding for convenience</text>
+
+  <!-- arrow down -->
+  <line x1="340" y1="366" x2="340" y2="392" stroke="#e58fb0" stroke-width="2"/>
+  <polygon points="334,392 340,404 346,392" fill="#e58fb0"/>
+  <text x="356" y="384" font-size="9" fill="#9aa7b6" font-family="sans-serif">the risk inverts ↓</text>
+
+  <!-- trap -->
+  <rect x="34" y="408" width="612" height="152" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="52" y="430" font-size="11.5" font-weight="700" fill="#e58fb0" font-family="sans-serif">THE TRAP IN THE GIFT — an empty hand is given at the door, not a habit</text>
+  <text x="52" y="451" font-size="10.5" fill="#f0b8ce" font-family="sans-serif">· the lazy path: hand the whole ring "to save time" → the gift is thrown away</text>
+  <text x="52" y="469" font-size="10.5" fill="#f0b8ce" font-family="sans-serif">· an empty hand + the master key = a PERMANENT, SEALED, NAMED insider</text>
+  <text x="62" y="483" font-size="10.5" fill="#f0b8ce" font-family="sans-serif">(standing identity + trusted @company.com email + a seat) — WORSE than the old tool</text>
+  <text x="52" y="505" font-size="10.5" fill="#5dcaa5" font-family="sans-serif">KEEP IT EMPTY: one key per task · real (not reflex) approvals · guard the agent's email</text>
+  <text x="52" y="520" font-size="10.5" fill="#5dcaa5" font-family="sans-serif">as an attack surface · discover shadow agents · keep the cell (HP / Red Hat) + the tested</text>
+  <text x="52" y="535" font-size="10.5" fill="#5dcaa5" font-family="sans-serif">kill-cord (the Dismissal)</text>
+  <text x="52" y="553" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">empty · grant · guard · seal — least privilege, containment &amp; revocation are three legs of one stool</text>
+</svg>
+<div class="legend">
+  <span><i class="dot" style="background:#b9b2f5"></i>What shipped this week (Google minis + HP Wolf)</span>
+  <span><i class="dot" style="background:#a5416a"></i>The old default / the trap in the gift</span>
+  <span><i class="dot" style="background:#5dcaa5"></i>The new default / keep the hand empty</span>
+</div>
+</div>
+
+<h3>The old default vs the new default</h3>
+<table>
+<tr><th>The old default — subtraction (for a year)</th><th>The new default — addition (this week)</th></tr>
+<tr><td>Agent arrives on a human's skeleton key or a shared secret</td><td>Agent arrives holding nothing — no inbox, no file, no room</td></tr>
+<tr><td>Governance = strip access down, always a step behind</td><td>Governance = grant one capability per task, deliberately</td></tr>
+<tr><td>Deny-by-default is a setting you must remember to switch on</td><td>Deny-by-default is the state the agent is born in</td></tr>
+<tr><td>Audit = reconstruct what a broad token could have touched</td><td>Audit = a list of explicit, attributable grants + approvals</td></tr>
+<tr><td>The risk: forgetting to subtract</td><td>The risk: over-adding for convenience (filling the empty hand)</td></tr>
+<tr><td>Containment bolted on after the fact</td><td>Born sealed in a cell (HP micro-VM); least privilege at the grant</td></tr>
+</table>
+
+<h3>Why "the empty hand" is the discipline that matters now</h3>
+<div class="card">
+<p>This week the market shipped, as a default, the posture a decade of security advice could not make stick: an agent that owns nothing until you deliberately hand it something. That is real, and the honest reading is to take it — a mini with zero default access and a human who must approve its consequential acts is least privilege and human oversight at the factory. But a default is a starting state, and the whole weight of day-to-day convenience pushes to erode it: the broad grant that saves ten minutes of setup, the approval clicked without reading to clear the queue, the shadow agent a team stands up outside the governed path. <strong>The work is no longer to build least privilege; it is to defend a least privilege you were given</strong> — to make the per-task grant the easy path, the human review a real decision, the agent's identity a watched surface, and the shadow inventory a known one.</p>
+</div>
+
+<h3>How it lands on legacy estates</h3>
+<div class="card">
+<p>Same seam this radar keeps returning to — <strong>be able to account for, and act on, what you run</strong> — now reachable from the cleanest starting point yet, if you don't throw it away. On a legacy estate the instinct is to wire the new empty-handed agents into old broad service accounts and shared secrets "so they can get to the data," which refills the hand on day one and forfeits the entire gift. The retrofit is <strong>empty, grant, guard, seal. Empty:</strong> instantiate every agent with no standing access; kill the shared service-account habit. <strong>Grant:</strong> give one capability per task, time-boxed, through a path that is <em>easier</em> than the broad grant, so people don't route around it; log every grant as the audit record. <strong>Guard:</strong> treat each agent's identity and inbox as an attack surface (impersonation, phishing, social trust), and make human approval checkpoints real reviews with a measured decline/modify rate — not reflexive clicks. <strong>Seal:</strong> keep the hardware/sandbox cell (HP Wolf, Red Hat OpenShell) and the tested minutes-SLA kill-cord (the Dismissal), and discover every shadow agent, model and MCP server so the empty-hand discipline covers the agents you didn't know you had. And keep the whole refrain: the model is a rented stove; the keyring is which key each agent holds; the livery is why you name every hand; the registry is why you take the issued papers; the dismissal is why you can tear them up — and <em>the empty hand is why a servant handed to you owning nothing is a gift only as long as you keep it empty.</em></p>
+</div>
+
+<h3>Watch list this week</h3>
+<div class="card"><ul>
+  <li><strong>The news — the agent is born empty-handed.</strong> <strong>Google (9 Dec): Gemini agent to every business + "minis" with a verified identity, Workspace account, email (name@agents.yourcompany.com), agent-registry entry, named human owner, and zero default access (sees only what you explicitly share; approval before sensitive actions) (Google Cloud, as reported).</strong> Least privilege and human oversight shipped as the default.</li>
+  <li><strong>The silicon mirror.</strong> <strong>HP Wolf for AI (9 Dec): each agent in its own hardware-enforced micro-VM below the OS, plus shadow-AI discovery (local apps, agents, models, skills, MCP servers); Community Edition free this month, full version 2027 (HP; Techzine, as reported).</strong> The same principle from the endpoint up.</li>
+  <li><strong>The framing.</strong> <strong>"Google minis prove enterprise agents are becoming workers, not digital assistants" (Moor Insights &amp; Strategy, as reported).</strong> A worker with a badge, an email and a manager — governed only if born empty-handed and kept that way.</li>
+  <li><strong>The models inside.</strong> <strong>Claude Opus 5.5 and Sonnet 5.5 available on Google Cloud in the Gemini agent today (admin opt-in); OpenAI models "next week"; optimized for Gemini 4 Neon, routing across Argon/Hydrogen (Google Cloud, as reported).</strong> The agent is multi-model; the governance (identity, least privilege, approval) is the platform's, not the model's.</li>
+  <li><strong>The caveat.</strong> <strong>"Minis" are in preview, not general availability, rolling out over ~10 days; several details (rollout order, native Microsoft Entra ID support) are still in flight, and HP's containment claims are vendor assertions; direct fetches of several source pages were blocked by the compile environment's egress proxy, so figures are relayed "as reported" and should be reconciled against the primaries before republishing.</strong> Direction solid; specifics to verify.</li>
+  <li><strong>The rails still hold.</strong> <strong>EU AI Act: GPAI enforcement live since 2 Aug 2026; standalone high-risk (Annex III) → 2 Dec 2027 (Digital Omnibus); Article 50(2) legacy content-marking in force since 2 Dec 2026; the deployer duty of human oversight — a <em>meaningful</em> ability to intervene, which a reflexive approval does not satisfy — stays with you. MCP remains the connection layer; Gartner projects 40% of enterprise apps embed task-specific agents by year-end 2026 (as reported).</strong> The duty to oversee does not transfer to the issuer, and a rubber-stamp is not oversight.</li>
+</ul></div>
+</section>
+
+<section id="quotes">
+<h2>5 · Quotes That Catch the Eye</h2>
+<blockquote style="border-color:var(--coral)"><div class="q">You give it objectives, not step-by-step instructions.</div><div class="a">— Thomas Kurian, CEO, Google Cloud, on the Gemini agent (Google Cloud blog, as reported)</div></blockquote>
+<blockquote style="border-color:var(--blue)"><div class="q">[A team mini] has no default access to your private emails, chats, or files — it sees only the specific folders, threads, and Chat spaces that you explicitly share with it.</div><div class="a">— Google Cloud, describing a mini's zero-default access (as reported)</div></blockquote>
+<blockquote style="border-color:var(--amber)"><div class="q">Google minis prove enterprise agents are becoming workers, not digital assistants.</div><div class="a">— Moor Insights &amp; Strategy, on the shift from assistant to colleague (as reported)</div></blockquote>
+<blockquote><div class="q">"The Register gives the servant a name and a seal; the book lets you dismiss it. This morning the house learned to hand it, at the door, nothing at all — and that is the kindest key-ring of them all, so long as you never, for convenience, press the whole ring into the empty hand."</div><div class="a">— the radar, on least privilege as the default</div></blockquote>
+</section>
+
+<section id="numbers">
+<h2>6 · Numbers to Quote in a Meeting</h2>
+<table>
+<tr><th>Metric</th><th>Value</th><th>Source</th></tr>
+<tr><td>The agent gets a real, standing identity</td><td><span class="v">Google (9 Dec 2026): Gemini agent in phased global rollout to every business; team "minis" (preview) get a verified corporate identity, a Workspace account and a dedicated email (name@agents.yourcompany.com), an agent-registry entry, a visible badge, fully auditable actions and a designated human owner</span></td><td>Google Cloud blog, as reported</td></tr>
+<tr><td>Zero default access is the default</td><td><span class="v">A team mini has no default access to private emails, chats or files; it sees only the specific folders, threads and Chat spaces you explicitly share, and pauses for human approval before sensitive actions</span></td><td>Google Cloud blog, as reported</td></tr>
+<tr><td>Containment at the hardware layer</td><td><span class="v">HP Wolf for AI (HP Amplify, 9 Dec 2026): each AI agent runs in its own hardware-enforced micro-VM below the OS; discovers local AI apps, agents, models, skills and MCP servers (shadow AI); Community Edition free this month, full version in 2027</span></td><td>HP; Techzine, as reported</td></tr>
+<tr><td>The agent is multi-model</td><td><span class="v">Claude Opus 5.5 and Claude Sonnet 5.5 available on Google Cloud inside the Gemini agent today (admin opt-in); OpenAI models in preview "next week"; optimized for Gemini 4 Neon, routing across Argon and Hydrogen</span></td><td>Google Cloud blog, as reported</td></tr>
+<tr><td>Why the empty hand matters (prior rung)</td><td><span class="v">Shared-credential shops are slow or uncertain to cut an agent off in 30% of cases, vs 9% for per-agent identity (VentureBeat); 78.6% of orgs need &gt;1hr to revoke a compromised agent or cannot (RSA 2027 ID IQ Report, 7 Dec); 6% can cut off a rogue agent within the hour (Gravitee)</span></td><td>VentureBeat; RSA; Gravitee (radar ledger), as reported</td></tr>
+<tr><td>Caveat on the specifics</td><td><span class="v">"Minis" are in preview (not GA), rolling out over ~10 days; rollout order and native Microsoft Entra ID support still in flight; HP containment claims are vendor assertions — direction solid, specifics to reconcile against primaries</span></td><td>Google Cloud; Techzine, as reported</td></tr>
+<tr><td>The duty behind the sign-off</td><td><span class="v">EU AI Act: GPAI enforcement live since 2 Aug 2026; standalone high-risk (Annex III) → 2 Dec 2027; Art. 50(2) content-marking in force since 2 Dec 2026 — the deployer duty of human oversight means a <em>meaningful</em> ability to intervene, which a reflexive approval does not satisfy</span></td><td>European Commission; artificialintelligenceact.eu, as reported</td></tr>
+</table>
+</section>
+
+<section id="sowhat">
+<h2>7 · So What — Three Moves for the Next 30 Days</h2>
+<div class="card so"><ol class="moves">
+  <li><strong>Adopt the zero-default default — and defend it by making the per-task grant the easy path.</strong> The market now ships an agent that owns nothing until you hand it something (Google minis' zero default access; HP's sealed micro-VM). The whole risk is that convenience refills the hand — a broad grant to save setup, a shared service account to reach the data. <strong>This month, instantiate every new agent with no standing access, retire shared-credential and broad service-account shortcuts for agents, and make granting one task-scoped, time-boxed capability <em>easier</em> than granting broad access — so no one routes around least privilege.</strong> Report one number to the board: the share of production agents that hold only deliberately granted, task-scoped access today.</li>
+  <li><strong>Make human approval a real decision, and treat the agent's identity as an attack surface.</strong> "Human approval checkpoints" are oversight only if the human reviews, and an @agents.company.com sender is trusted by your people and your other agents. <strong>This month, instrument how often human-in-the-loop approvals are declined or modified (not just how often they appear), set a floor below which "approval" is treated as a rubber stamp to be fixed, and model each agent's email and identity as a phishing/impersonation surface with monitoring to match.</strong> Report the decline/modify rate and whether any agent identity can be spoofed or socially engineered.</li>
+  <li><strong>Discover the shadow agents, and keep the empty hand on the same stool as the cell and the cord.</strong> HP Wolf exists because agents, models and MCP servers are running on endpoints nobody authorised; least privilege only works on agents you know about. <strong>This month, run an agent/model/MCP discovery across your estate (IT and OT), register and assign a human owner to each, and keep the hardware/sandbox cell (HP Wolf, Red Hat OpenShell) and the tested minutes-SLA kill-cord (the Dismissal) alongside the zero-default grant — because least privilege, containment and revocation are three legs of one stool.</strong> Report one answer: how many agents, models and MCP connections are live across our estate, who owns each, and can we grant-scope, seal and stop every one? <strong>The model is a rented stove; the keyring is which key each agent holds; the livery is why you name every hand; the surety is why your name is on the bond; the purse is why you fund it like an employee; the foundation is why you own the ground; the registry is why you take the papers the market now issues; the dismissal is why you can tear them up — and the empty hand is why a servant handed to you owning nothing is a gift only as long as you keep it empty: so fill it one key at a time and take each back, make its asking for leave a leave you actually grant, guard its seal as an attack surface, and keep it in the cell and under the cord, lest a gift of least privilege become a permanent, sealed, named insider with the master key.</strong></li>
+</ol></div>
+</section>
+
+<footer>
+<p><strong>Sources:</strong> The anchor — Google (9 Dec 2026): phased global rollout of the Gemini agent to every business, plus "minis" — standing agents that each arrive with a verified corporate identity, a Workspace account and an email (name@agents.yourcompany.com), an agent-registry entry, a visible badge, fully auditable actions, a designated human owner, scoped least-privilege access, human approval checkpoints before sensitive actions, and zero default access to private emails/chats/files, seeing only what is explicitly shared; Claude Opus 5.5 and Sonnet 5.5 available on Google Cloud today, OpenAI models "next week"; optimized for Gemini 4 Neon with routing across Argon/Hydrogen; Thomas Kurian quote (Google Cloud blog, which resolved directly) · The silicon mirror — HP Wolf for AI (HP Amplify, 9 Dec 2026): each agent in its own hardware-enforced micro-VM below the OS, plus discovery of local AI apps, agents, models, skills and MCP servers (shadow AI); Community Edition free this month, full version 2027 (HP; Techzine) · The framing — "Google minis prove enterprise agents are becoming workers, not digital assistants" (Moor Insights &amp; Strategy) · The prior rung — the revocation/least-privilege gap (RSA 2027 ID IQ Report 7 Dec: 78.6% need &gt;1hr to revoke or cannot; VentureBeat: 30% shared-credential vs 9% per-agent; Gravitee: 6% within the hour) relayed from the radar's 10 December "The Dismissal" and ledger · The rails — EU AI Act (GPAI enforcement live since 2 Aug 2026; standalone high-risk / Annex III → 2 Dec 2027 via the Digital Omnibus; Art. 50(2) content-marking in force since 2 Dec 2026; deployer duty of human oversight — a meaningful ability to intervene — stays with the deployer), MCP as the connection layer, Gartner (40% of enterprise apps embed task-specific agents by 2026). The "empty hand" framing — that the market has shipped least privilege and human oversight as the default, so the agent is born owning nothing and the governance task has inverted from subtraction to addition, with the only remaining risk being to refill the hand for convenience — is expressly the radar's reading. Figures are relayed from Google's own blog (which resolved) and secondary coverage by named outlets (Moor Insights &amp; Strategy, Techzine, BetaNews, ITdaily, Technology.org) via web search and marked "as reported"; direct fetches of several source pages were blocked by the compile environment's network egress proxy (betanews.com, dev.to, techzine.eu, hp.com, technology.org, moorinsightsstrategy.com and aiagentstore.ai did not resolve), so figures — the "minis" feature set, availability dates and HP's claims — should be re-verified against the primaries before republishing. Full links in <a href="sources.md">sources.md</a>.</p>
+<p>AI Tech Radar · generated 11 December 2026 · <a href="../index.html">← all editions</a> · <a href="../ask/index.html">Ask the Radar</a> · <a href="../ledger/index.html">Prediction Ledger</a> · <a href="../feed.xml">RSS feed</a></p>
+</footer>
+</div>
+
+<div id="tts" class="tts" hidden>
+  <button id="tts-toggle" class="tts-btn" aria-label="Play / pause">▶</button>
+  <button id="tts-stop" class="tts-btn" aria-label="Stop">■</button>
+  <div class="tts-info"><span class="s" id="tts-status">Listen</span><span class="n" id="tts-now"></span></div>
+  <label class="tts-rate">speed
+    <select id="tts-rate">
+      <option value="0.9">0.9×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.15">1.15×</option>
+      <option value="1.3">1.3×</option>
+      <option value="1.5">1.5×</option>
+    </select>
+  </label>
+</div>
+
+<script>
+(function(){
+  var synth = window.speechSynthesis;
+  var launch = document.getElementById('tts-launch');
+  var bar = document.getElementById('tts');
+  if(!synth || typeof SpeechSynthesisUtterance === 'undefined'){
+    if(launch){ launch.textContent = '🔇 Read-aloud not supported here'; launch.disabled = true; }
+    return;
+  }
+  var toggle = document.getElementById('tts-toggle');
+  var stopBtn = document.getElementById('tts-stop');
+  var rateSel = document.getElementById('tts-rate');
+  var statusEl = document.getElementById('tts-status');
+  var nowEl = document.getElementById('tts-now');
+
+  var queue = [], idx = 0, playing = false, paused = false, keepAlive = null, voice = null;
+
+  function pickVoice(){
+    var vs = synth.getVoices() || [];
+    voice = vs.find(function(v){return /en[-_]US/i.test(v.lang) && /samantha|female|google us english/i.test(v.name);})
+         || vs.find(function(v){return /^en/i.test(v.lang);}) || vs[0] || null;
+  }
+  pickVoice();
+  if(typeof synth.onvoiceschanged !== 'undefined'){ synth.onvoiceschanged = pickVoice; }
+
+  function clean(t){
+    return t.replace(/\s+/g,' ').replace(/[·•]/g,', ').replace(/[—–]/g,', ')
+            .replace(/→/g,' to ').replace(/×/g,' times').replace(/&/g,' and ').trim();
+  }
+  function pushItem(el, text){
+    if(text.length > 220){
+      (text.match(/[^.!?]+[.!?]*/g) || [text]).forEach(function(p){ var s=p.trim(); if(s) queue.push({el:el,text:s}); });
+    } else { queue.push({el:el, text:text}); }
+  }
+  function build(){
+    queue = [];
+    var sel = 'header.top h1, header.top .lede, section > h2, section h3, .card p, .card li, .num > div:nth-child(2), .sector .t, .sector li, blockquote .q, section table';
+    document.querySelectorAll(sel).forEach(function(node){
+      if(node.closest('#tts')) return;
+      if(node.tagName === 'TABLE'){
+        node.querySelectorAll('tr').forEach(function(tr,i){
+          if(i===0) return;
+          var cells = Array.prototype.map.call(tr.children, function(td){return td.textContent.trim();});
+          var t = clean(cells.join(', ')); if(t) pushItem(tr, t);
+        });
+      } else { var t = clean(node.textContent); if(t) pushItem(node, t); }
+    });
+  }
+  function highlight(el){
+    var prev = document.querySelector('.tts-reading'); if(prev) prev.classList.remove('tts-reading');
+    if(el){ el.classList.add('tts-reading');
+      var r = el.getBoundingClientRect();
+      if(r.top < 70 || r.bottom > window.innerHeight - 90){ el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }
+  }
+  function speakCurrent(){
+    if(idx >= queue.length){ stop(); return; }
+    var item = queue[idx];
+    highlight(item.el);
+    nowEl.textContent = item.text.length > 70 ? item.text.slice(0,67)+'…' : item.text;
+    var u = new SpeechSynthesisUtterance(item.text);
+    if(voice) u.voice = voice;
+    u.rate = parseFloat(rateSel.value) || 1;
+    u.onend = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    u.onerror = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    synth.speak(u);
+  }
+  function armKeepAlive(){ if(keepAlive) clearInterval(keepAlive); keepAlive = setInterval(function(){ if(playing && !paused){ synth.resume(); } }, 9000); }
+  function start(){
+    if(!queue.length) build();
+    synth.cancel(); idx = 0; playing = true; paused = false;
+    bar.hidden = false; toggle.textContent = '⏸'; statusEl.textContent = 'Playing';
+    armKeepAlive(); speakCurrent();
+  }
+  function pause(){ paused = true; synth.pause(); toggle.textContent = '▶'; statusEl.textContent = 'Paused'; }
+  function resume(){ paused = false; synth.resume(); toggle.textContent = '⏸'; statusEl.textContent = 'Playing'; }
+  function stop(){ playing = false; paused = false; synth.cancel(); toggle.textContent = '▶'; statusEl.textContent = 'Listen'; nowEl.textContent = ''; highlight(null); idx = 0; if(keepAlive){ clearInterval(keepAlive); keepAlive = null; } }
+
+  launch.addEventListener('click', start);
+  toggle.addEventListener('click', function(){
+    if(paused){ resume(); } else if(playing){ pause(); } else { start(); }
+  });
+  stopBtn.addEventListener('click', stop);
+  window.addEventListener('beforeunload', function(){ synth.cancel(); });
+})();
+</script>
+<script>/*themejs*/(function(){var b=document.getElementById("theme-toggle");if(!b)return;function ic(){b.textContent=document.documentElement.getAttribute("data-theme")==="light"?"☀️":"🌙";}ic();b.addEventListener("click",function(){var light=document.documentElement.getAttribute("data-theme")==="light";if(light){document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("radar-theme","dark");}catch(e){}}else{document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("radar-theme","light");}catch(e){}}ic();});})();</script>
+<!-- analytics: GoatCounter (privacy-friendly, hosted) -->
+<script data-goatcounter="https://ai-radar.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
