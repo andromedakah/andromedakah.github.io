@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*theme*/(function(){try{var t=localStorage.getItem("radar-theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tech Radar — 17 December 2026</title>
+<meta name="description" content="Daily AI tech radar: executive summary, C-level allegory, cross-sector questions, and a technical deep-dive on 'the admission' — on 10 December 2026 Anthropic's Responsible Scaling Policy v3.4 reassessed catastrophic risk from automated AI R&D from 'low' to 'uncertain' (calling 'high or even medium' an overstatement). With releases now measured in weeks (Axios, 12 Dec) and ~86% of enterprise LLM spend on two makers (Menlo, 3 Nov), the tool is improving faster than its maker can certify — because the tool now builds the tool. Not an alarm to flee, an admission to govern: pin your model version, read the maker's attestations, keep a second supplier warm. Quotes and sourced numbers.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3240;
+    --ink:#e8edf3; --muted:#9aa7b6; --soft:#c3ccd8;
+    --accent:#7f77dd; --teal:#1d9e75; --coral:#d85a30; --amber:#ef9f27; --blue:#378add;
+    --radius:14px; --max:860px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#0b0f15,#0d1117);color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  a{color:#9d96f0;text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header.top{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:600}
+  .subhead{font-size:17px;line-height:1.4;color:var(--soft);font-weight:600;margin:.15em 0 .45em}
+  h1{font-size:34px;line-height:1.15;margin:.35em 0 .15em}
+  .meta{color:var(--muted);font-size:14px}
+  .lede{color:var(--soft);font-size:17px;border-left:3px solid var(--accent);padding-left:16px;margin:22px 0 0;font-style:italic}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 18px}
+  h3{font-size:20px;margin:26px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:16px 0}
+  .num{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .num:last-child{border-bottom:0}
+  .num .b{flex:0 0 30px;height:30px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:14px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--panel2)}
+  .allegory{background:linear-gradient(180deg,#1a1530,#161b22);border:1px solid #34306a}
+  .allegory h3{color:#b9b2f5}
+  .sector{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .sector .t{font-weight:600;color:var(--hi);margin-bottom:6px}
+  .sector ul{margin:6px 0 0;padding-left:18px;color:var(--soft)}
+  .sector li{margin:6px 0}
+  blockquote{margin:16px 0;padding:16px 20px;background:var(--panel);border-left:3px solid var(--teal);border-radius:0 10px 10px 0}
+  blockquote .q{font-size:18px;color:var(--hi);font-style:italic}
+  blockquote .a{color:var(--muted);font-size:14px;margin-top:8px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+  td .v{color:var(--hi);font-weight:700}
+  .svgwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;overflow-x:auto}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  nav.toc{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    z-index:5;font-size:13px}
+  nav.toc .wrap{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px}
+  nav.toc a{color:var(--muted)} nav.toc a:hover{color:var(--hi);text-decoration:none}
+  .lang-switch{margin-left:auto;color:var(--muted)}
+  .lang-switch strong{color:var(--hi);font-weight:600}
+  .lang-switch a{color:#9d96f0}
+  .moves li{margin:10px 0}
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 50px;color:var(--muted);font-size:13px}
+  .so{background:linear-gradient(180deg,#11251c,#161b22);border:1px solid #1d6e56}
+  /* Read-aloud player */
+  .tts-launch{margin-top:20px;background:#7f77dd;color:var(--hi);border:0;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer}
+  .tts-launch:hover{background:#6f66d6}
+  .tts-launch:disabled{background:#3a3f48;color:#9aa7b6;cursor:not-allowed}
+  .tts{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;display:flex;align-items:center;gap:12px;
+    background:#161b22;border:1px solid #34306a;border-radius:999px;padding:8px 14px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+  .tts-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#221f3d;color:#cfc9f7;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .tts-btn:hover{border-color:var(--accent);color:var(--hi)}
+  .tts-info{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .tts-info .s{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .tts-info .n{font-size:12px;color:#cfc9f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+  .tts-rate{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .tts-rate select{background:#221f3d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:12px}
+  .tts-reading{background:rgba(127,119,221,.16);border-radius:6px;box-shadow:0 0 0 6px rgba(127,119,221,.08);transition:background .2s}
+  @media(max-width:560px){.tts-info .n{max-width:110px}}
+  .tts[hidden]{display:none}
+  /*mob*/@media(max-width:640px){.wrap{padding:0 16px}h1{font-size:27px}.lede{font-size:15.5px}h3{font-size:18px}.svgwrap{padding:12px 8px}.svgwrap svg{min-width:560px}table{font-size:13px}th,td{padding:8px 8px}nav.toc .wrap{gap:12px}}
+
+/*theme*/
+:root{--hi:#fff;color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#ffffff;--panel:#f4f6fa;--panel2:#eaeef4;--line:#dce2ea;
+  --ink:#1b2431;--muted:#586472;--soft:#39454f;--hi:#0b1220;
+  --accent:#5b52c9;--teal:#0f7a54;--coral:#b8461f;--amber:#8a6100;--blue:#2b6fb0;
+  color-scheme:light;
+}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#ffffff,#eef2f7)}
+:root[data-theme="light"] a{color:#5b52c9}
+:root[data-theme="light"] nav.toc{background:rgba(255,255,255,.86);border-bottom-color:var(--line)}
+:root[data-theme="light"] .tag{color:var(--soft)}
+:root[data-theme="light"] .links a{color:var(--soft)}
+:root[data-theme="light"] .links a.primary,:root[data-theme="light"] .wrapbtn{background:#e7f5ee;color:#0d5c3f;border-color:#c2e4d3}
+:root[data-theme="light"] .item::after{color:#5b52c9}
+:root[data-theme="light"] .item:first-child{border-color:#cfc9ef}
+:root[data-theme="light"] .allegory{background:linear-gradient(180deg,#efeafc,#f5f7fa);border-color:#dcd5f2}
+:root[data-theme="light"] .allegory h3{color:#5b52c9}
+:root[data-theme="light"] .so,:root[data-theme="light"] .look{background:linear-gradient(180deg,#e7f5ee,#f5f7fa);border-color:#c6e6d6}
+:root[data-theme="light"] .svgwrap,:root[data-theme="light"] .chart{background:#0d1117;border-color:#2a3240}
+:root[data-theme="light"] .svgwrap .legend,:root[data-theme="light"] .chart .legend{color:#9aa7b6}
+.theme-toggle{position:fixed;bottom:16px;right:16px;z-index:60;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 14px rgba(0,0,0,.28)}
+.theme-toggle:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark theme" title="Light / dark">🌙</button>
+
+<nav class="toc"><div class="wrap">
+  <a href="#summary">Executive</a>
+  <a href="#allegory">Allegory</a>
+  <a href="#clevel">C-Level Q&amp;A</a>
+  <a href="#tech">Technical</a>
+  <a href="#quotes">Quotes</a>
+  <a href="#numbers">Numbers</a>
+  <a href="#sowhat">So What</a>
+  <span class="lang-switch">🌐 <strong>EN</strong> · <a href="index.fr.html">FR</a></span>
+</div></nav>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">🛰️ AI Tech Radar · The maker of the tool you rent just said it is no longer sure</div>
+  <h1>The Admission</h1>
+  <div class="subhead">On 10 December, Anthropic's Responsible Scaling Policy v3.4 reassessed catastrophic risk from automated AI R&amp;D from "low" to "uncertain" — calling "high or even medium" an overstatement. With releases now measured in weeks and ~86% of enterprise LLM spend on two makers, the tool is improving faster than its maker can certify, because the tool now builds the tool. Not an alarm to flee — an admission to govern.</div>
+  <div class="meta">Thursday, 17 December 2026 · Cross-sector edition · Audience: C-level + Engineering</div>
+  <p class="lede">For months the radar's seam has been <em>own what you depend on</em> — own the bolt, keep the surety, fund the agent like an employee. This week that seam turned to point at the supplier itself. On <strong>10 December 2026, Anthropic updated its Responsible Scaling Policy (version 3.4)</strong> and changed, in writing, how it rates one specific danger: the catastrophic risk from <strong>automated AI R&amp;D</strong> — AI used to speed up the building of AI. Its August assessment had been <strong>"low."</strong> It now assesses that risk as <strong>"uncertain,"</strong> adding — honestly — that <strong>"'high' or even 'medium' would be an overstatement"</strong> and that this presents <strong>"minimal risk at present"</strong> (Anthropic, RSP v3.4, 10 Dec 2026; as reported). This is not an alarm; it is an <em>admission</em>. The maker of a tool much of the enterprise world now rents told the public it has <strong>lost its own confident measure of the fastest-moving part of its own works</strong> — the loop in which models now help build the next models. Two days later, <strong>Axios (12 December, as reported)</strong> described the consequence: labs now ship models in <strong>weeks</strong>, releases <strong>peaked in September 2026</strong>, and a November <strong>METR</strong> assessment attributed the pace largely to Anthropic's <strong>own use of AI inside its research</strong>. You do not flee the best tools. You govern your dependence on them: <strong>pin what you have and move on your own cadence, read what the maker writes and mark when the words change, and keep a second supplier warm.</strong></p>
+  <button id="tts-launch" class="tts-launch">🔊 Listen to this brief</button>
+</header>
+
+<section id="summary">
+<h2>1 · Executive Summary <span class="pill">90-second read</span></h2>
+<div class="card">
+<p>For a year this radar has taught one discipline from a dozen angles — <em>own what you depend on.</em> Own the bolt (the kill-switch), keep the surety (the human on the bond), fund the agent like an employee, own the ground the house stands on. <strong>This week the discipline turned and pointed at the supplier.</strong> The thing you depend on most is not your own agent; it is the frontier model under it — and its maker just told you something a prudent tenant should not ignore.</p>
+<p><strong>The reality — the maker changed one word, from "low" to "uncertain."</strong> On <strong>10 December 2026, Anthropic published version 3.4 of its Responsible Scaling Policy</strong> and revised its assessment of catastrophic risk from <strong>automated AI R&amp;D</strong> (AI accelerating the development of AI). The August reading was <strong>"low."</strong> The new reading is <strong>"uncertain"</strong> — with the careful, creditable qualifier that <strong>"'high' or even 'medium' would be an overstatement,"</strong> that the change presents <strong>"minimal risk at present"</strong> because capability gains still <strong>track scale smoothly</strong>, but that <strong>"in the future, quantitative predictions may become necessary"</strong> (Anthropic, RSP v3.4; as reported). The same update <strong>split the old AI‑R&amp;D capability threshold into two</strong> — the ability to <em>fully automate entry-level AI research work</em>, and the ability to cause <em>dramatic acceleration in the rate of effective scaling</em> — and narrowed who sees fully-unredacted internal Risk Reports from <em>all cleared staff</em> to <strong>at least 200 employees</strong> (Anthropic, as reported). Read plainly: the maker of the tool has stopped writing <em>small</em> in the margin beside the fastest-moving part of its own works.</p>
+<p><strong>The collision — the tool is improving faster than its maker can certify, because the tool now improves the tool.</strong> This is not an isolated line of policy prose; it is the governance end of a loop the rest of the record makes visible. <strong>Axios (12 December, as reported)</strong> reports model releases now measured in <strong>weeks</strong>, a <strong>September 2026 peak</strong> (OpenAI ≥3 models, Anthropic 4), and <strong>GPT‑6.2 Astra about 11 weeks</strong> after the first GPT‑6 Astra; a <strong>METR</strong> assessment (published 5 November, as reported) spent eleven weeks inside Anthropic's data and staff and attributed <strong>most of the acceleration to Anthropic's own use of AI in its research.</strong> The engine is now helping forge the next engine — which is exactly why its maker's confident "low" became "uncertain." And this is the supplier on whom enterprise spend is now <em>concentrated</em>: Menlo Ventures' 2026 report puts enterprise AI deployment spend at <strong>~$176.8B</strong> as of September (up <strong>5.4×</strong> in a year), with <strong>Anthropic and OpenAI together holding ~86% of enterprise LLM API spend</strong> and agents now generating <strong>~80% of all tokens</strong> on OpenRouter (Menlo Ventures, 3 Nov 2026 — an Anthropic investor; as reported).</p>
+<p><strong>The stakes — this is an admission to act on, not an alarm to flee.</strong> To Anthropic's credit, this is the honest move: a maker writing down <em>less</em> confidence in public, when the easy thing is to keep writing "low." The prudent tenant does not respond by panicking (the maker itself calls "high or even medium" an overstatement) or by looking away (the word changed for a reason). The tenant governs the dependence. <strong>First, pin the model you have and upgrade on your own cadence</strong> — do not auto-adopt whatever ships this week; keep the version you have evaluated and move only after you have regression-tested the next against your own work. <strong>Second, keep and read the maker's safety attestations</strong> — the Responsible Scaling Policy, the model and system cards — and give <em>someone</em> the single job of noticing when a word changes from "low" to "uncertain." <strong>Third, keep a second supplier genuinely warm</strong> — portability (via MCP and a thin abstraction over the model) so that "the best tool in the county" is never the same sentence as "the only tool we could run."</p>
+</div>
+<div class="num"><div class="b">1</div><div><strong>The reality — "low" became "uncertain."</strong> <strong>Anthropic's Responsible Scaling Policy v3.4 (10 Dec 2026) revised catastrophic risk from automated AI R&amp;D from "low" to "uncertain," stating "'high' or even 'medium' would be an overstatement" and "minimal risk at present," while warning "quantitative predictions may become necessary" in future; it split the AI‑R&amp;D threshold in two and narrowed unredacted Risk Report sharing to ≥200 employees (Anthropic, as reported).</strong> The maker stopped writing <em>small</em> beside its fastest-moving risk.</div></div>
+<div class="num"><div class="b">2</div><div><strong>The collision — the tool now builds the tool.</strong> <strong>Axios (12 Dec, as reported): releases now measured in weeks, a Sept 2026 peak (OpenAI ≥3, Anthropic 4), GPT‑6.2 Astra ~11 weeks after GPT‑6 Astra; METR (5 Nov) attributed most of the acceleration to Anthropic's own use of AI in research.</strong> The maker's uncertainty and the market's speed are two ends of one loop — and ~86% of enterprise LLM spend sits on two such makers (Menlo, 3 Nov).</div></div>
+<div class="num"><div class="b">3</div><div><strong>The answer — pin, read, hedge.</strong> Pin your model version and upgrade on your own regression-tested cadence; keep and read the maker's safety attestations (RSP, model/system cards) and own the job of noticing when the words change; keep a second supplier warm via MCP and a thin model abstraction, so dependence never becomes capture.</div></div>
+<div class="card"><strong>Bottom line:</strong> the week's most important sentence in enterprise AI was four words long and published by the vendor itself — <em>we now assess it as "uncertain."</em> It is to Anthropic's credit that it wrote them; it would be to your discredit to ignore them. The tool you rent is improving faster than its maker can confidently certify, because the tool now improves the tool — and your spend is concentrated on a handful of such makers. That is not a reason to flee the frontier (the maker calls "high or even medium" an overstatement, and the county runs on these engines). It is a reason to be a governed tenant rather than a lucky one: <strong>pin what you have and move on your own cadence, read what the maker writes and mark the day a word changes, and keep a second forge warm.</strong> A house that rents the finest engine in the land, upgrades to each new casting the morning it ships, never reads the maker's own warnings, and could not run a single mill without that one foundry has not been prudent because the engine is excellent — it has merely borrowed the maker's uncertainty and called it its own.</div>
+</section>
+
+<section id="allegory">
+<h2>2 · Allegory of the Day</h2>
+<div class="card allegory">
+<h3>🖋️ "The Admission"</h3>
+<p><em>Topic: On 10 December 2026, Anthropic updated its Responsible Scaling Policy (v3.4) and changed its assessment of catastrophic risk from automated AI R&amp;D from "low" to "uncertain," noting that "high or even medium would be an overstatement" and that the risk is "minimal at present," while splitting the AI‑R&amp;D threshold in two and narrowing unredacted Risk Report sharing to at least 200 employees. Context: Axios (12 December) reported model releases now measured in weeks and a September 2026 peak, and a November METR assessment attributed most of the acceleration to Anthropic's own use of AI in research. The foundry allegory is the radar's own illustration; the quoted reassessment is the sourced fact.</em></p>
+<p>There was a town built on a single great foundry — the same foundry, in truth, that rented nearly every house its stove. Over the year the foundry had done a remarkable and a slightly unnerving thing: it had set its own engines to building better engines. Where once a new casting took a year of a smith's labour, now the works themselves hurried the works along, and the new engines came faster and ran hotter than the last — eleven weeks between castings, by one reckoning, where it used to be a season. The foundry did not hide how it managed this. It said, plainly, that it was no longer only the smiths who improved the engines; the engines now improved the engines. And the town, which ran its mills and lit its halls on those engines, was glad of the speed and did not look too hard at the loop.</p>
+<p>Every August, the town inspector walked the foundry and wrote in his book a single word beside one question: <em>is the fast-moving part of these works dangerous?</em> For years he had written, after consulting the master founder, the same reassuring word — <strong>small</strong>. The works were hot and quick, but the danger, the founder judged, was small, and the inspector wrote it down, and the town slept.</p>
+<p>This December the inspector came again, and the master founder — to his great and lasting credit, for the easy thing was to say <em>small</em> once more and send the man home — did not say <em>small</em>. He said: <em>"I have always told you to write</em> small <em>in your book, beside the fastest part of my works. This year I cannot. I want to be careful with you: I am</em> not <em>telling you it is</em> large. <em>I would call</em> large<em>, or even</em> middling<em>, an overstatement. And at this present moment I judge the danger slight. But the honest word is no longer</em> small <em>— the honest word is</em> I am no longer sure. <em>And I will tell you why: it is precisely the part of my works that now builds itself that I have lost the confident measure of."</em> And he asked the inspector to change one word in the book, from <em>small</em> to <em>uncertain</em>, and to change nothing else. He also quietly narrowed the circle of clerks shown the fullest, unredacted reckoning of the danger — from every cleared hand to a named two hundred — which some read as prudence and some as a drawn curtain, and which was, at least, a thing done in the open.</p>
+<p>Now, a foolish town would have done one of two foolish things. It would have <strong>panicked</strong> — torn out the foundry's engines, which were, for all this, still the best in the county, and sat shivering in the dark on principle. Or it would have <strong>looked away</strong> — shrugged that the founder was only being lawyerly, kept upgrading to each new casting the very morning it rolled out of the gate, and gone back to sleep. The wise houses did neither, because they understood the one thing the whole episode was really about: <em>the danger in the book was never the only danger. The other danger was theirs — the danger of depending, utterly and unthinkingly, on a works whose maker had just told them, in writing, that he was no longer sure.</em></p>
+<p>So the wise houses did three dull, cheap things, each worth more than the panic and the shrug together. <strong>The first: they pinned the engine they had.</strong> They did not swap it for whatever rolled out of the gates that week merely because it was newer and hotter; they kept the casting they had tested against their own mills, and moved to the next only on <em>their</em> schedule, after <em>their</em> own trial run showed it sound — because an engine that changes under you every eleven weeks is a wonderful thing to rent and a reckless thing to build a mill on without first looking at it yourself. <strong>The second: they kept the foundry's own notices, and read them.</strong> The founder had told the whole town he was no longer sure — not in a rumour, but in writing, in the book — and the houses that <em>noticed</em> were simply the houses that had given one clerk the single standing job of reading the foundry's notices and marking, in red, the day a word changed from <em>small</em> to <em>uncertain</em>. The notice is only a warning to the house that reads it. <strong>And the third: they kept a second forge warm.</strong> Not because the first foundry was bad — it was excellent, and they said so — but because a house whose entire mill can run on one foundry's engine and no other has not bought a tool; it has quietly acquired a master. The day it wishes to leave, or is forced to — by a price, an outage, a dispute, or a word in a book turning from <em>uncertain</em> to <em>large</em> — it will find that it cannot. So they kept the fittings standard and a rival's engine bolted in the back shed, cold but ready, and paid that small insurance gladly.</p>
+<p><strong>The moral, stated plainly:</strong> the model is a rented stove; your knowledge is the larder; the gate is the one door you guard; the passport names each agent; the census counts them; the inspector asks you to produce the roll; the keyring is which key each agent holds; the locksmith reads your own locks; the tide table is the quay any ship can dock at; the provenance is the papers that trace the work; the errand bounds what a clever servant can reach; the bell rings the moment your own servant slips; the locusts are why you be whole before the swarm; the looking-glass is why you measure by an honest outside light; the livery is why you name every hand; the steward is why you keep one governed office; the surety is why the master's name is on the bond; the second wage is why you ask whose bread each advising servant eats; the two harvests is why you send it to reap and weigh what it brings in; the purse is why you fund it like an employee and not an heir; the foundation is why you own the ground the house stands on; the registry is why you take the papers the market now issues; the dismissal is why a servant you cannot put out before supper is not governed — and <strong>the admission is why, when the maker of the tool you rent tells you in writing that it is no longer sure about the part of its works that now builds itself, you neither panic nor look away, but govern your dependence: you pin the engine you have and move to the next on your own cadence, after your own trial; you keep and read the maker's notices and set one hand to mark the day a word changes from "small" to "I am not sure"; and you keep a second forge warm, so that "the best tool in the county" is never the same sentence as "the only tool we could run."</strong> A town that rents the finest engine in the land, upgrades to each new casting the morning it ships, never reads the founder's own warnings, and could not run a single mill without that one foundry has not been prudent because the engine is excellent — it has only been lucky, and it has made the maker's uncertainty its own without even the courtesy of being told twice.</p>
+<p><strong>The question it forces:</strong> <em>The maker of the model we depend on most just changed its own assessment of a core risk from "low" to "uncertain," in writing, and told us why — the part of its works that now builds itself has outrun its own confident measure. So: are we pinned to a model version we have actually tested, and do we move to the next on our cadence or theirs? Does anyone here have the standing job of reading our providers' safety attestations and flagging the day a word changes? And if this supplier doubled its price, had a bad outage, or wrote "large" in that book next quarter — could we move a material workload to a second model in days, or have we quietly acquired a master?</em></p>
+</div>
+</section>
+
+<section id="clevel">
+<h2>3 · C-Level Engagement — Questions by Sector</h2>
+<div class="sector"><div class="t">🌐 Cross-sector (any boardroom)</div><ul>
+  <li><strong>Our most critical supplier just published less confidence in itself — did we notice?</strong> Anthropic's Responsible Scaling Policy v3.4 (10 Dec) moved catastrophic risk from automated AI R&amp;D from <strong>"low" to "uncertain"</strong> (as reported). <strong>Does anyone in this company have the standing job of reading our model providers' safety attestations — RSPs, model cards, system cards — and would we have caught that word changing within a week of it changing, or did we learn it from a newsletter?</strong></li>
+  <li><strong>Are we pinned, or are we drifting?</strong> Model releases are now measured in <strong>weeks</strong>, not quarters (Axios, 12 Dec, as reported). <strong>For our production AI workloads, are we pinned to a specific model version we have evaluated — and do we move to the next on our own regression-tested cadence, or does our stack silently inherit whatever the provider ships this week?</strong></li>
+  <li><strong>Could we actually leave?</strong> Enterprise LLM spend is concentrated — roughly <strong>86% of it on two providers</strong> (Menlo Ventures, 3 Nov, as reported). <strong>If our primary model provider doubled its price, had a multi-day outage, or materially raised its own risk rating, could we move a critical workload to a second model in days — or have we built a mill that runs on exactly one foundry's engine?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏦 Financial Services</div><ul>
+  <li>Model risk management (SR 11‑7 and its kin) was built for models you could freeze and document. <strong>When the underlying model can change under you in weeks and its maker publicly revises its own risk assessment, what is our model-change control — do we re-validate on a pinned version, and is "the vendor changed the model" a logged, governed event in our MRM?</strong></li>
+  <li>Concentration and third-party risk now include the frontier lab itself. <strong>Can we evidence, for examiners, a tested ability to fail a critical workload over to a second model provider — and have we treated a provider's own published uncertainty as a monitorable risk signal, not just marketing?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🧬 Healthcare / Life Sciences</div><ul>
+  <li>Validation assumes a stable artefact. <strong>For any clinical or safety-relevant use, are we pinned to a validated model version with change-control, so a provider's weekly release cannot silently alter behaviour under a validated workflow — and do we re-test before we adopt, never after?</strong></li>
+  <li>A supplier's honesty is a gift you have to receive. <strong>Has anyone mapped our model providers' published safety frameworks to our own risk register, so that when a maker writes down less confidence, it reaches our risk committee rather than dying in a changelog?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏭 Manufacturing / Industrials</div><ul>
+  <li>You already run supplier-qualification and second-source discipline on every critical part. <strong>Do we apply the same to our model supply — a qualified, pinned "part number," a change-control gate, and a qualified second source we could switch to — or is the most critical component in our AI line single-sourced with no alternate?</strong></li>
+  <li>Faster isn't automatically better on a production line. <strong>Is our policy to adopt each new model release immediately, or to qualify it against our own acceptance tests first — the way we would never drop an unqualified new component into a running line?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🛒 Retail / Consumer</div><ul>
+  <li>A model that shifts under you in weeks can quietly move tone, accuracy and cost on customer-facing surfaces. <strong>Are our customer-facing agents pinned to an evaluated version with a tested upgrade path — and do we watch provider cost and behaviour changes as operational risks on peak days, not surprises?</strong></li>
+  <li>Dependence is cheap until it isn't. <strong>Have we kept enough portability (MCP, a thin model abstraction) that a provider price change or outage at peak season is a failover, not a crisis?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏛️ Public Sector / Regulated</div><ul>
+  <li>The EU AI Act's deployer duties — human oversight, risk management, record-keeping — stay with you, and do not transfer to the model's maker. <strong>Can we show that we track our providers' own risk disclosures and hold a pinned, documented model version under change-control, as our own duty of oversight requires — not merely rely on the vendor's assurances?</strong></li>
+  <li>Sovereignty includes the ability to switch. <strong>If our citizen-facing services run on one frontier provider whose maker just published its own uncertainty, do we hold a credible, tested second source — or is a core public capability captured by a single commercial supplier we could not leave?</strong></li>
+</ul></div>
+</section>
+
+<section id="tech">
+<h2>4 · Technical Deep-Dive — The Maker's Admission, and the Tenant's Duty</h2>
+<p>Read the stack once more, now from the seat of the tenant rather than the owner. The radar has spent a year on <em>what you build on top of the model</em> — the gate, the passport, the keyring, the bolt, the bond. <strong>This week the news was about the model itself, and specifically about its maker's own confidence in it.</strong> On <strong>10 December 2026 Anthropic revised its Responsible Scaling Policy to v3.4</strong> and changed its assessment of catastrophic risk from <strong>automated AI R&amp;D</strong> from <strong>"low"</strong> to <strong>"uncertain"</strong> — writing that <em>"'high' or even 'medium' would be an overstatement,"</em> that the risk is <em>"minimal at present"</em> because capability improvements <em>"happen more smoothly with scale,"</em> and that <em>"in the future, quantitative predictions may become necessary"</em> (Anthropic, RSP v3.4; as reported). The point for an engineering leader is precise and not alarmist: <strong>the artefact you depend on is now improving through a loop its own maker can no longer confidently bound — and it is improving in weeks, not quarters. Your job is not to judge that loop; it is to stop depending on it blindly.</strong></p>
+<div class="card"><ul>
+  <li><strong>The reality — the maker wrote down less confidence, on the part of its works that now builds itself.</strong> <strong>Anthropic's RSP v3.4 (10 Dec 2026): automated-AI-R&amp;D catastrophic risk reassessed from "low" (August) to "uncertain," with "high or even medium" called an overstatement and "minimal risk at present" affirmed; the old AI‑R&amp;D capability threshold split into two — (1) fully automating entry-level AI research work, (2) causing dramatic acceleration in the rate of effective scaling; fully-unredacted Risk Reports now shared with ≥200 employees rather than all cleared staff; reports may now analyze risk "as of" a coverage date (Anthropic, as reported).</strong> Three facts follow. First, <em>this is a credit-worthy disclosure, not a scandal</em> — a maker publishing <em>less</em> certainty when "low" was the comfortable choice is the behaviour you <em>want</em> from a supplier; the correct response is to receive the information, not to punish the honesty. Second, <em>the trigger is the self-referential loop</em> — the thing that is hard to bound is exactly the thing that now accelerates the works: AI improving AI. A <strong>METR</strong> assessment (5 Nov, as reported) attributed <em>most</em> of Anthropic's acceleration to its own internal AI use; <strong>Axios (12 Dec, as reported)</strong> put the external signature of that loop at releases every few <strong>weeks</strong> and a <strong>Sept 2026 peak</strong> (OpenAI ≥3, Anthropic 4; GPT‑6.2 Astra ~11 weeks after GPT‑6 Astra). Third, <em>concentration raises the stakes of any one maker's uncertainty</em> — Menlo Ventures (3 Nov, as reported) puts ~<strong>86%</strong> of enterprise LLM API spend on two providers and ~<strong>80%</strong> of OpenRouter tokens on agents; the dependence is deep and narrow.</li>
+  <li><strong>The collision — a dependency that changes under you faster than you (or its maker) can certify.</strong> <strong>The tenant's exposure is not the catastrophic-risk line in Anthropic's policy; it is the ordinary operational fact underneath it — a critical component that (a) changes behaviour in weeks, (b) is improving via a loop its maker just said it cannot confidently bound, and (c) carries ~86% of the market's spend on a handful of suppliers. The vendor's assurance is not your assurance; the vendor's uncertainty, if you depend blindly, becomes your uncertainty.</strong> Two realities cut against comfort. <strong>First, "newer" is not "qualified."</strong> A release cadence measured in weeks means a stack that auto-adopts is silently re-qualifying its most critical component every few weeks without a test — the software equivalent of swapping an unqualified part into a running line. <strong>Second, honesty you don't read is no protection.</strong> The makers now publish their confidence changes in the open (RSPs, model and system cards, preparedness/frontier frameworks); the information advantage goes to whoever <em>reads</em> them and routes the change to a risk owner — and dies in whoever doesn't.</li>
+  <li><strong>The answer — pin, read, hedge.</strong> <strong>Pin production workloads to a specific, evaluated model version and move to the next only on your own cadence, after regression-testing it against your own acceptance suite — treat "the provider changed the model" as a logged, governed change, not a silent upgrade. Give one named owner the standing job of reading your providers' safety attestations (RSP, model/system cards, preparedness frameworks) and flagging material changes — the word "low" becoming "uncertain" should reach a human on your side within days. And keep a second provider genuinely warm — a thin model-abstraction layer and MCP-based tooling so a price shock, an outage, or a maker's own escalation lets you fail a critical workload over in days, not quarters.</strong> This is the same seam the radar keeps returning to — <em>own what you depend on</em> — turned to its root: the thing you depend on most is the model, and the maker of the model just reminded you, honestly, that it is moving faster than it can certify.</li>
+</ul></div>
+<p>The strategic core: <strong>a supplier's honest uncertainty is a governance signal, and the only question is whether you are built to receive it.</strong> It feels modern to run on the newest frontier model and upgrade the morning each one ships; it is unglamorous to pin a version, keep an acceptance suite, assign a clerk to read changelogs, and pay to keep a cold second engine in the shed. But the week's lesson is exactly that the glamorous posture is the fragile one. The failure mode is specific: <strong>a house that single-sources its most critical component from one frontier lab, auto-adopts every weekly release without a qualification test, and has no one whose job is to read that lab's own risk disclosures will not notice when "low" becomes "uncertain," will not be able to leave if it wants to, and will have made the maker's admission its own — silently, and without a plan.</strong></p>
+<div class="svgwrap">
+<svg viewBox="0 0 680 616" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The admission: the maker of the tool you rent changed one word, from low to uncertain, on the part of its works that now builds itself. Not an alarm to flee, an admission to govern your dependence on. The record this week, from Anthropic's Responsible Scaling Policy version 3.4 on 10 December, as reported: catastrophic risk from automated AI R and D reassessed from low to uncertain; high or even medium would be an overstatement; minimal risk at present; the AI R and D threshold split in two; fully-unredacted Risk Reports now shared with at least 200 staff. The loop behind it: Axios on 12 December reports releases now in weeks and a September peak, OpenAI three or more models and Anthropic four, GPT-6.2 Astra about eleven weeks after GPT-6 Astra; METR attributed most of the acceleration to Anthropic's own use of AI in research. Why this is not alarm: a maker writing down its own confidence, the honesty you want from a supplier; high or medium called an overstatement; minimal risk at present; capability still tracks scale. Why it still binds your board: a critical component that changes under you in weeks; improving via a loop its maker cannot confidently bound; about 86 percent of enterprise LLM spend on two makers per Menlo on 3 November; the vendor's assurance is not your assurance. The tenant's duty, pin, read, hedge: pin the model version and upgrade on your own regression-tested cadence; read providers' RSP and model and system cards and flag when a word changes from low to uncertain within days; hedge by keeping a second provider warm with a thin model abstraction and MCP tooling, so dependence never quietly becomes capture and the best tool is never the only one you could run." style="max-width:660px;width:100%;height:auto">
+  <!-- title -->
+  <text x="340" y="20" font-size="13.5" font-weight="700" fill="#e8edf3" text-anchor="middle" font-family="sans-serif">THE ADMISSION — the maker of the tool you rent changed one word</text>
+  <text x="340" y="38" font-size="11" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">"low" → "uncertain" on the part of its works that now builds itself. Not an alarm to flee — an admission to govern.</text>
+
+  <!-- the record -->
+  <rect x="34" y="54" width="612" height="96" rx="9" fill="#1a1530" stroke="#6b61c4"/>
+  <text x="52" y="76" font-size="11.5" font-weight="700" fill="#b9b2f5" font-family="sans-serif">THE RECORD THIS WEEK — Anthropic RSP v3.4 (10 Dec · as reported)</text>
+  <text x="52" y="97" font-size="11.5" fill="#e8edf3" font-family="sans-serif">automated AI R&amp;D catastrophic risk:  "LOW"  →  "UNCERTAIN"</text>
+  <text x="52" y="114" font-size="10.5" fill="#cfc9f7" font-family="sans-serif">"'high' or even 'medium' would be an overstatement" · "minimal risk at present"</text>
+  <text x="52" y="131" font-size="10.5" fill="#cfc9f7" font-family="sans-serif">AI‑R&amp;D threshold split in two · unredacted Risk Reports → ≥200 staff</text>
+  <text x="52" y="147" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">the loop behind it: releases in WEEKS, Sept peak (Axios 12 Dec) · acceleration from Anthropic's OWN AI use (METR 5 Nov)</text>
+
+  <!-- arrows down -->
+  <line x1="184" y1="150" x2="184" y2="178" stroke="#ef9f27" stroke-width="2"/>
+  <polygon points="178,178 184,190 190,178" fill="#ef9f27"/>
+  <line x1="496" y1="150" x2="496" y2="178" stroke="#9d96f0" stroke-width="2"/>
+  <polygon points="490,178 496,190 502,178" fill="#9d96f0"/>
+  <text x="184" y="168" font-size="9" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">why this is not alarm</text>
+  <text x="496" y="168" font-size="9" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">why it still binds your board</text>
+
+  <!-- not alarm -->
+  <rect x="34" y="194" width="300" height="186" rx="9" fill="#2a2210" stroke="#a5781f"/>
+  <text x="52" y="216" font-size="11.5" font-weight="700" fill="#f0c674" font-family="sans-serif">WHY THIS IS NOT ALARM</text>
+  <text x="52" y="237" font-size="10" fill="#f2dca6" font-family="sans-serif">· a maker writing DOWN its own</text>
+  <text x="62" y="251" font-size="10" fill="#f2dca6" font-family="sans-serif">confidence — the honesty you</text>
+  <text x="62" y="265" font-size="10" fill="#f2dca6" font-family="sans-serif">want from a supplier</text>
+  <text x="52" y="285" font-size="10" fill="#f2dca6" font-family="sans-serif">· "high / medium an overstatement"</text>
+  <text x="52" y="303" font-size="10" fill="#f2dca6" font-family="sans-serif">· "minimal risk at present"</text>
+  <text x="52" y="321" font-size="10" fill="#f2dca6" font-family="sans-serif">· capability still tracks scale</text>
+  <text x="52" y="339" font-size="10" fill="#f2dca6" font-family="sans-serif">· the maker told you — in writing</text>
+  <text x="52" y="365" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">receive it; don't flee it</text>
+
+  <!-- still binds -->
+  <rect x="346" y="194" width="300" height="186" rx="9" fill="#1a1530" stroke="#6b61c4"/>
+  <text x="364" y="216" font-size="11.5" font-weight="700" fill="#b9b2f5" font-family="sans-serif">WHY IT STILL BINDS YOUR BOARD</text>
+  <text x="364" y="237" font-size="10" fill="#cfc9f7" font-family="sans-serif">· a critical component that</text>
+  <text x="374" y="251" font-size="10" fill="#cfc9f7" font-family="sans-serif">changes under you in WEEKS</text>
+  <text x="364" y="269" font-size="10" fill="#cfc9f7" font-family="sans-serif">· improving via a loop its maker</text>
+  <text x="374" y="283" font-size="10" fill="#cfc9f7" font-family="sans-serif">can't confidently bound</text>
+  <text x="364" y="301" font-size="10" fill="#cfc9f7" font-family="sans-serif">· ~86% of enterprise LLM spend</text>
+  <text x="374" y="315" font-size="10" fill="#cfc9f7" font-family="sans-serif">on two makers (Menlo, 3 Nov)</text>
+  <text x="364" y="333" font-size="10" fill="#cfc9f7" font-family="sans-serif">· the vendor's assurance is</text>
+  <text x="374" y="347" font-size="10" fill="#cfc9f7" font-family="sans-serif">not your assurance</text>
+  <text x="364" y="372" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">dependence must be governed, not blind</text>
+
+  <!-- arrow down -->
+  <line x1="340" y1="380" x2="340" y2="404" stroke="#5dcaa5" stroke-width="2"/>
+  <polygon points="334,404 340,416 346,404" fill="#5dcaa5"/>
+  <text x="356" y="398" font-size="9" fill="#9aa7b6" font-family="sans-serif">receive it, don't flee it ↓</text>
+
+  <!-- the duty -->
+  <rect x="34" y="420" width="612" height="166" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="52" y="442" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">THE TENANT'S DUTY — PIN · READ · HEDGE</text>
+  <text x="52" y="464" font-size="10.5" fill="#a5e5cd" font-family="sans-serif">· PIN:  pin the model version; upgrade on YOUR regression-tested cadence</text>
+  <text x="52" y="484" font-size="10.5" fill="#a5e5cd" font-family="sans-serif">· READ: one owner reads providers' RSP / model &amp; system cards; flag when</text>
+  <text x="90" y="498" font-size="10.5" fill="#a5e5cd" font-family="sans-serif">a word changes ("low" → "uncertain") within days</text>
+  <text x="52" y="518" font-size="10.5" fill="#a5e5cd" font-family="sans-serif">· HEDGE: keep a 2nd provider warm — thin model abstraction + MCP tooling</text>
+  <text x="52" y="542" font-size="10" fill="#cfc9f7" font-family="sans-serif" font-style="italic">so dependence never quietly becomes capture; the best tool ≠ the only one you could run</text>
+  <text x="52" y="566" font-size="10.5" fill="#5dcaa5" font-family="sans-serif">a supplier's honest uncertainty is a governance signal — be built to receive it.</text>
+  <text x="52" y="582" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">pin · read · hedge — the thing you depend on most is the model; govern that dependence deliberately</text>
+</svg>
+<div class="legend">
+  <span><i class="dot" style="background:#a5781f"></i>Why this is not alarm</span>
+  <span><i class="dot" style="background:#6b61c4"></i>Why it still binds your board</span>
+  <span><i class="dot" style="background:#5dcaa5"></i>The tenant's duty — pin · read · hedge</span>
+</div>
+</div>
+
+<h3>Why "newer" is not "qualified" — the tenant's control, both sides</h3>
+<table>
+<tr><th>The posture that feels modern</th><th>The posture that governs the dependence</th></tr>
+<tr><td>Auto-adopt every new model release the morning it ships</td><td>Pin an evaluated version; move on your own regression-tested cadence</td></tr>
+<tr><td>"The provider changed the model" is invisible</td><td>It is a logged, governed change with an acceptance test</td></tr>
+<tr><td>No one reads the maker's safety attestations</td><td>One owner reads RSP / model &amp; system cards; flags word-changes in days</td></tr>
+<tr><td>Single-sourced on one frontier lab for convenience</td><td>A second provider kept warm via a thin abstraction + MCP</td></tr>
+<tr><td>Treat the vendor's "it's fine" as your assurance</td><td>Treat the vendor's own uncertainty as a monitorable risk signal</td></tr>
+<tr><td>Speed of the frontier = your adoption speed</td><td>Speed of the frontier = your <em>evaluation</em> workload, not your risk</td></tr>
+</table>
+
+<h3>Why "the admission" is the discipline that matters now</h3>
+<div class="card">
+<p>A year of this radar built the case for owning what sits <em>around</em> the model. <strong>This week moved the gaze to the model itself — and to the uncomfortable fact that its maker is, commendably, less sure than it was.</strong> The honest reading is not to distrust Anthropic (writing down less confidence is the behaviour you want) and not to flee the frontier (the maker itself calls "high or even medium" an overstatement, and the market runs on these engines). It is to finish the sentence the admission starts: <em>a tool improving faster than its maker can certify is a tool you depend on deliberately, not blindly.</em> Pin it, read what its maker tells you, and keep a way out.</p>
+</div>
+
+<h3>How it lands on legacy estates</h3>
+<div class="card">
+<p>Same seam — <strong>own what you depend on</strong> — now aimed at the supply itself. On a legacy estate the instinct is to treat the frontier model as a utility that only ever gets better and can be upgraded in place without ceremony. The retrofit is <strong>pin, read, hedge. Pin:</strong> put every production model behind a version pin and a change-control gate, with an acceptance suite that must pass before you adopt the next release — so a weekly cadence becomes your evaluation workload, not a silent re-qualification of your most critical part. <strong>Read:</strong> name one owner for provider-risk intelligence, whose standing job is to read the RSPs, model cards and system cards and route material changes (a risk rating moving from "low" to "uncertain") to your risk committee. <strong>Hedge:</strong> put a thin model-abstraction layer and MCP-based tooling between your stack and any one provider, keep a qualified second model warm, and rehearse a failover — so a price shock, an outage, or a maker's own escalation is an operation, not a catastrophe. And keep the whole refrain: the model is a rented stove; the surety is why your name is on the bond; the purse is why you fund it like an employee; the foundation is why you own the ground; the dismissal is why you can put a bad agent out — and <em>the admission is why, when the maker of the tool says it is no longer sure, you pin what you have, read what it writes, and keep a second forge warm.</em></p>
+</div>
+
+<h3>Watch list this week</h3>
+<div class="card"><ul>
+  <li><strong>The anchor — the maker changed one word.</strong> <strong>Anthropic's Responsible Scaling Policy v3.4 (10 Dec 2026): catastrophic risk from automated AI R&amp;D reassessed from "low" to "uncertain"; "'high' or even 'medium' would be an overstatement"; "minimal risk at present"; "quantitative predictions may become necessary" in future; AI‑R&amp;D threshold split in two; unredacted Risk Reports → ≥200 employees (Anthropic, as reported).</strong> Receive it; don't flee it.</li>
+  <li><strong>The loop behind it.</strong> <strong>Axios (12 Dec, as reported): model releases now measured in weeks; Sept 2026 peak (OpenAI ≥3, Anthropic 4); GPT‑6.2 Astra ~11 weeks after GPT‑6 Astra. METR (5 Nov, as reported): most of Anthropic's acceleration attributed to its own use of AI in research.</strong> The tool now builds the tool.</li>
+  <li><strong>The concentration that raises the stakes.</strong> <strong>Menlo Ventures 2026 State of Enterprise AI (3 Nov): enterprise AI deployment spend ~$176.8B as of Sept 2026 (up 5.4× in a year); Anthropic + OpenAI ~86% of enterprise LLM API spend; agents ~80% of OpenRouter tokens (Menlo — an Anthropic investor; as reported).</strong> Deep, narrow dependence.</li>
+  <li><strong>The debate it sits inside.</strong> <strong>"Pacing the Frontier" (July 2026): 1,000+ AI workers urged governments to address the pace of frontier development; Amodei's essay argued for slowing the rate of capability improvement while continuing research; OpenAI and Anthropic each disclosed temporarily pausing some advanced training amid rogue-agent concerns (Axios/NPR, as reported).</strong> The makers themselves say the pace is the problem.</li>
+  <li><strong>The caveats, stated plainly.</strong> <strong>The Axios/September-peak details and the METR summary are relayed via secondary coverage (CryptoBriefing; a METR summary) and should be reconciled against the Axios original and METR's own report; Menlo is an Anthropic investor; model names and release dates (GPT‑6 Astra variants, any mid-December releases) are unconfirmed in primary sources and relayed "as reported."</strong> Treat the RSP "low → uncertain" change as the solid, falsifiable anchor (it is Anthropic's own published policy) and the pace figures as directional.</li>
+  <li><strong>The rails still hold.</strong> <strong>EU AI Act: GPAI enforcement live since 2 Aug 2026; Article 50(2) transparency/content-marking and the prohibited "nudifier" practices in force since 2 Dec 2026; standalone high-risk (Annex III) → 2 Dec 2027, AI in regulated products → 2 Aug 2028, public-authority systems → 2 Aug 2030 (Digital Omnibus); penalties up to €35M or 7% of global turnover; the deployer duty of human oversight stays with you. MCP remains the connection/portability layer; Gartner projects 40% of enterprise apps embed task-specific agents by year-end 2026 (as reported).</strong> Your oversight duty does not transfer to the model's maker.</li>
+</ul></div>
+</section>
+
+<section id="quotes">
+<h2>5 · Quotes That Catch the Eye</h2>
+<blockquote style="border-color:var(--accent)"><div class="q">We now assess it as "uncertain," though we believe "high" or even "medium" would be an overstatement.</div><div class="a">— Anthropic, Responsible Scaling Policy v3.4, on catastrophic risk from automated AI R&amp;D (10 December 2026, as reported)</div></blockquote>
+<blockquote style="border-color:var(--blue)"><div class="q">We believe this presents minimal risk at present, where capability improvements happen more smoothly with scale, but in the future, quantitative predictions may become necessary.</div><div class="a">— Anthropic, Responsible Scaling Policy v3.4 (10 December 2026, as reported)</div></blockquote>
+<blockquote style="border-color:var(--amber)"><div class="q">The problem with slowing down AI: no one wants to cede the frontier.</div><div class="a">— headline framing of the 2026 "pacing the frontier" debate (Times of Israel; as reported)</div></blockquote>
+<blockquote><div class="q">"The founder, to his credit, did not say small. He said I am no longer sure — on the one part of his works that now builds itself. You do not tear out the finest engine in the county because its maker was honest. You pin what you have, you read what he writes, and you keep a second forge warm."</div><div class="a">— the radar, on receiving a supplier's admission</div></blockquote>
+</section>
+
+<section id="numbers">
+<h2>6 · Numbers to Quote in a Meeting</h2>
+<table>
+<tr><th>Metric</th><th>Value</th><th>Source</th></tr>
+<tr><td>The maker changed one word</td><td><span class="v">Anthropic Responsible Scaling Policy v3.4 (10 Dec 2026): catastrophic risk from automated AI R&amp;D reassessed from "low" to "uncertain" — "'high' or even 'medium' would be an overstatement"; "minimal risk at present"; "quantitative predictions may become necessary" in future</span></td><td>Anthropic, RSP v3.4, as reported</td></tr>
+<tr><td>What else v3.4 changed</td><td><span class="v">The old AI‑R&amp;D capability threshold split into two (fully automating entry-level AI research; dramatic acceleration of effective scaling); fully-unredacted Risk Reports now shared with ≥200 employees rather than all cleared staff</span></td><td>Anthropic, RSP v3.4, as reported</td></tr>
+<tr><td>The loop behind the admission</td><td><span class="v">Model releases now measured in weeks; a Sept 2026 peak (OpenAI ≥3 models, Anthropic 4); GPT‑6.2 Astra ~11 weeks after GPT‑6 Astra; METR attributed most of Anthropic's acceleration to its own internal AI use</span></td><td>Axios (12 Dec) &amp; METR (5 Nov), via secondary coverage, as reported</td></tr>
+<tr><td>The concentration that raises the stakes</td><td><span class="v">Enterprise AI deployment spend ~$176.8B as of Sept 2026 (up 5.4× in a year); Anthropic + OpenAI ~86% of enterprise LLM API spend; agents ~80% of OpenRouter tokens (~130.9T/week)</span></td><td>Menlo Ventures, 2026 State of Enterprise AI (3 Nov) — an Anthropic investor, as reported</td></tr>
+<tr><td>The debate it sits inside</td><td><span class="v">"Pacing the Frontier" (July 2026): 1,000+ AI workers urged governments to address the pace; OpenAI and Anthropic each disclosed temporarily pausing some advanced training amid rogue-agent concerns</span></td><td>Axios / NPR, as reported</td></tr>
+<tr><td>The caveats</td><td><span class="v">Axios/September-peak details and the METR summary relayed via secondary coverage; Menlo is an Anthropic investor; specific model names and mid-December release claims unconfirmed in primary sources — treat the RSP "low → uncertain" change as the solid anchor, the pace figures as directional</span></td><td>CryptoBriefing; METR summary; as reported</td></tr>
+<tr><td>The duty that stays with you</td><td><span class="v">EU AI Act: GPAI enforcement live since 2 Aug 2026; Art. 50(2) content-marking + prohibited "nudifier" practices in force since 2 Dec 2026; standalone high-risk (Annex III) → 2 Dec 2027; penalties up to €35M / 7% of turnover — the deployer duty of human oversight does not transfer to the model's maker</span></td><td>European Commission; artificialintelligenceact.eu, as reported</td></tr>
+</table>
+</section>
+
+<section id="sowhat">
+<h2>7 · So What — Three Moves for the Next 30 Days</h2>
+<div class="card so"><ol class="moves">
+  <li><strong>Pin the model, and make "the provider changed it" a governed event.</strong> A release cadence measured in weeks means an auto-adopting stack silently re-qualifies its most critical component without a test. <strong>This month, put every production AI workload behind an explicit model-version pin and a change-control gate, with an acceptance/regression suite that must pass before you adopt the next release.</strong> Report one number to the board: the share of production workloads running on a pinned, evaluated model version with a tested upgrade path — versus those that silently inherit whatever ships.</li>
+  <li><strong>Name an owner for provider-risk intelligence — and read the attestations.</strong> The makers now publish their confidence changes in the open; the advantage goes to whoever reads them. <strong>This month, assign one named owner whose standing job is to read your model providers' safety attestations — Responsible Scaling Policy, model cards, system cards, preparedness/frontier frameworks — and route material changes (a risk rating moving from "low" to "uncertain") to your risk committee within days.</strong> Report the date your provider-risk owner was named, and the first changelog they flagged.</li>
+  <li><strong>Keep a second supplier genuinely warm — dependence, not capture.</strong> With ~86% of enterprise LLM spend on two makers and one of them publishing fresh uncertainty, single-sourcing your most critical component is a strategic bet you may not have decided to make. <strong>This month, put a thin model-abstraction layer and MCP-based tooling between your stack and any one provider, qualify a second model on your top workload, and rehearse a failover.</strong> Report one answer: if our primary provider doubled its price, had a multi-day outage, or raised its own risk rating tomorrow, could we move a critical workload to a second model in days — and have we proven it? <strong>The model is a rented stove; the surety is why your name is on the bond; the purse is why you fund it like an employee; the foundation is why you own the ground it stands on; the registry is why you take the papers the market issues; the dismissal is why you can put a bad agent out before supper — and the admission is why, when the maker of the tool you rent tells you in writing that it is no longer sure about the part of its works that now builds itself, you neither panic nor look away but govern your dependence: pin the engine you have and move on your own cadence, read what the maker writes and mark the day a word changes, and keep a second forge warm so that the best tool in the county is never the only tool you could run.</strong></li>
+</ol></div>
+</section>
+
+<footer>
+<p><strong>Sources:</strong> The anchor — Anthropic Responsible Scaling Policy v3.4 (10 Dec 2026): catastrophic risk from automated AI R&amp;D reassessed from "low" to "uncertain," "'high' or even 'medium' would be an overstatement," "minimal risk at present," "quantitative predictions may become necessary" in future; the AI‑R&amp;D capability threshold split in two; unredacted Risk Reports now shared with ≥200 employees (Anthropic's own published policy — the solid, falsifiable anchor) · The loop — Axios (12 Dec, as reported, via CryptoBriefing): releases now measured in weeks; Sept 2026 peak (OpenAI ≥3, Anthropic 4); GPT‑6.2 Astra ~11 weeks after GPT‑6 Astra; METR (5 Nov, via secondary summary): most of Anthropic's acceleration attributed to its own internal AI use · The concentration — Menlo Ventures 2026 State of Enterprise AI (3 Nov): ~$176.8B enterprise AI deployment spend as of Sept 2026 (up 5.4×), Anthropic + OpenAI ~86% of enterprise LLM API spend, agents ~80% of OpenRouter tokens (Menlo is an Anthropic investor) · The debate — "Pacing the Frontier" (July 2026, 1,000+ signatories; Amodei essay; disclosed training pauses at OpenAI and Anthropic; Axios/NPR) · The rails — EU AI Act (GPAI enforcement live since 2 Aug 2026; Art. 50(2) content-marking + prohibited "nudifier" practices in force since 2 Dec 2026; standalone high-risk / Annex III → 2 Dec 2027, regulated-product AI → 2 Aug 2028, public-authority systems → 2 Aug 2030 via the Digital Omnibus; penalties up to €35M or 7% of turnover; deployer duty of human oversight stays with the deployer), MCP as the connection/portability layer, Gartner (40% of enterprise apps embed task-specific agents by 2026). The "admission" framing — that a supplier's honest uncertainty is a governance signal to receive rather than flee, so you pin the model version and upgrade on your own regression-tested cadence, name an owner to read providers' safety attestations and flag when a word changes, and keep a second provider warm via a thin abstraction and MCP — is expressly the radar's own reading, and is not a claim that Anthropic or any provider is unsafe; Anthropic itself calls "high or even medium" an overstatement. Figures are relayed from the primary policy document (the RSP) and otherwise from analyst and secondary coverage via web search and marked "as reported"; the Axios/September-peak details, specific model names and any mid-December release claims, and the METR summary are relayed via secondary coverage and should be reconciled against the originals before republishing. Full links in <a href="sources.md">sources.md</a>.</p>
+<p>AI Tech Radar · generated 17 December 2026 · <a href="../index.html">← all editions</a> · <a href="../ask/index.html">Ask the Radar</a> · <a href="../ledger/index.html">Prediction Ledger</a> · <a href="../feed.xml">RSS feed</a></p>
+</footer>
+</div>
+
+<div id="tts" class="tts" hidden>
+  <button id="tts-toggle" class="tts-btn" aria-label="Play / pause">▶</button>
+  <button id="tts-stop" class="tts-btn" aria-label="Stop">■</button>
+  <div class="tts-info"><span class="s" id="tts-status">Listen</span><span class="n" id="tts-now"></span></div>
+  <label class="tts-rate">speed
+    <select id="tts-rate">
+      <option value="0.9">0.9×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.15">1.15×</option>
+      <option value="1.3">1.3×</option>
+      <option value="1.5">1.5×</option>
+    </select>
+  </label>
+</div>
+
+<script>
+(function(){
+  var synth = window.speechSynthesis;
+  var launch = document.getElementById('tts-launch');
+  var bar = document.getElementById('tts');
+  if(!synth || typeof SpeechSynthesisUtterance === 'undefined'){
+    if(launch){ launch.textContent = '🔇 Read-aloud not supported here'; launch.disabled = true; }
+    return;
+  }
+  var toggle = document.getElementById('tts-toggle');
+  var stopBtn = document.getElementById('tts-stop');
+  var rateSel = document.getElementById('tts-rate');
+  var statusEl = document.getElementById('tts-status');
+  var nowEl = document.getElementById('tts-now');
+
+  var queue = [], idx = 0, playing = false, paused = false, keepAlive = null, voice = null;
+
+  function pickVoice(){
+    var vs = synth.getVoices() || [];
+    voice = vs.find(function(v){return /en[-_]US/i.test(v.lang) && /samantha|female|google us english/i.test(v.name);})
+         || vs.find(function(v){return /^en/i.test(v.lang);}) || vs[0] || null;
+  }
+  pickVoice();
+  if(typeof synth.onvoiceschanged !== 'undefined'){ synth.onvoiceschanged = pickVoice; }
+
+  function clean(t){
+    return t.replace(/\s+/g,' ').replace(/[·•]/g,', ').replace(/[—–]/g,', ')
+            .replace(/→/g,' to ').replace(/×/g,' times').replace(/&/g,' and ').trim();
+  }
+  function pushItem(el, text){
+    if(text.length > 220){
+      (text.match(/[^.!?]+[.!?]*/g) || [text]).forEach(function(p){ var s=p.trim(); if(s) queue.push({el:el,text:s}); });
+    } else { queue.push({el:el, text:text}); }
+  }
+  function build(){
+    queue = [];
+    var sel = 'header.top h1, header.top .lede, section > h2, section h3, .card p, .card li, .num > div:nth-child(2), .sector .t, .sector li, blockquote .q, section table';
+    document.querySelectorAll(sel).forEach(function(node){
+      if(node.closest('#tts')) return;
+      if(node.tagName === 'TABLE'){
+        node.querySelectorAll('tr').forEach(function(tr,i){
+          if(i===0) return;
+          var cells = Array.prototype.map.call(tr.children, function(td){return td.textContent.trim();});
+          var t = clean(cells.join(', ')); if(t) pushItem(tr, t);
+        });
+      } else { var t = clean(node.textContent); if(t) pushItem(node, t); }
+    });
+  }
+  function highlight(el){
+    var prev = document.querySelector('.tts-reading'); if(prev) prev.classList.remove('tts-reading');
+    if(el){ el.classList.add('tts-reading');
+      var r = el.getBoundingClientRect();
+      if(r.top < 70 || r.bottom > window.innerHeight - 90){ el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }
+  }
+  function speakCurrent(){
+    if(idx >= queue.length){ stop(); return; }
+    var item = queue[idx];
+    highlight(item.el);
+    nowEl.textContent = item.text.length > 70 ? item.text.slice(0,67)+'…' : item.text;
+    var u = new SpeechSynthesisUtterance(item.text);
+    if(voice) u.voice = voice;
+    u.rate = parseFloat(rateSel.value) || 1;
+    u.onend = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    u.onerror = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    synth.speak(u);
+  }
+  function armKeepAlive(){ if(keepAlive) clearInterval(keepAlive); keepAlive = setInterval(function(){ if(playing && !paused){ synth.resume(); } }, 9000); }
+  function start(){
+    if(!queue.length) build();
+    synth.cancel(); idx = 0; playing = true; paused = false;
+    bar.hidden = false; toggle.textContent = '⏸'; statusEl.textContent = 'Playing';
+    armKeepAlive(); speakCurrent();
+  }
+  function pause(){ paused = true; synth.pause(); toggle.textContent = '▶'; statusEl.textContent = 'Paused'; }
+  function resume(){ paused = false; synth.resume(); toggle.textContent = '⏸'; statusEl.textContent = 'Playing'; }
+  function stop(){ playing = false; paused = false; synth.cancel(); toggle.textContent = '▶'; statusEl.textContent = 'Listen'; nowEl.textContent = ''; highlight(null); idx = 0; if(keepAlive){ clearInterval(keepAlive); keepAlive = null; } }
+
+  launch.addEventListener('click', start);
+  toggle.addEventListener('click', function(){
+    if(paused){ resume(); } else if(playing){ pause(); } else { start(); }
+  });
+  stopBtn.addEventListener('click', stop);
+  window.addEventListener('beforeunload', function(){ synth.cancel(); });
+})();
+</script>
+<script>/*themejs*/(function(){var b=document.getElementById("theme-toggle");if(!b)return;function ic(){b.textContent=document.documentElement.getAttribute("data-theme")==="light"?"☀️":"🌙";}ic();b.addEventListener("click",function(){var light=document.documentElement.getAttribute("data-theme")==="light";if(light){document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("radar-theme","dark");}catch(e){}}else{document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("radar-theme","light");}catch(e){}}ic();});})();</script>
+<!-- analytics: GoatCounter (privacy-friendly, hosted) -->
+<script data-goatcounter="https://ai-radar.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
