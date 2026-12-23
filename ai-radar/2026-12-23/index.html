@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*theme*/(function(){try{var t=localStorage.getItem("radar-theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tech Radar — 23 December 2026</title>
+<meta name="description" content="Daily AI tech radar: executive summary, C-level allegory, cross-sector questions, and a technical deep-dive on 'the withheld craft' — this week a frontier lab put its 'pace the frontier' vow inside the product. Anthropic's next Opus model will refuse LLM-pretraining research (data, tokenizers, architectures, optimizers, scaling) for all external users by default, routing such requests to an older model, while exempting non-LLM ML and, pointedly, its own internal models (18 Dec); it also held a new frontier model back from capabilities research for 14 days (21 Dec). Restraint, or a moat? Both readings are live — and a capability you rent is held on the maker's sufferance. Read the terms, keep a second forge, price the dependency. Quotes and sourced numbers.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3240;
+    --ink:#e8edf3; --muted:#9aa7b6; --soft:#c3ccd8;
+    --accent:#7f77dd; --teal:#1d9e75; --coral:#d85a30; --amber:#ef9f27; --blue:#378add;
+    --radius:14px; --max:860px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#0b0f15,#0d1117);color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  a{color:#9d96f0;text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header.top{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:600}
+  .subhead{font-size:17px;line-height:1.4;color:var(--soft);font-weight:600;margin:.15em 0 .45em}
+  h1{font-size:34px;line-height:1.15;margin:.35em 0 .15em}
+  .meta{color:var(--muted);font-size:14px}
+  .lede{color:var(--soft);font-size:17px;border-left:3px solid var(--accent);padding-left:16px;margin:22px 0 0;font-style:italic}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 18px}
+  h3{font-size:20px;margin:26px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:16px 0}
+  .num{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .num:last-child{border-bottom:0}
+  .num .b{flex:0 0 30px;height:30px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:14px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--panel2)}
+  .allegory{background:linear-gradient(180deg,#1a1530,#161b22);border:1px solid #34306a}
+  .allegory h3{color:#b9b2f5}
+  .sector{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .sector .t{font-weight:600;color:var(--hi);margin-bottom:6px}
+  .sector ul{margin:6px 0 0;padding-left:18px;color:var(--soft)}
+  .sector li{margin:6px 0}
+  blockquote{margin:16px 0;padding:16px 20px;background:var(--panel);border-left:3px solid var(--teal);border-radius:0 10px 10px 0}
+  blockquote .q{font-size:18px;color:var(--hi);font-style:italic}
+  blockquote .a{color:var(--muted);font-size:14px;margin-top:8px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+  td .v{color:var(--hi);font-weight:700}
+  .svgwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;overflow-x:auto}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  nav.toc{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    z-index:5;font-size:13px}
+  nav.toc .wrap{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px}
+  nav.toc a{color:var(--muted)} nav.toc a:hover{color:var(--hi);text-decoration:none}
+  .lang-switch{margin-left:auto;color:var(--muted)}
+  .lang-switch strong{color:var(--hi);font-weight:600}
+  .lang-switch a{color:#9d96f0}
+  .moves li{margin:10px 0}
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 50px;color:var(--muted);font-size:13px}
+  .so{background:linear-gradient(180deg,#11251c,#161b22);border:1px solid #1d6e56}
+  /* Read-aloud player */
+  .tts-launch{margin-top:20px;background:#7f77dd;color:var(--hi);border:0;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer}
+  .tts-launch:hover{background:#6f66d6}
+  .tts-launch:disabled{background:#3a3f48;color:#9aa7b6;cursor:not-allowed}
+  .tts{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;display:flex;align-items:center;gap:12px;
+    background:#161b22;border:1px solid #34306a;border-radius:999px;padding:8px 14px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+  .tts-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#221f3d;color:#cfc9f7;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .tts-btn:hover{border-color:var(--accent);color:var(--hi)}
+  .tts-info{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .tts-info .s{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .tts-info .n{font-size:12px;color:#cfc9f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+  .tts-rate{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .tts-rate select{background:#221f3d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:12px}
+  .tts-reading{background:rgba(127,119,221,.16);border-radius:6px;box-shadow:0 0 0 6px rgba(127,119,221,.08);transition:background .2s}
+  @media(max-width:560px){.tts-info .n{max-width:110px}}
+  .tts[hidden]{display:none}
+  /*mob*/@media(max-width:640px){.wrap{padding:0 16px}h1{font-size:27px}.lede{font-size:15.5px}h3{font-size:18px}.svgwrap{padding:12px 8px}.svgwrap svg{min-width:560px}table{font-size:13px}th,td{padding:8px 8px}nav.toc .wrap{gap:12px}}
+
+/*theme*/
+:root{--hi:#fff;color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#ffffff;--panel:#f4f6fa;--panel2:#eaeef4;--line:#dce2ea;
+  --ink:#1b2431;--muted:#586472;--soft:#39454f;--hi:#0b1220;
+  --accent:#5b52c9;--teal:#0f7a54;--coral:#b8461f;--amber:#8a6100;--blue:#2b6fb0;
+  color-scheme:light;
+}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#ffffff,#eef2f7)}
+:root[data-theme="light"] a{color:#5b52c9}
+:root[data-theme="light"] nav.toc{background:rgba(255,255,255,.86);border-bottom-color:var(--line)}
+:root[data-theme="light"] .tag{color:var(--soft)}
+:root[data-theme="light"] .links a{color:var(--soft)}
+:root[data-theme="light"] .links a.primary,:root[data-theme="light"] .wrapbtn{background:#e7f5ee;color:#0d5c3f;border-color:#c2e4d3}
+:root[data-theme="light"] .item::after{color:#5b52c9}
+:root[data-theme="light"] .item:first-child{border-color:#cfc9ef}
+:root[data-theme="light"] .allegory{background:linear-gradient(180deg,#efeafc,#f5f7fa);border-color:#dcd5f2}
+:root[data-theme="light"] .allegory h3{color:#5b52c9}
+:root[data-theme="light"] .so,:root[data-theme="light"] .look{background:linear-gradient(180deg,#e7f5ee,#f5f7fa);border-color:#c6e6d6}
+:root[data-theme="light"] .svgwrap,:root[data-theme="light"] .chart{background:#0d1117;border-color:#2a3240}
+:root[data-theme="light"] .svgwrap .legend,:root[data-theme="light"] .chart .legend{color:#9aa7b6}
+.theme-toggle{position:fixed;bottom:16px;right:16px;z-index:60;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 14px rgba(0,0,0,.28)}
+.theme-toggle:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark theme" title="Light / dark">🌙</button>
+
+<nav class="toc"><div class="wrap">
+  <a href="#summary">Executive</a>
+  <a href="#allegory">Allegory</a>
+  <a href="#clevel">C-Level Q&amp;A</a>
+  <a href="#tech">Technical</a>
+  <a href="#quotes">Quotes</a>
+  <a href="#numbers">Numbers</a>
+  <a href="#sowhat">So What</a>
+  <span class="lang-switch">🌐 <strong>EN</strong> · <a href="index.fr.html">FR</a></span>
+</div></nav>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">🛰️ AI Tech Radar · The maker will build you anything — but not the craft of making makers, and it keeps that in its own loft</div>
+  <h1>The Withheld Craft</h1>
+  <div class="subhead">This week a frontier lab put its "pace the frontier" vow inside the product. Anthropic's next Opus model will refuse LLM-pretraining research — data, tokenizers, architectures, optimizers, scaling — for everyone but itself, routing such requests to an older model; it has also begun holding new models back from self-improvement for a fortnight. Restraint, or a moat? Both readings are live — and a capability you rent is held on the maker's sufferance.</div>
+  <div class="meta">Tuesday, 23 December 2026 · Cross-sector edition · Audience: C-level + Engineering</div>
+  <p class="lede">For a year the radar's first line has been the same: <em>the model is a rented stove.</em> This week the foundry that casts the stoves — the frontier lab whose fire the whole city cooks on — put its <em>pace-the-frontier</em> vow inside the product. On <strong>18 December 2026</strong>, Anthropic published <strong>"Expanding our safeguards on AI research"</strong> (co-founder and Responsible Scaling Officer <strong>Sam McCandlish</strong>): starting with its <strong>next Opus model</strong>, Claude will <strong>refuse to help with LLM-pretraining research</strong> — pretraining data, tokenizers, model architectures, optimizers, and scaling — at every model size, for all external users by default, routing such requests to an <strong>older</strong> Claude; non-LLM work (financial models, recommendation systems, fraud-detection) is exempt, and — the line the critics seized on — Anthropic's <strong>own internal research models carry no such limit</strong> (Anthropic; as reported). Three days later, on <strong>21 December</strong>, it added <strong>"Piloting a speed limit on AI self-improvement,"</strong> reporting what it learned from holding a <strong>new frontier model back from capabilities research for 14 days</strong>. The foundry will sell you any stove, mend any stove, teach your cooks to cook — but it will <strong>not</strong> teach the one craft above all others: <strong>how to cast a stove that casts stoves</strong>, and it keeps that in its own loft. Read one way, that is restraint. Read another, a <strong>moat dressed as mercy</strong>. <strong>Both readings are live — and the enterprise that rents the stove now finds the maker, not the house, decides what the house's own hands may attempt.</strong></p>
+  <button id="tts-launch" class="tts-launch">🔊 Listen to this brief</button>
+</header>
+
+<section id="summary">
+<h2>1 · Executive Summary <span class="pill">90-second read</span></h2>
+<div class="card">
+<p>For a year this radar taught houses to govern the <em>model they rent</em> — name it, scope it, budget it, bond it, own the ground it stands on, take the papers the market now issues. <strong>This week the subject changed from the stove to the foundry that casts it.</strong> A frontier lab reached past the enterprise entirely and did something to its own product that no governance checklist of yours anticipated: it decided the most dangerous thing its model can do is <strong>help build the next model</strong>, and it is sealing that one capability — in the tool you rent, by default, on its own authority.</p>
+<p><strong>The reality — the maker will build you anything but the craft of making makers.</strong> On <strong>18 December 2026</strong> Anthropic published <strong>"Expanding our safeguards on AI research"</strong> (co-founder and Responsible Scaling Officer <strong>Sam McCandlish</strong>): its <strong>next Opus model will refuse LLM-pretraining research</strong> — <strong>pretraining data, tokenizers, model architectures, optimizers, and scaling</strong> — across all model sizes, for all external users by default, with such requests <strong>routed to an older Claude model</strong> (automatically in the apps; opt-in on the API). Ordinary machine-learning work is <strong>not</strong> blocked: financial models, recommendation systems and fraud-detection tools are explicitly exempt (Anthropic; as reported). The stated reason is to slow the spread of <strong>"compute multipliers"</strong> — algorithmic gains that let a developer train a frontier model with far less compute — and, per coverage, to keep such gains out of the hands of authoritarian states (as reported). On <strong>21 December</strong> the lab went further with <strong>"Piloting a speed limit on AI self-improvement,"</strong> describing lessons from <strong>holding a new frontier model back from capabilities research for 14 days</strong>; it also published, on <strong>15 December</strong>, <strong>seven policy principles for embedding independent evaluators inside frontier labs.</strong> This is the "pace the frontier" posture of "The Governor" (1 Dec) turned from an essay into a shipped product feature and an operating drill.</p>
+<p><strong>The collision — restraint, or a moat?</strong> The uncomfortable detail is that the refusal binds <strong>everyone but the foundry itself</strong>: Anthropic's internal research models keep the capability it is denying the market, and the post reportedly <strong>acknowledges that "people might reasonably object that we're keeping a capability for ourselves."</strong> So two readings sit on top of each other and will not separate. <strong>One:</strong> a lab doing the costly thing — throttling the one feedback loop (AI improving AI) most likely to run away, and declining to arm rivals and adversaries. <strong>Two:</strong> <strong>safety as competitive strategy</strong> — the leader fencing off the ladder it climbed, while critics (investor <strong>Gavin Baker</strong>, Meta's <strong>Yann LeCun</strong>, Databricks/Perplexity co-founder <strong>Andy Konwinski</strong>) argue the safety frame is being used to <strong>concentrate power, not prevent harm</strong> (as reported). You do not have to resolve which is true to feel the consequence, because it lands on <em>you</em> either way: <strong>the capability you rent can now be narrowed by the maker's policy overnight, and quietly handed to a blunter, older tool.</strong></p>
+<p><strong>The stakes — you are renting a capability on the maker's sufferance, and you've concentrated the bet.</strong> The restraint reveals a dependency most boards never priced. <strong>First, read the terms that now bound your own hands</strong> — map which of your workflows touch AI/ML research and would be refused or silently down-routed, and decide where that is tolerable. <strong>Second, keep a second forge</strong> — concentration <em>is</em> the exposed risk: <strong>Anthropic and OpenAI together now take ~86% of enterprise LLM API spend</strong> (up from ~67%), with Anthropic having <strong>overtaken OpenAI</strong> (Menlo Ventures, 3 Nov 2026; Menlo is an Anthropic investor — a disclosed stake). <strong>Third, weigh the moat against the mercy</strong> — decide, as a board, whether your frontier vendor is a <strong>utility</strong> you must dual-source or a <strong>partner</strong> whose safety posture you endorse, and if the latter, demand that its refusals, exemptions and independent evaluators be auditable, not asserted.</p>
+</div>
+<div class="num"><div class="b">1</div><div><strong>The reality — the maker fences off the craft of making makers.</strong> <strong>Anthropic, "Expanding our safeguards on AI research" (18 Dec 2026): the next Opus will refuse LLM-pretraining research — pretraining data, tokenizers, architectures, optimizers, scaling — for all external users by default, routed to an older model; non-LLM ML (finance, recommendation, fraud) exempt; its own internal models not limited. Rationale: slow the spread of "compute multipliers." Paired with "Piloting a speed limit on AI self-improvement" (21 Dec): a new frontier model held back from capabilities research for 14 days (as reported).</strong></div></div>
+<div class="num"><div class="b">2</div><div><strong>The collision — restraint and moat are the same act, seen from two sides.</strong> <strong>The refusal binds everyone but the foundry; the post reportedly concedes "we're keeping a capability for ourselves." Critics (Baker, LeCun, Konwinski) call it safety used to concentrate power (as reported). You don't have to pick a side to inherit the consequence: your rented capability is now bounded by vendor policy, not yours.</strong></div></div>
+<div class="num"><div class="b">3</div><div><strong>The answer — read the terms, keep a second forge, price the dependency.</strong> Map which of your workflows a frontier vendor's research-refusal would block or down-route; keep a portable, multi-model stack (open-weight options included) so one maker's safety-or-strategy call can't halt a line of your work; and decide as a board whether that vendor is a utility to dual-source or a partner whose restraint you can audit.</div></div>
+<div class="card"><strong>Bottom line:</strong> "The Governor" (1 Dec) was the week a lab <em>said</em> it would pace the frontier; <strong>the Withheld Craft is the week it built that vow into the stove you rent and the drills it runs — the maker will cook for you, mend your fire, even teach your cooks, but it will not teach the craft of casting a stove that casts stoves, and it keeps that in its own loft.</strong> Whether that is a mercy that keeps the city from drowning in runaway fires, or a moat that leaves one foundry the only house allowed to grow, the enterprise lesson is the same and it is new: <strong>a capability you rent is a capability held on the maker's sufferance.</strong> The houses that keep their standing will do three dull, cheap things: <strong>read the terms that now bound their own hands, keep a second forge so no single maker's policy becomes their policy, and weigh the moat against the mercy — and price the dependency — before building a house on one maker's restraint.</strong> A house that rents its fire and never asks who may bank it has not bought a capability; it has borrowed one, on terms it did not read.</div>
+</section>
+
+<section id="allegory">
+<h2>2 · Allegory of the Day</h2>
+<div class="card allegory">
+<h3>🖋️ "The Withheld Craft"</h3>
+<p><em>Topic: For a year the radar's refrain has opened "the model is a rented stove." This week the foundry that casts those stoves — a frontier lab — published, on 18 December 2026, "Expanding our safeguards on AI research" (Sam McCandlish, co-founder and Responsible Scaling Officer): its next Opus model will refuse to help with LLM pretraining (data, tokenizers, architectures, optimizers, scaling) for all external users by default, routing such requests to an older model, while exempting ordinary non-LLM machine learning and — the detail the critics seized — exempting its own internal research models. On 21 December it added "Piloting a speed limit on AI self-improvement," reporting on holding a new frontier model back from capabilities research for 14 days. The foundry/craft allegory is the radar's own illustration.</em></p>
+<p>There was a great foundry on the edge of the city — the same foundry that, for years, had cast the stoves on which every house now cooked. The radar's oldest saying was about those stoves: <em>the one in your kitchen is rented, not owned; keep your larder, light a second fire, never let the stove-seller pour your foundation.</em> And the houses had learned it. But this winter the foundry did a thing that none of the house-governing wisdom had prepared the masters for — a thing it did not to any one house, but to the stove itself, in every kitchen at once.</p>
+<p>It announced, by a notice nailed to its own gate and signed by one of its founders, that henceforth its finest new stove would <strong>refuse a single kind of work.</strong> It would still cook anything you set before it. It would still mend a cracked flue and bank a fire for the night and teach a kitchen-hand to cook. But if any hand asked it the one question that mattered most — <em>how do you cast a stove that casts stoves; how is the master-mould made; what is the secret of the alloy that lets a small furnace do the work of a great one</em> — the stove would go quiet, and politely hand the question to an older, blunter stove in the corner that had never learned to answer it either. The craft of <strong>making the thing that makes stoves</strong>, the foundry would no longer teach to any outside hand. It had sealed that craft in its own loft.</p>
+<p>And the foundry gave its reasons, and they were not foolish ones. <em>There is a trick,</em> it said, <em>a way to cast a stove-foundry so cheaply and so fast that a single reckless yard could raise a hundred runaway furnaces in a season — furnaces that cast faster than any hand can bank them, forging fire the city cannot put out. We have seen how near that trick now sits. And worse: there is a hostile city across the water that would give its treasury to learn it, and close the gap between us in a single winter. So we will not teach the casting of casters — not to the honest yard, because we cannot tell it from the reckless one, and not to the stranger across the water, because we can tell it too well.</em> And to show it meant the restraint for itself and not only for others, it published a second notice: that it had taken one of its own new furnaces and <strong>held it back from the work of improving furnaces for a full fortnight</strong>, to learn whether a maker could, in fact, make itself go slower. There is an honest reading of all this, and a wise house should hold it: a maker that throttles the one loop most likely to run away — fire teaching fire to burn hotter — is doing the costly, unglamorous thing, and the city may be the safer for it.</p>
+<p>But the masters who read the notice to its end found the splinter in it. The refusal bound <strong>every hand in the city but one</strong> — the foundry's own. In its own loft, its own apprentices went on learning the casting of casters exactly as before; the notice even conceded, in so many words, that <em>some will reasonably say we are keeping a capability for ourselves.</em> And at that line the city's other foundries — smaller, hungrier, some of them honest — raised a cry that the masters could not entirely dismiss. <em>A guild that forbids the teaching of the master-craft,</em> they said, <em>while its own sons still learn it, has not made the city safer. It has made itself the only foundry that can ever grow — and it has dressed the moat as a mercy. Call a thing safety often enough and you may fence off the very ladder you climbed, and no one will see the toll-gate for the altar.</em> And the masters saw that both things could be true at once — that the same single act was <strong>restraint seen from inside the foundry and a moat seen from the street</strong> — and that nothing about the foundry's sincerity, which they could not measure, changed the one fact they could: that the stove in their own kitchen now <strong>refused a kind of work by the maker's word, not theirs</strong>, and would do so again, on the next notice, for reasons they would not be consulted on.</p>
+<p>And here the master felt the cold thing properly for the first time. He had spent a year learning to own his ground and keep his larder — and had quietly assumed that the <em>fire itself</em> was a settled thing he rented, a known quantity, his to point at any task. The notice taught him otherwise. <strong>What his rented stove would and would not do was not his to decide, and never had been.</strong> It could be narrowed overnight, by a hand in a foundry he did not sit in, for a reason — safety, or strategy, or both wearing one coat — he could neither audit nor appeal. And he had made it worse by his own prudence-that-wasn't: he had put nearly all his cooking on <strong>one or two foundries' fires</strong>, because theirs were the best, and so the day one of them decided to seal a craft, he had no second forge to turn to. The dependency he had never priced was not the stove. It was the <strong>sufferance</strong> — the quiet fact that a capability you rent is a capability you hold only so long, and only so far, as its maker allows.</p>
+<p>So the wise houses learned three plain things, and none of them required deciding whether the foundry was a saint or a toll-keeper, because the lesson held either way. <strong>The first: read the terms that now bound your own hands.</strong> Go through the kitchen and mark every dish that touches the forbidden craft — any work of improving fires, casting moulds, mixing the alloy — and learn, before the bad morning, which of them the new stove will refuse or quietly down-route to the blunt one in the corner; then decide, dish by dish, where that is tolerable and where it is not. <strong>The second: keep a second forge.</strong> Not out of distrust of any one foundry, but because a kitchen that cooks on a single maker's fire has handed that maker a veto over its menu; keep your fires portable and your makers plural — and keep, for the work a frontier foundry may fence off, a plainer open-cast furnace of your own that answers to no notice. <strong>And the third: weigh the moat against the mercy, and price the dependency.</strong> Decide, in the open, whether you treat your foundry as a <strong>utility</strong> — interchangeable, to be dual-sourced on principle — or as a <strong>partner</strong> whose restraint you genuinely endorse; and if the latter, do not take the mercy on faith: demand that its refusals, its exemptions, and the independent hands it lets inspect its loft be a matter of record you can check, not a comfort you are asked to assume.</p>
+<p><strong>The moral, stated plainly:</strong> the model is a rented stove; your knowledge is the larder; the gate is the one door you guard; the passport names each agent; the census counts them; the inspector asks you to produce the roll; the keyring is which key each agent holds; the locksmith reads your own locks; the tide table is the quay any ship can dock at; the provenance is the papers that trace the work; the errand bounds what a clever servant can reach; the bell rings the moment your own servant slips; the looking-glass is why you measure by an honest outside light; the livery is why you name every hand; the surety is why the master's name is on the bond; the second wage is why you ask whose bread each advising servant eats; the purse is why you fund it like an employee; the foundation is why you own the ground; the registry is why you take the papers the market now issues; the dismissal is why a servant you can hire before breakfast but cannot put out before supper is not governed at all — and <strong>the withheld craft is why, when the foundry that casts your fire will build you anything except the craft of building fire-makers, and keeps that craft in its own loft, you must remember that a capability you rent is held only on the maker's sufferance: so you read the terms that now bound your own hands, you keep a second forge, and you weigh the moat against the mercy — and price the dependency — before you build your house on one maker's restraint.</strong> A kitchen proud of the fire it rents, and silent on who may bank it, has not bought a capability; it has borrowed one, on terms it never read.</p>
+<p><strong>The question it forces:</strong> <em>The foundry that casts our fire has decided that the most dangerous thing its stove can do is teach the casting of stoves — and has sealed that craft in its own loft, for everyone but itself. If tomorrow it narrows what our rented fire will do — a line of research refused, a task down-routed to a blunter model, for reasons of safety or strategy we cannot tell apart and cannot appeal — would we even know which of our workflows had just been quietly bounded? Do we hold a second forge to turn to, or have we put our whole kitchen on one or two makers' fires? And do we treat that maker as a utility we must dual-source, or a partner whose restraint we can actually audit — or have we simply taken the mercy on faith and never priced the sufferance?</em></p>
+</div>
+</section>
+
+<section id="clevel">
+<h2>3 · C-Level Engagement — Questions by Sector</h2>
+<div class="sector"><div class="t">🌐 Cross-sector (any boardroom)</div><ul>
+  <li><strong>If our frontier vendor narrowed what its model will do tomorrow, would we know what broke?</strong> Anthropic's next Opus will refuse LLM-pretraining research by default and route such requests to an older model (18 Dec, as reported). <strong>Have we mapped which of our workflows touch AI/ML research — model training, fine-tuning research, optimizer or architecture work — and would be refused or silently down-routed by a vendor's research-restriction, and do we have a named owner watching vendors' usage-policy changes the way we watch their price changes?</strong></li>
+  <li><strong>Have we priced the dependency, or only the invoice?</strong> Anthropic and OpenAI together now take ~86% of enterprise LLM API spend, up from ~67% (Menlo, 3 Nov 2026, as reported). <strong>Is our stack portable and multi-model — with an open-weight option for research or ML work a frontier vendor may fence off — so that a single maker's safety-or-strategy decision cannot halt a line of our work, or have we concentrated the bet and called it best-of-breed?</strong></li>
+  <li><strong>Utility or partner — and have we decided on purpose?</strong> A vendor that throttles a capability "for safety" while keeping it for itself is either exercising genuine restraint or building a moat, and we cannot always tell which. <strong>Have we decided, deliberately, whether we treat our frontier vendor as an interchangeable utility we must dual-source or a partner whose safety posture we endorse — and if the latter, do we demand its refusals, exemptions and independent evaluators be auditable rather than asserted (Anthropic's own seven-principles proposal, 15 Dec)?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏦 Financial Services</div><ul>
+  <li>Model-risk management (SR 11-7, and your own) assumes you know what your tools will and won't do. <strong>If a frontier vendor's policy change silently re-routes a research or model-development task to an older, weaker model, would our model-risk and change-control processes catch the substitution — or would we discover it in a validation failure months later?</strong></li>
+  <li>Concentration and third-party risk now include the vendor's <em>discretion</em>, not just its uptime. <strong>If one or two labs hold ~86% of enterprise LLM spend and one of them can unilaterally fence off a class of work, have we treated that as the concentration risk it is — with a tested fallback model and a contractual right to notice before material capability changes?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🧬 Healthcare / Life Sciences</div><ul>
+  <li>Research and R&D workflows are exactly the kind a frontier vendor may now restrict. <strong>For any drug-discovery, model-training or computational-research pipeline that leans on a frontier model, do we know whether a vendor's AI-research restriction would touch it — and do we hold an open-weight or self-hosted path for the work that cannot be allowed to stop on a vendor's notice?</strong></li>
+  <li>Validation assumes a stable tool. <strong>Would a silent down-route to an older model invalidate a validated pipeline without warning — and does our vendor agreement give us advance, auditable notice of capability changes that affect a regulated workflow?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏭 Manufacturing / Industrials</div><ul>
+  <li>You dual-source critical components as a reflex; a frontier model is now a critical component with a single supplier who can change its specification unilaterally. <strong>Would we accept, for any physical input, a sole supplier who could narrow what the part does overnight, for reasons we can't audit — and if not, why have we accepted it for the model that runs our planning, design or quality agents?</strong></li>
+  <li>Agents already dominate enterprise AI usage — OpenAI reports agentic products at 82% of output tokens in manufacturing, the highest of any sector (15 Dec, as reported). <strong>Given that concentration of reliance, have we stress-tested running our agent fleet on a second model, so a vendor's policy or outage can't idle the line?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🛒 Retail / Consumer</div><ul>
+  <li>Your recommendation and fraud models sit in the <em>exempt</em> category today — but exemptions are the vendor's to redraw. <strong>Do we know which of our ML workflows currently rely on a frontier vendor's good graces (today's carve-out for recommendation and fraud work), and do we hold a portable or open-weight fallback so a redrawn exemption can't disrupt pricing, personalization or fraud defense at peak?</strong></li>
+  <li>Multi-model portability is a hedge, not a luxury. <strong>Can we move a customer-facing workload between frontier vendors without a rebuild, so no single maker's capability decision — or price move — holds our peak season hostage?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏛️ Public Sector / Regulated</div><ul>
+  <li>Sovereignty now includes <strong>capability sovereignty</strong> — not just where the model runs, but who decides what it may do. <strong>For any citizen-facing or mission-critical system on a commercial frontier model, do we depend on a vendor that can unilaterally fence off a class of work (including, pointedly, AI-research tasks), and have we secured an owned or open-weight path for anything that must not stop on a foreign vendor's policy notice?</strong></li>
+  <li>The restraint cuts both ways on the China framing the vendor cites. <strong>If a lab is restricting capabilities partly to deny adversarial states, does that strengthen or complicate our own position — and have we confirmed our EU AI Act deployer duties (human oversight, GPAI enforcement live since 2 Aug 2026; standalone high-risk → 2 Dec 2027) are met regardless of which model a vendor routes us to?</strong></li>
+</ul></div>
+</section>
+
+<section id="tech">
+<h2>4 · Technical Deep-Dive — The Maker Reaches Into the Tool</h2>
+<p>Read the stack once more, and notice what has changed about <em>where</em> the governance now happens. For a year the radar's controls all sat on <strong>your</strong> side of the meter: the gate you guard, the keyring you cut, the surety you sign, the ground you own, the papers you take, the kill-cord you hold. <strong>The Withheld Craft is the first entry that happens entirely on the <em>maker's</em> side — upstream of every control you have — and reaches down into the tool itself to change what it will do in your kitchen.</strong> Anthropic has decided that a specific capability of its model — helping build the next model — is dangerous enough to <strong>refuse by default, in the product, for everyone but itself.</strong> The point is blunt: <strong>you have spent a year learning to govern what your agents do with the model; this week the maker started governing what the model will do for your agents — and that is a layer of control you neither built nor can inspect.</strong></p>
+<div class="card"><ul>
+  <li><strong>The reality — the refusal is specific, scoped, and enforced in the model.</strong> <strong>Anthropic, "Expanding our safeguards on AI research" (18 Dec 2026, Sam McCandlish, co-founder &amp; Responsible Scaling Officer): the next Opus model will refuse LLM-pretraining research — specifically pretraining data, tokenizers, model architectures, optimizers, and scaling — at all model sizes, for all external users by default. Refused requests are routed to an older Claude model (automatically in the apps; opt-in on the API for developers). Non-LLM machine learning is explicitly exempt: financial models, recommendation systems, fraud-detection tools. The stated aim is to slow the diffusion of "compute multipliers" — algorithmic advances that cut the compute needed to train a frontier model — and, per coverage, to deny such gains to authoritarian states. Anthropic's internal research models are not subject to the restriction. Companion moves: "Piloting a speed limit on AI self-improvement" (21 Dec) — a new frontier model held back from capabilities research for 14 days — and "Policy principles for embedding independent evaluators in frontier AI companies" (15 Dec), seven principles. Follows a 8 Dec restriction on cryptanalysis assistance (Anthropic; secondary coverage; as reported).</strong> Three engineering facts follow. First, <em>this is enforced below your application, in the model's own behavior</em>, which means no prompt, system card or orchestration layer of yours can un-fence it — the control lives where you cannot reach. Second, <em>the silent down-route is the operational hazard</em>: a request that is <em>answered, but by an older and weaker model,</em> fails differently than a request that is refused — it can pass review while quietly degrading a research or model-development pipeline, so you need detection for <em>substitution</em>, not just for errors. Third, <em>the exemption boundary is a moving line you don't draw</em>: "non-LLM ML is fine" is the vendor's carve-out today, defined by the vendor, and your reliance on it is reliance on a definition that can be redrawn without your consent.</li>
+  <li><strong>The collision — restraint and moat are one act seen from two sides, and you inherit the consequence of both.</strong> <strong>The same decision that throttles a genuine runaway risk (AI accelerating AI) also fences off a capability the leader keeps for itself — the post reportedly concedes "people might reasonably object that we're keeping a capability for ourselves," and critics (Gavin Baker, Yann LeCun, Andy Konwinski) frame the broader safety push as concentrating power rather than preventing harm (as reported). The lever that makes the restraint plausible as safety — AI research is the capability most likely to compound dangerously — is the same lever that makes it valuable as a moat, because AI research is also the capability a competitor most needs to catch up.</strong> Two realities cut against comfort. <strong>First, you cannot audit the maker's intent, only its behavior</strong> — and its behavior is that your rented capability is now bounded by a policy you did not write and cannot see the next version of. Sincerity is unmeasurable; the dependency is not. <strong>Second, concentration turns one maker's discretion into systemic exposure.</strong> With Anthropic and OpenAI together at ~86% of enterprise LLM API spend (Menlo, 3 Nov 2026, as reported — Menlo is an Anthropic investor), a capability decision by one lab is not a vendor footnote; it is a market event, and a single-sourced enterprise has handed that lab a veto over a class of its own work.</li>
+  <li><strong>The answer — read the terms, keep a second forge, price the sufferance.</strong> <strong>Inventory the workflows that touch AI/ML research (model training, fine-tuning research, optimizer/architecture work) and test, before you need to know, which a frontier vendor's research-refusal would block or silently down-route; instrument for model-substitution, not just errors, so a quiet re-route to an older model is caught in change-control rather than in a validation failure; keep the stack portable and multi-model, with an open-weight or self-hosted path for research and ML work a frontier vendor may fence off; and decide, as a board, whether each frontier vendor is a utility (dual-source on principle) or a partner (whose refusals, exemptions and independent evaluators you require to be auditable — per Anthropic's own 15 Dec seven-principles proposal).</strong> This is a new seam for the radar, and a permanent one: <em>you can govern what you do with the tool; you cannot govern what the tool's maker decides it will do — so govern your exposure to that decision instead.</em></li>
+</ul></div>
+<p>The strategic core: <strong>for a year the lock-in migrated — from the model, to the foundation, to the house — and this week it migrated again, to the <em>capability itself</em>.</strong> It is comfortable to treat a frontier model as a settled utility you point at any task; the Withheld Craft is the week that assumption broke. The model is not a fixed quantity you rent; it is a <strong>changing</strong> quantity a maker rents you, whose boundaries the maker can redraw — for safety, for strategy, or for both in one coat — upstream of every control you own. The failure mode is exact: <strong>an enterprise that has concentrated its AI on one frontier vendor, never mapped which of its workflows depend on capabilities that vendor could restrict, and never stood up a second model will pass every internal AI-governance audit it runs — and discover, the first morning the maker narrows the tool, that it governed everything about the model except the one thing that mattered: whether it could still get the capability at all.</strong></p>
+<div class="svgwrap">
+<svg viewBox="0 0 680 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The withheld craft: the maker reaches into the tool. For a year you governed what you do with the model; this week the maker started governing what the model will do for you, a layer of control you neither built nor can inspect. The notice this week, from Anthropic as reported: on 18 December, Expanding our safeguards on AI research, signed by Sam McCandlish, states the next Opus model refuses LLM-pretraining research by default for all users, covering pretraining data, tokenizers, architectures, optimizers and scaling, with refused requests routed to an older model; exempt is non-LLM machine learning such as finance, recommendation and fraud; not limited are Anthropic's own internal research models; the stated reason is to slow the spread of compute multipliers and deny adversary states. On 21 December, a speed limit on AI self-improvement held a new frontier model back from capabilities research for 14 days. Two readings of one act: restraint from inside, throttling the AI-improving-AI loop most likely to run away and declining to arm rivals and adversaries; a moat from the street, the leader fencing off the ladder it climbed and keeping it for itself, which critics Baker, LeCun and Konwinski call safety used to concentrate power. What lands on you: your rented capability is now bounded by vendor policy, not yours, upstream of your locks; the silent down-route, answered by an older model, passes review and degrades quietly; the exemption is the vendor's line to redraw, not yours; and concentration makes it systemic, with Anthropic plus OpenAI at about 86 percent of enterprise LLM spend. The move: govern your exposure to the maker's discretion. Read the terms, mapping which workflows a research-refusal would block or down-route. Keep a second forge, portable and multi-model, with open-weight options for fenced work. Price the sufferance, deciding whether each vendor is a utility to dual-source or a partner whose loft you can audit." style="max-width:660px;width:100%;height:auto">
+  <!-- title -->
+  <text x="340" y="20" font-size="13.5" font-weight="700" fill="#e8edf3" text-anchor="middle" font-family="sans-serif">THE WITHHELD CRAFT — the maker reaches into the tool</text>
+  <text x="340" y="38" font-size="11" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">For a year you governed what you do WITH the model. This week the maker governs what the model will DO for you.</text>
+
+  <!-- the notice -->
+  <rect x="34" y="54" width="612" height="150" rx="9" fill="#1a1530" stroke="#34306a"/>
+  <text x="52" y="76" font-size="11.5" font-weight="700" fill="#b9b2f5" font-family="sans-serif">THE NOTICE THIS WEEK — Anthropic (as reported)</text>
+  <text x="52" y="96" font-size="10.5" fill="#e8edf3" font-family="sans-serif">18 Dec · "Expanding our safeguards on AI research" (S. McCandlish)</text>
+  <text x="52" y="113" font-size="10.5" fill="#cfc9f7" font-family="sans-serif">Next OPUS refuses LLM-PRETRAINING research, by default, all users:</text>
+  <text x="62" y="129" font-size="10.5" fill="#cfc9f7" font-family="sans-serif">data · tokenizers · architectures · optimizers · scaling</text>
+  <text x="62" y="145" font-size="10.5" fill="#f0b8ce" font-family="sans-serif">→ refused requests ROUTED TO AN OLDER MODEL</text>
+  <text x="52" y="162" font-size="10.5" fill="#a5e5cd" font-family="sans-serif">EXEMPT: non-LLM ML (finance · recommendation · fraud)</text>
+  <text x="52" y="178" font-size="10.5" fill="#f0b8ce" font-family="sans-serif">NOT limited: Anthropic's OWN internal research models</text>
+  <text x="52" y="196" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">21 Dec · "Speed limit on AI self-improvement": a new model held back 14 DAYS</text>
+
+  <!-- arrows down -->
+  <line x1="184" y1="204" x2="184" y2="232" stroke="#e58fb0" stroke-width="2"/>
+  <polygon points="178,232 184,244 190,232" fill="#e58fb0"/>
+  <line x1="496" y1="204" x2="496" y2="232" stroke="#8ea2d8" stroke-width="2"/>
+  <polygon points="490,232 496,244 502,232" fill="#8ea2d8"/>
+  <text x="184" y="222" font-size="9" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">two readings — one act</text>
+  <text x="496" y="222" font-size="9" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">what lands on you</text>
+
+  <!-- two readings -->
+  <rect x="34" y="248" width="300" height="186" rx="9" fill="#161b22" stroke="#34306a"/>
+  <text x="52" y="270" font-size="11" font-weight="700" fill="#b9b2f5" font-family="sans-serif">TWO READINGS — ONE ACT</text>
+  <text x="52" y="291" font-size="10" fill="#a5e5cd" font-family="sans-serif">RESTRAINT (from inside):</text>
+  <text x="62" y="305" font-size="10" fill="#a5e5cd" font-family="sans-serif">throttle AI-improving-AI, the</text>
+  <text x="62" y="319" font-size="10" fill="#a5e5cd" font-family="sans-serif">loop most likely to run away;</text>
+  <text x="62" y="333" font-size="10" fill="#a5e5cd" font-family="sans-serif">don't arm rivals / adversaries</text>
+  <text x="52" y="354" font-size="10" fill="#f0b8ce" font-family="sans-serif">MOAT (from the street):</text>
+  <text x="62" y="368" font-size="10" fill="#f0b8ce" font-family="sans-serif">leader fences off the ladder</text>
+  <text x="62" y="382" font-size="10" fill="#f0b8ce" font-family="sans-serif">it climbed; keeps it for itself —</text>
+  <text x="62" y="396" font-size="10" fill="#f0b8ce" font-family="sans-serif">"safety used to concentrate</text>
+  <text x="62" y="410" font-size="10" fill="#f0b8ce" font-family="sans-serif">power" (Baker/LeCun/Konwinski)</text>
+  <text x="52" y="428" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">you can't audit intent, only exposure</text>
+
+  <!-- what lands on you -->
+  <rect x="346" y="248" width="300" height="186" rx="9" fill="#1c2330" stroke="#2a3240"/>
+  <text x="364" y="270" font-size="11" font-weight="700" fill="#e8edf3" font-family="sans-serif">WHAT LANDS ON YOU</text>
+  <text x="364" y="291" font-size="10" fill="#c3ccd8" font-family="sans-serif">· rented capability now bounded</text>
+  <text x="374" y="305" font-size="10" fill="#c3ccd8" font-family="sans-serif">by VENDOR policy, not yours —</text>
+  <text x="374" y="319" font-size="10" fill="#c3ccd8" font-family="sans-serif">upstream of your locks</text>
+  <text x="364" y="337" font-size="10" fill="#c3ccd8" font-family="sans-serif">· the SILENT DOWN-ROUTE:</text>
+  <text x="374" y="351" font-size="10" fill="#c3ccd8" font-family="sans-serif">older model answers, passes</text>
+  <text x="374" y="365" font-size="10" fill="#c3ccd8" font-family="sans-serif">review, degrades quietly</text>
+  <text x="364" y="383" font-size="10" fill="#c3ccd8" font-family="sans-serif">· the EXEMPTION is the vendor's</text>
+  <text x="374" y="397" font-size="10" fill="#c3ccd8" font-family="sans-serif">line to redraw, not yours</text>
+  <text x="364" y="415" font-size="10" fill="#f0b8ce" font-family="sans-serif">· CONCENTRATION makes it systemic</text>
+  <text x="364" y="429" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">Anthropic + OpenAI ≈ 86% of ent. LLM spend</text>
+
+  <!-- arrow down -->
+  <line x1="340" y1="434" x2="340" y2="458" stroke="#5dcaa5" stroke-width="2"/>
+  <polygon points="334,458 340,470 346,458" fill="#5dcaa5"/>
+  <text x="356" y="452" font-size="9" fill="#9aa7b6" font-family="sans-serif">govern your EXPOSURE ↓</text>
+
+  <!-- the move -->
+  <rect x="34" y="474" width="612" height="128" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="52" y="496" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">THE MOVE — govern your EXPOSURE to the maker's discretion</text>
+  <text x="52" y="518" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· READ THE TERMS: map workflows a research-refusal would block / down-route</text>
+  <text x="52" y="538" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· KEEP A SECOND FORGE: portable, multi-model, open-weight for fenced work</text>
+  <text x="52" y="558" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· PRICE THE SUFFERANCE: utility (dual-source) or partner (audit the loft)</text>
+  <text x="52" y="582" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">a capability you rent is held only on the maker's sufferance</text>
+</svg>
+<div class="legend">
+  <span><i class="dot" style="background:#b9b2f5"></i>The notice this week (Anthropic)</span>
+  <span><i class="dot" style="background:#a5e5cd"></i>Restraint reading</span>
+  <span><i class="dot" style="background:#e58fb0"></i>Moat reading / what lands on you</span>
+  <span><i class="dot" style="background:#5dcaa5"></i>The move</span>
+</div>
+</div>
+
+<h3>Restraint, or moat — the same act, two sides</h3>
+<table>
+<tr><th>The restraint reading (from inside the foundry)</th><th>The moat reading (from the street)</th></tr>
+<tr><td>Throttles AI-improving-AI — the feedback loop most likely to run away</td><td>Fences off the exact capability a rival most needs to catch up</td></tr>
+<tr><td>Declines to hand "compute multipliers" to reckless yards or adversary states</td><td>Exempts the leader's own internal models — keeps the ladder it climbed</td></tr>
+<tr><td>Pairs the refusal with a self-imposed 14-day "speed limit" on its own new model</td><td>Post concedes "we're keeping a capability for ourselves" (as reported)</td></tr>
+<tr><td>Proposes independent evaluators inside frontier labs (seven principles, 15 Dec)</td><td>Critics (Baker, LeCun, Konwinski): safety used to concentrate power</td></tr>
+<tr><td>You may genuinely be safer for it</td><td>You cannot audit the intent — only your exposure to the decision</td></tr>
+</table>
+
+<h3>Why "the withheld craft" is the seam that matters now</h3>
+<div class="card">
+<p>For a year this radar governed the enterprise's side of the meter. <strong>This week a maker reached across it.</strong> The honest reading is not cynicism — the restraint may be exactly what a maturing field needs, and throttling recursive self-improvement is a defensible, even admirable, thing for a leader to do first. But the enterprise lesson is independent of the maker's virtue: <strong>a capability you rent is a capability held on the maker's sufferance</strong>, and the moment a maker will narrow the tool by its own policy, "which model, on what terms, and for how long" becomes a governance question — not a procurement footnote. The work is not to distrust the lab; it is to <strong>stop treating the model as a fixed quantity you own the use of, and start governing your exposure to the one party who can change it.</strong></p>
+</div>
+
+<h3>How it lands on legacy estates</h3>
+<div class="card">
+<p>Same seam, sharpened: you can account for and act on what you run — but you cannot act on what the <em>maker</em> decides the tool will no longer do. On a legacy estate the instinct is to standardize hard on one frontier vendor for coherence and discount, which is exactly how a house ends up with a veto it handed away. The retrofit is <strong>terms, forge, price. Terms:</strong> inventory the workflows that touch AI/ML research and model development, and learn which a vendor's research-restriction would refuse or silently down-route — then watch vendor usage-policy changes as closely as price changes. <strong>Forge:</strong> keep the stack portable and multi-model, with an open-weight or self-hosted path for anything that must not stop on a vendor's notice. <strong>Price:</strong> decide, deliberately, whether each frontier vendor is a utility to dual-source or a partner to audit, and write the right to advance, auditable notice of material capability changes into the contract. And keep the whole refrain: the model is a rented stove; the registry is why you take the issued papers; the dismissal is why a servant you can hire but not dismiss is not governed — and <em>the withheld craft is why a capability you rent is held only on the maker's sufferance, so you read the terms, keep a second forge, and weigh the moat against the mercy.</em></p>
+</div>
+
+<h3>Watch list this week</h3>
+<div class="card"><ul>
+  <li><strong>The reality — the maker fences off a capability in its own product.</strong> <strong>Anthropic, "Expanding our safeguards on AI research" (18 Dec): next Opus refuses LLM-pretraining research (data, tokenizers, architectures, optimizers, scaling) for all external users by default, routed to an older model; non-LLM ML (finance/recommendation/fraud) exempt; internal models not limited; rationale "compute multipliers" + adversary states (as reported).</strong> A control that lives below your application.</li>
+  <li><strong>The companion drill.</strong> <strong>Anthropic, "Piloting a speed limit on AI self-improvement" (21 Dec): a new frontier model held back from capabilities research for 14 days; plus "Policy principles for embedding independent evaluators in frontier AI companies" (15 Dec), seven principles.</strong> The pace-the-frontier posture of "The Governor" (1 Dec), now operational.</li>
+  <li><strong>The critique.</strong> <strong>Critics including investor Gavin Baker, Meta's Yann LeCun and Databricks/Perplexity co-founder Andy Konwinski frame the broader safety push as concentrating power rather than preventing harm; the post itself reportedly concedes "we're keeping a capability for ourselves" (as reported).</strong> Restraint and moat are the same act, two sides.</li>
+  <li><strong>The concentration behind the stakes.</strong> <strong>Menlo Ventures 2026 State of Enterprise AI (3 Nov): Anthropic + OpenAI ≈ 86% of enterprise LLM API spend (up from ~67%); Anthropic overtook OpenAI (share ~40%→55%); enterprise LLM spend ≈ $8.4B; total enterprise AI spend ≈ $176.8B by Sept 2026, up 5.4× YoY. Caveat: Menlo is an Anthropic investor (as reported).</strong> A single lab's capability call is a market event.</li>
+  <li><strong>The usage backdrop.</strong> <strong>OpenAI "Enterprise Signals" (15 Dec): agentic products ≈ 76% of enterprise output tokens (up from 38% six months earlier); manufacturing highest at 82%, finance/insurance lowest at 62%; top-10% firms produce 8.1× the output tokens per user of median firms, up from 4.9× (as reported).</strong> The more the enterprise runs on frontier models, the more a maker's discretion matters.</li>
+  <li><strong>The rails still hold.</strong> <strong>EU AI Act: GPAI enforcement live since 2 Aug 2026; standalone high-risk (Annex III) → 2 Dec 2027 (Digital Omnibus); Article 50(2) content-marking in force since 2 Dec 2026; the deployer duty of human oversight stays with you regardless of which model a vendor routes you to. MCP remains the connection layer; Gartner projects 40% of enterprise apps embed task-specific agents by year-end 2026 (as reported).</strong> Your obligations don't transfer to the maker — even as the maker narrows the tool.</li>
+</ul></div>
+</section>
+
+<section id="quotes">
+<h2>5 · Quotes That Catch the Eye</h2>
+<blockquote style="border-color:var(--accent)"><div class="q">People might reasonably object that we're keeping a capability for ourselves.</div><div class="a">— Anthropic, acknowledging the critique in "Expanding our safeguards on AI research" (18 December 2026, as reported)</div></blockquote>
+<blockquote style="border-color:var(--blue)"><div class="q">Piloting a speed limit on AI self-improvement.</div><div class="a">— Anthropic, title of its 21 December 2026 post, on holding a new frontier model back from capabilities research for 14 days</div></blockquote>
+<blockquote style="border-color:var(--coral)"><div class="q">AI centralizes power by nature, and open models only shift that power to whoever owns the chips.</div><div class="a">— Dario Amodei, Anthropic CEO, as paraphrased in coverage of his power-concentration argument (via The Decoder, as reported)</div></blockquote>
+<blockquote><div class="q">"The foundry will cook for you, mend your fire, even teach your cooks — but it will not teach the craft of casting a stove that casts stoves, and it keeps that in its own loft. Whether that is a mercy that spares the city or a moat that leaves one house to grow, the lesson for your kitchen is the same: a capability you rent is held only on the maker's sufferance."</div><div class="a">— the radar, on renting a capability you do not control</div></blockquote>
+</section>
+
+<section id="numbers">
+<h2>6 · Numbers to Quote in a Meeting</h2>
+<table>
+<tr><th>Metric</th><th>Value</th><th>Source</th></tr>
+<tr><td>The maker fences off a capability</td><td><span class="v">Anthropic's next Opus model will refuse LLM-pretraining research — pretraining data, tokenizers, model architectures, optimizers, scaling — for all external users by default, routing such requests to an older model; non-LLM ML (finance, recommendation, fraud) exempt; its own internal models not limited</span></td><td>Anthropic, "Expanding our safeguards on AI research" (18 Dec 2026), as reported</td></tr>
+<tr><td>A self-imposed speed limit</td><td><span class="v">Anthropic held a new frontier model back from capabilities research for 14 days, and published seven policy principles (15 Dec) for embedding independent evaluators inside frontier labs</span></td><td>Anthropic, "Piloting a speed limit on AI self-improvement" (21 Dec 2026), as reported</td></tr>
+<tr><td>The concentration behind the risk</td><td><span class="v">Anthropic and OpenAI together ≈ 86% of enterprise LLM API spend (up from ~67%); Anthropic overtook OpenAI (share ~40% → 55%); enterprise LLM spend ≈ $8.4B</span></td><td>Menlo Ventures 2026 State of Enterprise AI (3 Nov 2026) — Menlo is an Anthropic investor, as reported</td></tr>
+<tr><td>How much enterprise now rides on frontier models</td><td><span class="v">Agentic products ≈ 76% of enterprise output tokens (up from 38% six months earlier); manufacturing highest at 82%, finance/insurance lowest at 62%; top-10% firms produce 8.1× the tokens/user of median firms (up from 4.9×)</span></td><td>OpenAI "Enterprise Signals" (15 Dec 2026), as reported</td></tr>
+<tr><td>Total enterprise AI spend</td><td><span class="v">≈ $176.8B by September 2026, up ~5.4× year-on-year</span></td><td>Menlo Ventures 2026 State of Enterprise AI (3 Nov 2026), as reported</td></tr>
+<tr><td>The critique</td><td><span class="v">Critics — investor Gavin Baker, Meta's Yann LeCun, Databricks/Perplexity co-founder Andy Konwinski — frame the safety push as concentrating power rather than preventing harm; the post concedes "we're keeping a capability for ourselves"</span></td><td>Secondary coverage of the 18 Dec announcement, as reported</td></tr>
+<tr><td>The rails behind it all</td><td><span class="v">EU AI Act: GPAI enforcement live since 2 Aug 2026; standalone high-risk (Annex III) → 2 Dec 2027; Art. 50(2) content-marking in force since 2 Dec 2026 — deployer duty of human oversight stays with you regardless of which model the vendor routes you to</span></td><td>European Commission; artificialintelligenceact.eu, as reported</td></tr>
+</table>
+</section>
+
+<section id="sowhat">
+<h2>7 · So What — Three Moves for the Next 30 Days</h2>
+<div class="card so"><ol class="moves">
+  <li><strong>Read the terms that now bound your own hands.</strong> A capability you rent can be narrowed by the maker's policy overnight — and the hazard isn't only outright refusal; it's the <em>silent down-route to an older, weaker model</em> that passes review while degrading a pipeline. <strong>This month, inventory the workflows that touch AI/ML research and model development (training, fine-tuning research, optimizer/architecture work), test which a frontier vendor's research-restriction would block or re-route, and name an owner to watch vendors' usage-policy changes as closely as their price changes.</strong> Report one answer to the board: which of our workflows depend on a capability a frontier vendor could restrict — and would we notice if it did?</li>
+  <li><strong>Keep a second forge — don't let one maker's policy be your policy.</strong> Concentration is the exposure the restraint reveals: Anthropic and OpenAI together hold ~86% of enterprise LLM API spend (Menlo, as reported), so a single lab's capability decision is a market event, not a footnote. <strong>This month, confirm your stack is portable and multi-model — one more frontier vendor you can fail over to without a rebuild, and an open-weight or self-hosted path for research and ML work a frontier vendor may fence off — and run one real workload on the alternate to prove the switch.</strong> Report the share of critical AI workloads you can move between makers today.</li>
+  <li><strong>Weigh the moat against the mercy — and price the dependency.</strong> You cannot audit a maker's intent, only your exposure to its discretion, so decide deliberately what each frontier vendor is to you. <strong>This month, classify each frontier vendor as a utility (interchangeable, dual-sourced on principle) or a partner (whose safety posture you endorse) — and for partners, require that refusals, exemptions and independent evaluators be auditable (Anthropic's own seven-principles proposal, 15 Dec), and write a right to advance, auditable notice of material capability changes into the contract.</strong> Report one decision: utility or partner, for each, and on purpose. <strong>The model is a rented stove; the registry is why you take the papers the market now issues; the dismissal is why a servant you can hire but cannot dismiss is not governed — and the withheld craft is why, when the foundry that casts your fire will build you anything except the craft of building fire-makers, and keeps that in its own loft, a capability you rent is held only on the maker's sufferance: so read the terms that now bound your own hands, keep a second forge, and weigh the moat against the mercy — and price the dependency — before you build your house on one maker's restraint.</strong></li>
+</ol></div>
+</section>
+
+<footer>
+<p><strong>Sources:</strong> The anchor — Anthropic, "Expanding our safeguards on AI research" (18 Dec 2026, Sam McCandlish, co-founder &amp; Responsible Scaling Officer): the next Opus model will refuse LLM-pretraining research (pretraining data, tokenizers, model architectures, optimizers, scaling) for all external users by default, routing such requests to an older model; non-LLM ML (finance, recommendation, fraud) exempt; internal models not limited; rationale to slow "compute multipliers" and deny adversary states · The companion moves — "Piloting a speed limit on AI self-improvement" (21 Dec: a new frontier model held back from capabilities research for 14 days) and "Policy principles for embedding independent evaluators in frontier AI companies" (15 Dec, seven principles); follows an 8 Dec cryptanalysis restriction · The critique — investor Gavin Baker, Meta's Yann LeCun and Databricks/Perplexity co-founder Andy Konwinski frame the safety push as concentrating power (Amodei's "AI centralizes by nature" argument via The Decoder) · The concentration — Menlo Ventures 2026 State of Enterprise AI (3 Nov): Anthropic + OpenAI ≈ 86% of enterprise LLM API spend (up from ~67%), Anthropic overtook OpenAI (~40%→55%), enterprise LLM spend ≈ $8.4B, total enterprise AI spend ≈ $176.8B by Sept 2026 (Menlo is an Anthropic investor) · The usage backdrop — OpenAI "Enterprise Signals" (15 Dec): agentic products ≈ 76% of enterprise output tokens (manufacturing 82%, finance/insurance 62%) · The rails — EU AI Act (GPAI enforcement live since 2 Aug 2026; standalone high-risk → 2 Dec 2027 via the Digital Omnibus; Art. 50(2) content-marking in force since 2 Dec 2026; deployer duty of human oversight stays with you), MCP, Gartner (40% of enterprise apps embed task-specific agents by 2026). The "withheld craft" framing — that a maker reaching into its own product to fence off a capability is restraint and moat at once, so an enterprise must read the terms that now bound its own hands, keep a second forge and price the dependency — is expressly the radar's reading, and the two readings of the announcement are presented as a contested act, not a verdict on Anthropic's intent, which is not knowable from the outside. Anthropic's own posts are primary; the feature details, critics' characterisations and the Menlo/OpenAI figures are relayed from secondary coverage by named outlets via web search and marked "as reported"; direct fetches of several source pages were blocked by the compile environment's network egress proxy (venturebeat.com, the-decoder.com, cryptobriefing.com and pbxscience.com did not resolve), so figures and quotations should be re-verified against the primaries before republishing. Full links in <a href="sources.md">sources.md</a>.</p>
+<p>AI Tech Radar · generated 23 December 2026 · <a href="../index.html">← all editions</a> · <a href="../ask/index.html">Ask the Radar</a> · <a href="../ledger/index.html">Prediction Ledger</a> · <a href="../feed.xml">RSS feed</a></p>
+</footer>
+</div>
+
+<div id="tts" class="tts" hidden>
+  <button id="tts-toggle" class="tts-btn" aria-label="Play / pause">▶</button>
+  <button id="tts-stop" class="tts-btn" aria-label="Stop">■</button>
+  <div class="tts-info"><span class="s" id="tts-status">Listen</span><span class="n" id="tts-now"></span></div>
+  <label class="tts-rate">speed
+    <select id="tts-rate">
+      <option value="0.9">0.9×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.15">1.15×</option>
+      <option value="1.3">1.3×</option>
+      <option value="1.5">1.5×</option>
+    </select>
+  </label>
+</div>
+
+<script>
+(function(){
+  var synth = window.speechSynthesis;
+  var launch = document.getElementById('tts-launch');
+  var bar = document.getElementById('tts');
+  if(!synth || typeof SpeechSynthesisUtterance === 'undefined'){
+    if(launch){ launch.textContent = '🔇 Read-aloud not supported here'; launch.disabled = true; }
+    return;
+  }
+  var toggle = document.getElementById('tts-toggle');
+  var stopBtn = document.getElementById('tts-stop');
+  var rateSel = document.getElementById('tts-rate');
+  var statusEl = document.getElementById('tts-status');
+  var nowEl = document.getElementById('tts-now');
+
+  var queue = [], idx = 0, playing = false, paused = false, keepAlive = null, voice = null;
+
+  function pickVoice(){
+    var vs = synth.getVoices() || [];
+    voice = vs.find(function(v){return /en[-_]US/i.test(v.lang) && /samantha|female|google us english/i.test(v.name);})
+         || vs.find(function(v){return /^en/i.test(v.lang);}) || vs[0] || null;
+  }
+  pickVoice();
+  if(typeof synth.onvoiceschanged !== 'undefined'){ synth.onvoiceschanged = pickVoice; }
+
+  function clean(t){
+    return t.replace(/\s+/g,' ').replace(/[·•]/g,', ').replace(/[—–]/g,', ')
+            .replace(/→/g,' to ').replace(/×/g,' times').replace(/&/g,' and ').trim();
+  }
+  function pushItem(el, text){
+    if(text.length > 220){
+      (text.match(/[^.!?]+[.!?]*/g) || [text]).forEach(function(p){ var s=p.trim(); if(s) queue.push({el:el,text:s}); });
+    } else { queue.push({el:el, text:text}); }
+  }
+  function build(){
+    queue = [];
+    var sel = 'header.top h1, header.top .lede, section > h2, section h3, .card p, .card li, .num > div:nth-child(2), .sector .t, .sector li, blockquote .q, section table';
+    document.querySelectorAll(sel).forEach(function(node){
+      if(node.closest('#tts')) return;
+      if(node.tagName === 'TABLE'){
+        node.querySelectorAll('tr').forEach(function(tr,i){
+          if(i===0) return;
+          var cells = Array.prototype.map.call(tr.children, function(td){return td.textContent.trim();});
+          var t = clean(cells.join(', ')); if(t) pushItem(tr, t);
+        });
+      } else { var t = clean(node.textContent); if(t) pushItem(node, t); }
+    });
+  }
+  function highlight(el){
+    var prev = document.querySelector('.tts-reading'); if(prev) prev.classList.remove('tts-reading');
+    if(el){ el.classList.add('tts-reading');
+      var r = el.getBoundingClientRect();
+      if(r.top < 70 || r.bottom > window.innerHeight - 90){ el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }
+  }
+  function speakCurrent(){
+    if(idx >= queue.length){ stop(); return; }
+    var item = queue[idx];
+    highlight(item.el);
+    nowEl.textContent = item.text.length > 70 ? item.text.slice(0,67)+'…' : item.text;
+    var u = new SpeechSynthesisUtterance(item.text);
+    if(voice) u.voice = voice;
+    u.rate = parseFloat(rateSel.value) || 1;
+    u.onend = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    u.onerror = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    synth.speak(u);
+  }
+  function armKeepAlive(){ if(keepAlive) clearInterval(keepAlive); keepAlive = setInterval(function(){ if(playing && !paused){ synth.resume(); } }, 9000); }
+  function start(){
+    if(!queue.length) build();
+    synth.cancel(); idx = 0; playing = true; paused = false;
+    bar.hidden = false; toggle.textContent = '⏸'; statusEl.textContent = 'Playing';
+    armKeepAlive(); speakCurrent();
+  }
+  function pause(){ paused = true; synth.pause(); toggle.textContent = '▶'; statusEl.textContent = 'Paused'; }
+  function resume(){ paused = false; synth.resume(); toggle.textContent = '⏸'; statusEl.textContent = 'Playing'; }
+  function stop(){ playing = false; paused = false; synth.cancel(); toggle.textContent = '▶'; statusEl.textContent = 'Listen'; nowEl.textContent = ''; highlight(null); idx = 0; if(keepAlive){ clearInterval(keepAlive); keepAlive = null; } }
+
+  launch.addEventListener('click', start);
+  toggle.addEventListener('click', function(){
+    if(paused){ resume(); } else if(playing){ pause(); } else { start(); }
+  });
+  stopBtn.addEventListener('click', stop);
+  window.addEventListener('beforeunload', function(){ synth.cancel(); });
+})();
+</script>
+<script>/*themejs*/(function(){var b=document.getElementById("theme-toggle");if(!b)return;function ic(){b.textContent=document.documentElement.getAttribute("data-theme")==="light"?"☀️":"🌙";}ic();b.addEventListener("click",function(){var light=document.documentElement.getAttribute("data-theme")==="light";if(light){document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("radar-theme","dark");}catch(e){}}else{document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("radar-theme","light");}catch(e){}}ic();});})();</script>
+<!-- analytics: GoatCounter (privacy-friendly, hosted) -->
+<script data-goatcounter="https://ai-radar.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
