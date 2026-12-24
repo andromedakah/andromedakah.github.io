@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*theme*/(function(){try{var t=localStorage.getItem("radar-theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tech Radar — 24 December 2026</title>
+<meta name="description" content="Daily AI tech radar: executive summary, C-level allegory, cross-sector questions, and a technical deep-dive on 'the armory' — this fortnight the labs shipped frontier cyber-defence models (Google Gemini Titanium, 16 Dec; OpenAI GPT-6.2 Cyber; an Anthropic cyber model) and deliberately gated them to vetted partners, while Microsoft disclosed Storm-3429, an AI-assisted campaign that abused stolen Ivanti service-principal credentials to reach Microsoft 365 / Entra ID tenants and read mailboxes — with no zero-day. The best shield is rationed; the breach used borrowed keys. Change the locks you lent, decide how you reach the rationed armoury, and assume the sword is loose. Quotes and sourced numbers.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3240;
+    --ink:#e8edf3; --muted:#9aa7b6; --soft:#c3ccd8;
+    --accent:#7f77dd; --teal:#1d9e75; --coral:#d85a30; --amber:#ef9f27; --blue:#378add;
+    --radius:14px; --max:860px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#0b0f15,#0d1117);color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  a{color:#9d96f0;text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header.top{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:600}
+  .subhead{font-size:17px;line-height:1.4;color:var(--soft);font-weight:600;margin:.15em 0 .45em}
+  h1{font-size:34px;line-height:1.15;margin:.35em 0 .15em}
+  .meta{color:var(--muted);font-size:14px}
+  .lede{color:var(--soft);font-size:17px;border-left:3px solid var(--accent);padding-left:16px;margin:22px 0 0;font-style:italic}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 18px}
+  h3{font-size:20px;margin:26px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:16px 0}
+  .num{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .num:last-child{border-bottom:0}
+  .num .b{flex:0 0 30px;height:30px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:14px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--panel2)}
+  .allegory{background:linear-gradient(180deg,#1a1530,#161b22);border:1px solid #34306a}
+  .allegory h3{color:#b9b2f5}
+  .sector{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .sector .t{font-weight:600;color:var(--hi);margin-bottom:6px}
+  .sector ul{margin:6px 0 0;padding-left:18px;color:var(--soft)}
+  .sector li{margin:6px 0}
+  blockquote{margin:16px 0;padding:16px 20px;background:var(--panel);border-left:3px solid var(--teal);border-radius:0 10px 10px 0}
+  blockquote .q{font-size:18px;color:var(--hi);font-style:italic}
+  blockquote .a{color:var(--muted);font-size:14px;margin-top:8px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+  td .v{color:var(--hi);font-weight:700}
+  .svgwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;overflow-x:auto}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  nav.toc{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    z-index:5;font-size:13px}
+  nav.toc .wrap{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px}
+  nav.toc a{color:var(--muted)} nav.toc a:hover{color:var(--hi);text-decoration:none}
+  .lang-switch{margin-left:auto;color:var(--muted)}
+  .lang-switch strong{color:var(--hi);font-weight:600}
+  .lang-switch a{color:#9d96f0}
+  .moves li{margin:10px 0}
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 50px;color:var(--muted);font-size:13px}
+  .so{background:linear-gradient(180deg,#11251c,#161b22);border:1px solid #1d6e56}
+  /* Read-aloud player */
+  .tts-launch{margin-top:20px;background:#7f77dd;color:var(--hi);border:0;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer}
+  .tts-launch:hover{background:#6f66d6}
+  .tts-launch:disabled{background:#3a3f48;color:#9aa7b6;cursor:not-allowed}
+  .tts{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;display:flex;align-items:center;gap:12px;
+    background:#161b22;border:1px solid #34306a;border-radius:999px;padding:8px 14px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+  .tts-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#221f3d;color:#cfc9f7;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .tts-btn:hover{border-color:var(--accent);color:var(--hi)}
+  .tts-info{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .tts-info .s{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .tts-info .n{font-size:12px;color:#cfc9f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+  .tts-rate{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .tts-rate select{background:#221f3d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:12px}
+  .tts-reading{background:rgba(127,119,221,.16);border-radius:6px;box-shadow:0 0 0 6px rgba(127,119,221,.08);transition:background .2s}
+  @media(max-width:560px){.tts-info .n{max-width:110px}}
+  .tts[hidden]{display:none}
+  /*mob*/@media(max-width:640px){.wrap{padding:0 16px}h1{font-size:27px}.lede{font-size:15.5px}h3{font-size:18px}.svgwrap{padding:12px 8px}.svgwrap svg{min-width:560px}table{font-size:13px}th,td{padding:8px 8px}nav.toc .wrap{gap:12px}}
+
+/*theme*/
+:root{--hi:#fff;color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#ffffff;--panel:#f4f6fa;--panel2:#eaeef4;--line:#dce2ea;
+  --ink:#1b2431;--muted:#586472;--soft:#39454f;--hi:#0b1220;
+  --accent:#5b52c9;--teal:#0f7a54;--coral:#b8461f;--amber:#8a6100;--blue:#2b6fb0;
+  color-scheme:light;
+}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#ffffff,#eef2f7)}
+:root[data-theme="light"] a{color:#5b52c9}
+:root[data-theme="light"] nav.toc{background:rgba(255,255,255,.86);border-bottom-color:var(--line)}
+:root[data-theme="light"] .tag{color:var(--soft)}
+:root[data-theme="light"] .links a{color:var(--soft)}
+:root[data-theme="light"] .links a.primary,:root[data-theme="light"] .wrapbtn{background:#e7f5ee;color:#0d5c3f;border-color:#c2e4d3}
+:root[data-theme="light"] .item::after{color:#5b52c9}
+:root[data-theme="light"] .item:first-child{border-color:#cfc9ef}
+:root[data-theme="light"] .allegory{background:linear-gradient(180deg,#efeafc,#f5f7fa);border-color:#dcd5f2}
+:root[data-theme="light"] .allegory h3{color:#5b52c9}
+:root[data-theme="light"] .so,:root[data-theme="light"] .look{background:linear-gradient(180deg,#e7f5ee,#f5f7fa);border-color:#c6e6d6}
+:root[data-theme="light"] .svgwrap,:root[data-theme="light"] .chart{background:#0d1117;border-color:#2a3240}
+:root[data-theme="light"] .svgwrap .legend,:root[data-theme="light"] .chart .legend{color:#9aa7b6}
+.theme-toggle{position:fixed;bottom:16px;right:16px;z-index:60;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 14px rgba(0,0,0,.28)}
+.theme-toggle:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark theme" title="Light / dark">🌙</button>
+
+<nav class="toc"><div class="wrap">
+  <a href="#summary">Executive</a>
+  <a href="#allegory">Allegory</a>
+  <a href="#clevel">C-Level Q&amp;A</a>
+  <a href="#tech">Technical</a>
+  <a href="#quotes">Quotes</a>
+  <a href="#numbers">Numbers</a>
+  <a href="#sowhat">So What</a>
+  <span class="lang-switch">🌐 <strong>EN</strong> · <a href="index.fr.html">FR</a></span>
+</div></nav>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">🛰️ AI Tech Radar · AI security &amp; frontier models · The best shield is rationed; the breach used your own keys</div>
+  <h1>The Armory</h1>
+  <div class="subhead">This fortnight the labs forged frontier cyber-defence models — and deliberately rationed them to vetted partners. In the same days, an AI-assisted campaign breached enterprises using stolen supplier credentials, with no zero-day. The sharpest shield hangs behind a gate most houses may not pass; the attack that landed walked in with borrowed keys.</div>
+  <div class="meta">Thursday, 24 December 2026 · Cross-sector edition · Audience: C-level + Engineering</div>
+  <p class="lede">This fortnight the master smiths of the realm finished a new kind of weapon — a blade that walks a wall, finds every weak point, mends it, and then tries to break its own mend to be sure it holds. <strong>Google shipped Gemini Titanium (16 December), a frontier model built end-to-end for cyber defence</strong> — vulnerability discovery, patching, and AI red-teaming — and <strong>OpenAI and Anthropic followed days later with their own cyber-focused frontier models</strong> (as reported). But the smiths, fearing the same blade in a robber's hand, <strong>rationed it</strong>: Titanium is issued only to vetted partners on a "Fairwind Beacon" tier, with no plan to sell it as a mainstream model; <strong>OpenAI's GPT-6.2 Cyber is closed to approved organisations only</strong>. And in the very same fortnight, a thief was already inside the counting-house — not breaking a wall, but <strong>walking in with the merchants' own borrowed keys</strong>: Microsoft disclosed <strong>Storm-3429</strong> (around 19–20 December), an <strong>AI-assisted campaign that abused stolen Ivanti service-principal credentials to reach Microsoft 365 / Entra ID tenants</strong> and search mailboxes via the Graph API — automated with AI tooling (ARTEX), and, Ivanti says, <strong>no zero-day: it used credentials, not a crack in the wall</strong> (as reported). <strong>The best weapon is rationed to the sworn; the attack that landed used your own keys. Get on the roll where you can, change the locks you lent where you cannot — and assume the sword is already loose.</strong></p>
+  <button id="tts-launch" class="tts-launch">🔊 Listen to this brief</button>
+</header>
+
+<section id="summary">
+<h2>1 · Executive Summary <span class="pill">90-second read</span></h2>
+<div class="card">
+<p>The axis this fortnight moves from <strong>the model you can buy</strong> to <strong>the weapon you may not be allowed to draw</strong> — and from <strong>the wall you fortified</strong> to <strong>the keys you lent out and forgot.</strong> Two things happened within days of each other, and together they are the board's whole lesson.</p>
+<p><strong>The shield — a frontier cyber-defence weapon, deliberately rationed.</strong> On <strong>16 December 2026 Google launched Gemini Titanium</strong>, which it describes as its first dedicated <strong>frontier cyber-defence</strong> model — built to run the whole defensive loop, from <strong>vulnerability discovery to patching to AI red-teaming its own fixes</strong> — and reports it finds roughly <strong>5× more verified issues than the nearest competitors</strong> on its own evaluations (Google; TechCrunch; Constellation Research; as reported). Within days, <strong>OpenAI shipped GPT-6.2 Cyber</strong> — its "strongest model for finding exploits, patching associated bugs, and red-teaming the robustness of its own patches," claiming <strong>82.7% arbitrary-code-execution against Chrome on ExploitBench PLUS</strong> (versus 63.5% for Titanium and 36.5% for Claude Mythos 5.2, on OpenAI's own figures) — and <strong>Anthropic</strong> followed with its own cyber-focused model the same week (The Hacker News; as reported). The striking part is not the benchmarks; it is the <strong>gate</strong>. Titanium is limited to vetted partners on a <strong>Fairwind Beacon</strong> tier, with Google saying it has <strong>no current plan to offer it as a mainstream Gemini model</strong>; <strong>GPT-6.2 Cyber is restricted to approved organisations</strong>. A Cloud Security Alliance research note (20 December) frames the worry plainly — <strong>frontier cyber capability is now concentrating behind a handful of vendors' vetting tiers</strong> (CSA; as reported). The sharpest defensive tool the market has ever shipped is, by design, <strong>not on most houses' shelves.</strong></p>
+<p><strong>The breach — the thief used your keys, not your wall.</strong> In the same fortnight, <strong>Microsoft disclosed Storm-3429</strong> (activity from around <strong>19–20 December</strong>): an <strong>AI-assisted campaign</strong> that took <strong>stolen credentials from Ivanti's cloud ITSM service principals</strong> and used them to reach customers' <strong>Microsoft 365 / Entra ID tenants</strong>, calling the <strong>Graph API to search mailboxes</strong>. The automation leaned on <strong>AI tooling (ARTEX)</strong>; <strong>Ivanti suspended its cloud ITSM environments and urged immediate credential rotation</strong>, and says <strong>it does not believe a zero-day was involved</strong> — the way in was <strong>long-lived credentials a trusted third party held on your behalf</strong> (The Hacker News; SC World; Crypto Briefing; as reported). This is the uncomfortable pairing: while labs ration the perfect shield to the vetted few, the attack that actually landed needed <strong>no frontier model and no new vulnerability</strong> — only your own borrowed keys and a tireless machine to try them.</p>
+<p><strong>The stakes — change the locks you lent, get on the roll, and assume the sword is loose.</strong> The move is unglamorous and cheap beside the cost of a hundred mailboxes read. <strong>First, change the locks you lent out</strong> — inventory every third-party app and integration with standing access to your identity tenant, rotate long-lived secrets, move to short-lived or certificate-based credentials, and watch Graph/API activity for anomalous mailbox searches; Storm-3429 is a credential-hygiene failure, not a cryptography one. <strong>Second, decide how you reach the rationed armoury</strong> — apply for vetted access to the frontier cyber-defence tiers where you qualify, or buy defence from a provider who holds them, but do not assume the best shield is already on your shelf. <strong>Third, treat the gated models as both a shield and a concentration risk</strong> — red-team as if the offensive equivalent is already in an adversary's hands (because an AI-assisted campaign just proved it is), and do not let your entire defence depend on one armory you can neither inspect nor exit.</p>
+</div>
+<div class="num"><div class="b">1</div><div><strong>The shield is rationed.</strong> <strong>Google Gemini Titanium (16 Dec): a frontier cyber-defence model — find, patch, red-team — ~5× more verified findings than rivals on its own evals, issued only to vetted "Fairwind Beacon" partners; OpenAI GPT-6.2 Cyber (closed to approved orgs) claims 82.7% ACE vs Chrome on ExploitBench PLUS; Anthropic shipped a cyber model the same week (as reported).</strong> The best defensive weapon is behind a gate most houses may not pass.</div></div>
+<div class="num"><div class="b">2</div><div><strong>The breach used your keys, not your wall.</strong> <strong>Microsoft disclosed Storm-3429 (~19–20 Dec): an AI-assisted campaign abusing stolen Ivanti ITSM service-principal credentials to reach Microsoft 365 / Entra ID tenants and search mailboxes via Graph; Ivanti suspended cloud ITSM, urged credential rotation, and says no zero-day (as reported).</strong> The attack that landed needed no frontier model — only long-lived credentials a third party held for you.</div></div>
+<div class="num"><div class="b">3</div><div><strong>Change the locks, get on the roll, assume the sword is loose.</strong> Rotate and shorten every third-party credential into your identity tenant and watch Graph activity; apply for or buy access to the rationed cyber-defence tiers; red-team as if the offensive model is already in play and treat the gated armories as a concentration risk.</div></div>
+<div class="card"><strong>Bottom line:</strong> the Armory fortnight says two true things at once. The realm has forged a shield of extraordinary power — a model that finds a wall's every flaw, mends it, and tests its own mend — and has, sensibly but consequentially, <strong>rationed it to the sworn</strong>, concentrating the sharpest capability behind a few vendors' gates. And in the same days, the attack that actually breached a hundred houses did not touch that frontier at all: it <strong>walked in with stolen keys</strong> a trusted supplier held, drove them with an AI that never tires, and read the letters. The estates that keep their standing will do three cheap, dull things: <strong>change the locks they lent</strong> (rotate and shorten third-party credentials, watch the Graph), <strong>get on the roll of the rationed armoury or fund a defender who is</strong> (the best shield is not on your shelf by default), and <strong>assume the sword is already loose</strong> (red-team against the offensive equivalent, and never let one un-inspectable armoury become your only defence). A house that admires the realm's new blade from outside the gate, and has never once changed the keys it lent its suppliers, has mistaken the weapon it cannot draw for the safety it does not have.</div>
+</section>
+
+<section id="allegory">
+<h2>2 · Allegory of the Day</h2>
+<div class="card allegory">
+<h3>🖋️ "The Armory"</h3>
+<p><em>Topic: This fortnight the master smiths finished a frontier blade for defence — a weapon that finds a wall's every weak point, mends it, and tries to break its own mend (Google's Gemini Titanium, 16 December; OpenAI's GPT-6.2 Cyber and an Anthropic cyber model days later). But fearing the same blade in a robber's hand, they rationed it — issued only to vetted, sworn watchmen (Titanium's "Fairwind Beacon" tier; GPT-6.2 Cyber closed to approved organisations). And in the very same days a thief was already inside the counting-house, having walked in not through a broken wall but with the merchants' own borrowed keys (Microsoft's Storm-3429 disclosure: an AI-assisted campaign abusing stolen Ivanti service-principal credentials to reach Microsoft 365 / Entra ID tenants, no zero-day). The armory allegory is the radar's own illustration.</em></p>
+<p>There was a great trading port that had, for years, been troubled by a particular kind of thief — not the sort who batters a gate, but the sort who has learned to pick a lock faster than the night-watch can change it. And the smiths of the realm, the best in the world, had at last forged a wonderful answer: a blade unlike any before it. Draw it along a wall and it would find every loose stone, every soft mortar-joint, every place a clever hand might work its way in; and not only find them, but <strong>mend them on the spot</strong> — and then, most marvellous of all, turn on its own repairs and try its hardest to break them, so that what it left behind was not a patched wall but a <em>proven</em> one. The port had never held a weapon like it. For the first time, the smiths said, a house could out-pace the thief.</p>
+<p>But the smiths were not fools, and they knew the thing they had made cut both ways. A blade that can find every weak point in a wall to mend it can find every weak point in a wall to <strong>breach</strong> it; the same edge serves the mason and the burglar. So they did something the port had never quite seen them do with a great invention: <strong>they rationed it.</strong> They did not hang the new blades in the public armoury for any householder to draw. They kept them behind a gate, and issued them only to watchmen who had been vetted and sworn — a named roll of trusted hands — and they let it be known that there was <strong>no plan to sell the blade in the open market at all.</strong> The finest shield the realm had ever forged hung in a locked armoury, and most of the port's houses could only hear of it.</p>
+<p>And here the master of a middling house felt the first of the fortnight's two lessons, and it was a strange one. He was <em>glad</em> the blade existed — glad someone, somewhere, could now out-pace the thief. But he was <strong>outside the gate.</strong> He was not on the sworn roll; he could not draw the weapon; he could, at best, hope that a watchman who held one patrolled his street now and then, or pay a guild that had been admitted to the armoury to walk his walls for him. He had spent his life being told that safety was a thing you <em>bought</em> — a better lock, a higher wall, a sharper sword on your own shelf. And now the sharpest sword in the realm was a thing you had to be <em>admitted</em> to, and admission was not for sale. He understood why the smiths had done it. He also understood that "the realm is safer" and "<strong>my</strong> house is safer" were no longer the same sentence.</p>
+<p>Then came the second lesson, and it did not come as a rumour from the armoury; it came through his own front door. While he was still turning over the matter of the rationed blade, a thief got into his counting-house. And when his steward traced how, the answer made the whole debate about wonderful blades feel almost beside the point. <strong>The thief had broken no wall.</strong> He had not needed the smiths' weapon or any weapon like it. He had simply got hold of the <strong>keys</strong> — not the master's own keys, but the keys the master had, long ago and quite reasonably, <strong>lent to a tradesman</strong> who kept his books and served his house. Those keys had never been changed. They opened not one door but, as lent keys so often do, a whole corridor of them. And the thief had brought along a tireless mechanical servant that would try a borrowed key in every lock in the building, faster than any human hand, and read every private letter it found behind the ones that opened. By the time the house noticed, the thief had been through a hundred such corridors, in a hundred such houses, all let in by keys that honest tradesmen held and no one had thought to change.</p>
+<p>And the master saw, standing between the locked armoury and his rifled counting-house, the thing the fortnight was trying to teach him. <strong>He had been looking at the wrong gate.</strong> He had spent his worry on the armoury he could not enter — on the wonderful blade rationed to the sworn — while the actual loss came through a door he had handed the key to years ago and never once re-cut. The thief who robbed him had not needed the realm's frontier weapon; he had needed only the master's own habit of lending keys and forgetting them. The debate about who may draw the sharpest sword was real and it mattered — but it was not the debate that had cost him his letters. That had cost him for a dull, un-wonderful reason: <strong>a key he lent and did not change, and an attacker patient enough to try it in every lock.</strong></p>
+<p>So the wise houses of the port learned three plain things that fortnight, and the first was the cheapest and the one they had most neglected. <strong>The first: change the locks you lent.</strong> Go through the whole house and find every tradesman, every guild, every outside hand that holds a key to any of your doors — and re-cut them, make them keys that expire, keys that open one door and not a corridor, and keep a watch on which of them turns in the night. The thief did not pick a lock; he used a key you gave away. <strong>The second: get on the roll, or hire a hand who is.</strong> The sharpest shield is rationed now; it will not be on your shelf by default. Decide, honestly, whether your house can be admitted to the sworn roll and draw the blade itself, or whether you must pay a vetted guild to walk your walls — but do not stand outside the gate admiring the weapon and call that protection. <strong>And the third: assume the blade is already loose, and do not trust a single armoury.</strong> A weapon that can mend a wall can breach one; what the smiths forged for defence, someone will forge, or steal, or approximate, for attack — so drill your walls as though the burglar already holds the edge (he effectively does), and remember that if your whole safety hangs on one locked armoury you may neither inspect nor leave, you have swapped a thief you can see for a smith you must simply trust.</p>
+<p><strong>The moral, stated plainly:</strong> the model is a rented stove; your knowledge is the larder; the gate is the one door you guard; the passport names each agent; the keyring is which key each agent holds; the locksmith reads your own locks; the livery is why you name every hand; the surety is why the master's name is on the bond; the purse is why you fund it like an employee; the foundation is why you own the ground the house stands on; the registry is why you take the papers the market now issues; the dismissal is why a servant you cannot put out of the house before supper is not governed — and <strong>the armory is why the sharpest shield the realm has forged is now rationed to the sworn, while the loss that actually lands still comes through a key you lent and never changed: so you change the locks you lent (short-lived, least-privilege, watched), you get on the roll of the rationed armoury or pay a vetted hand who is, and you assume the blade is already loose and never trust a single smith with your whole defence.</strong> A house that admires a weapon it may not draw, and has never re-cut the keys it lent its tradesmen, has confused the realm's safety with its own.</p>
+<p><strong>The question it forces:</strong> <em>The realm has forged a shield we may not be allowed to draw, and an attacker just walked into houses like ours using keys honest suppliers held on their behalf. So: can we list every third-party integration that holds a standing key into our identity tenant, say when each was last rotated, and prove we would see it if one of them started reading our mailboxes? And have we decided — not drifted into — whether we reach the frontier cyber-defence tier ourselves, buy it from someone who holds it, or knowingly go without?</em></p>
+</div>
+</section>
+
+<section id="clevel">
+<h2>3 · C-Level Engagement — Questions by Sector</h2>
+<div class="sector"><div class="t">🌐 Cross-sector (any boardroom)</div><ul>
+  <li><strong>An attacker just breached a hundred houses with borrowed keys, not a broken wall — have we changed the locks we lent?</strong> Microsoft's Storm-3429 disclosure describes stolen <strong>Ivanti service-principal credentials</strong> used to reach <strong>Microsoft 365 / Entra ID</strong> tenants with <strong>no zero-day</strong> (as reported). <strong>Can we produce, this week, an inventory of every third-party application and integration with standing access to our identity tenant, the date each credential was last rotated, and whether any still uses a long-lived secret rather than a short-lived or certificate-based one?</strong></li>
+  <li><strong>The sharpest cyber-defence weapon is now rationed — are we on the roll, or outside the gate?</strong> Google's <strong>Gemini Titanium</strong> (16 Dec) and OpenAI's <strong>GPT-6.2 Cyber</strong> are gated to <strong>vetted partners / approved organisations</strong> (as reported). <strong>Have we made a deliberate decision about how we access frontier cyber-defence capability — apply for a vetted tier, buy it from a provider who holds it, or knowingly go without — or have we simply assumed the best shield is already on our shelf?</strong></li>
+  <li><strong>Would we even see it?</strong> The campaign used a <strong>tireless AI to try borrowed keys in every lock and read mailboxes via the Graph API</strong> (as reported). <strong>Do we monitor for anomalous mailbox searches and abnormal third-party app activity against our identity provider, and could we detect a credential we handed a supplier being used to read our data from an unexpected place?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏦 Financial Services</div><ul>
+  <li>Your regulators are now asking this directly. The <strong>NY Department of Financial Services</strong> issued a <strong>Request for Information on consumer-facing agentic AI (3 Dec), 26 questions, responses due 16 February 2027</strong> — covering consumer authorisation, third-party vendor oversight and cybersecurity (as reported). <strong>Are we preparing a response that reflects a real inventory of agent and third-party credential risk — or will our answer reveal gaps a supervisor can read?</strong></li>
+  <li>A payments or servicing breach through a borrowed vendor key is a reportable event. <strong>Can we evidence least-privilege, short-lived credentials for every fintech, data-aggregator and ITSM integration that touches customer data, and prove we can revoke and rotate them without an outage?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🧬 Healthcare / Life Sciences</div><ul>
+  <li>Mailbox and record access through a trusted IT-service-management vendor is a direct patient-privacy exposure. <strong>For every outside platform that holds a standing credential into our clinical or identity systems, can we say what data it could reach if that credential were stolen, and how fast we would detect and cut it off?</strong></li>
+  <li>The gated cyber-defence models are offered to vetted partners. <strong>For our highest-risk clinical systems, have we assessed whether our security provider has access to frontier defensive tooling — or whether we are defending life-critical systems with yesterday's weapons while the best ones sit behind a gate?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏭 Manufacturing / Industrials</div><ul>
+  <li>You manage third-party access to OT and supplier systems as a supply-chain risk already. <strong>Do we treat the service accounts and integration credentials our MES, ITSM and vendor platforms hold with the same rigour as physical access — rotated, scoped, monitored — given an AI-assisted attacker just used exactly those to pivot into a hundred tenants?</strong></li>
+  <li>A dual-use frontier model that can find-and-patch can find-and-exploit. <strong>Are we red-teaming our connected plant and supplier interfaces as if an attacker already holds a model that can map every weakness automatically — because, this fortnight, that stopped being hypothetical?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🛒 Retail / Consumer</div><ul>
+  <li>Your estate is a web of third-party apps — payments, loyalty, marketing, support — each holding a key. <strong>Have we inventoried every one with standing access to customer data or our identity provider, rotated long-lived secrets, and confirmed we would see a borrowed credential being used from an unexpected place during peak trading?</strong></li>
+  <li>Consumer-facing agents are now a regulator's explicit concern (NY DFS RFI). <strong>If an agent or integration we deployed were compromised via a stolen credential, could we show customers and regulators a timed detection-and-revocation capability — or only an after-the-fact log?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏛️ Public Sector / Regulated</div><ul>
+  <li>Citizen data reached through a compromised IT-service vendor is a sovereignty and trust failure, not merely an IT one. <strong>Can we demonstrate that every third-party platform with a credential into our identity tenant is scoped, short-lived and monitored, independent of the supplier's own assurances — given a supplier's stolen credentials were the attack path this fortnight?</strong></li>
+  <li>Frontier cyber-defence capability is concentrating behind a few commercial vetting tiers (CSA note, 20 Dec; as reported). <strong>Is our ability to defend critical public systems now dependent on a handful of armories we neither own nor can inspect — and is that dependency a deliberate, governed choice or an accident of procurement?</strong></li>
+</ul></div>
+</section>
+
+<section id="tech">
+<h2>4 · Technical Deep-Dive — The Rationed Shield and the Borrowed Key</h2>
+<p>Read this fortnight as a single picture, because the two halves explain each other. On one side, the labs shipped the <strong>most capable defensive security models yet built</strong> — models that run the whole loop a human red-and-blue team runs, <strong>finding vulnerabilities, writing patches, and then adversarially attacking their own patches</strong> to see if the fix holds — and then, understanding that the same capability is <strong>offensive by symmetry</strong>, they <strong>gated them</strong>: issued to vetted partners, closed to approved organisations, deliberately kept off the open shelf. On the other side, the attack that actually breached enterprises this fortnight used <strong>none of that frontier capability</strong>. It used a <strong>stolen credential a trusted third party held</strong>, an <strong>AI tool to drive it at machine speed</strong>, and the <strong>Graph API</strong> to read what the credential could reach. <strong>The frontier of defence is being rationed upward; the frontier of loss is still identity and third-party trust at the bottom.</strong> A house that spends all its attention on the first and none on the second will admire a weapon it cannot draw while a borrowed key empties its counting-house.</p>
+<div class="card"><ul>
+  <li><strong>The shield — a dual-use frontier capability, gated by design.</strong> <strong>Google Gemini Titanium (16 Dec 2026): a dedicated frontier cyber-defence model built for end-to-end work — vulnerability discovery, patching, and AI red-teaming — reporting ~5× more verified findings than the nearest competitors on Google's own evaluations, and limited to vetted partners on a "Fairwind Beacon" tier, with no current plan to ship it as a mainstream Gemini model (Google; TechCrunch; Constellation Research; CSA; as reported). OpenAI GPT-6.2 Cyber: its "strongest model for finding exploits, patching associated bugs, and red-teaming the robustness of its own patches," restricted to approved organisations, claiming 82.7% arbitrary-code-execution against Chrome on ExploitBench PLUS vs 63.5% (Titanium) and 36.5% (Claude Mythos 5.2) on OpenAI's own figures; Anthropic shipped a cyber-focused model the same week (The Hacker News; as reported). A CSA research note (20 Dec) flags the concentration of frontier cyber capability behind a few vendors' vetting tiers (as reported).</strong> Three engineering facts follow. First, <em>the gate is a response to symmetry, not caution for its own sake</em>: a model that can automatically map and prove a wall's weaknesses is, turned around, a model that can automatically find and chain them — so "defensive" framing does not make the weights safe to hand out, and the vetting tier is the vendors' blast-radius control. Second, <em>benchmark head-to-heads here are directional at best</em>: the outlets reporting these figures disagree on the comparison sets and even on which model versions were tested, and each number is the <em>vendor's own</em> evaluation — treat the ranking as noisy and the capability class as real. Third, <em>gating moves the trust problem rather than solving it</em>: if your defence depends on a capability only a few vendors hold and you cannot inspect, you have taken on a concentration and supply-dependency risk in exchange for the capability — a real trade, but one to make on purpose.</li>
+  <li><strong>The breach — identity, third-party trust, and an AI that never tires.</strong> <strong>Microsoft's Storm-3429 disclosure (activity ~19–20 Dec 2026): attackers used stolen credentials from Ivanti's cloud ITSM service principals — application integrations registered in customers' Entra ID tenants — to authenticate as those trusted apps and call the Microsoft Graph API to search mailboxes; the automation used AI tooling (ARTEX); Ivanti suspended its cloud ITSM environments and urged immediate credential rotation, and states it does not believe a zero-day was involved (The Hacker News; SC World; Crypto Briefing; as reported).</strong> The mechanism is worth stating precisely, because it is the common shape of modern SaaS-to-SaaS compromise. A third-party service you trust registers an <strong>application / service principal</strong> in your identity tenant and is granted scopes — often broad, often with <strong>long-lived client secrets</strong>. Steal that secret and you are not an outsider at the wall; you are <strong>the trusted app</strong>, with the app's token and the app's permissions, moving laterally through the identity plane rather than the network. The AI's role is not magic — it is <strong>speed and tirelessness</strong>: trying credentials across tenants, enumerating what each can reach, and triaging stolen mail far faster than a human crew. The lesson is blunt: <strong>your perimeter is your identity tenant's third-party app registrations, and most estates have never inventoried them.</strong></li>
+  <li><strong>The answer — change the locks, choose how you reach the armoury, assume the sword is loose.</strong> <strong>Rotate every long-lived third-party credential into your identity tenant and move to short-lived or certificate-based authentication with least-privilege scopes; monitor the Graph/API for anomalous mailbox searches and abnormal app-principal behaviour; decide deliberately how you access frontier cyber-defence capability (apply for a vetted tier, buy from a provider who holds it, or knowingly go without); and red-team as if an adversary already holds an automated find-and-exploit model, while treating any single gated armoury as a concentration risk to be governed, not assumed.</strong> This is the seam the radar keeps returning to — <em>know what holds a key to your house, and be able to act when one turns in the night</em> — pointed now at the one surface most estates ignore: not the model on the shelf, but the credential a supplier holds on your behalf.</li>
+</ul></div>
+<p>The strategic core: <strong>the market has moved the best defensive weapon upward, behind a gate, while the attack that lands has stayed downward, in the identity keys you lent and forgot.</strong> It feels modern to debate which lab's cyber model tops which benchmark; it is unglamorous to inventory your Entra ID app registrations and rotate a decade of client secrets. But Storm-3429 is the whole board case in one line: <strong>the houses that were breached this fortnight were not out-gunned at the frontier — they were let in through a trusted supplier's key that no one had changed.</strong> The failure mode is exact: <strong>a house that admires the rationed frontier shield it cannot draw, leaves its third-party app credentials long-lived and un-inventoried, and watches its network perimeter but not its identity plane, will pass every "do you have endpoint protection?" audit — and discover, the morning a vendor's keys are stolen, that the attacker was inside as a trusted app, reading the mail, before any wall was ever touched.</strong></p>
+<div class="svgwrap">
+<svg viewBox="0 0 680 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The armory: the realm forged a frontier cyber-defence shield and rationed it, while the loss that actually lands still comes through a key you lent. The best weapon is behind a gate; the breach used your own keys. The rationed shield, 16 to 22 December as reported: Google Gemini Titanium, launched 16 December, a frontier cyber-defence model that finds, patches and red-teams its own fix, reporting about five times more verified findings than the nearest competitors on Google's own evaluations, issued only to vetted partners on a Fairwind Beacon tier with no mainstream plan; OpenAI GPT-6.2 Cyber, closed to approved organisations, claiming 82.7 percent arbitrary code execution against Chrome on ExploitBench PLUS on OpenAI's own figures; an Anthropic cyber model the same week; and a Cloud Security Alliance note warning that frontier cyber capability is concentrating behind a few vendors' vetting tiers. The thief already inside: Microsoft disclosed Storm-3429 around 19 to 20 December, which used stolen Ivanti service-principal credentials to reach Microsoft 365 and Entra ID tenants and search mailboxes via the Graph API, automated with AI tooling called ARTEX at machine speed, with no zero-day — it used keys, not a crack in the wall; Ivanti suspended its cloud ITSM and urged credential rotation. The move: change the locks you lent by rotating and shortening every third-party credential into your identity tenant with least-privilege scopes and certificate-based rather than long-lived secrets; watch the Graph for anomalous mailbox searches and abnormal app-principal behaviour; decide deliberately how you reach frontier cyber-defence, whether a vetted tier, buying it, or going without; red-team as if the offensive model is already loose and do not trust one armory; and the regulatory rail is the New York DFS request for information on consumer agentic AI, with responses due 16 February 2027." style="max-width:660px;width:100%;height:auto">
+  <!-- title -->
+  <text x="340" y="20" font-size="13.5" font-weight="700" fill="#e8edf3" text-anchor="middle" font-family="sans-serif">THE ARMORY — the realm forged a frontier shield and RATIONED it</text>
+  <text x="340" y="38" font-size="11" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">The best weapon is behind a gate. The breach used your own KEYS, not your walls.</text>
+
+  <!-- shield (left) -->
+  <rect x="34" y="54" width="300" height="196" rx="9" fill="#161b22" stroke="#34306a"/>
+  <text x="52" y="76" font-size="11.5" font-weight="700" fill="#b9b2f5" font-family="sans-serif">THE RATIONED SHIELD (16–22 Dec)</text>
+  <text x="52" y="97" font-size="10" fill="#e8edf3" font-family="sans-serif">Gemini Titanium (16 Dec): frontier cyber</text>
+  <text x="62" y="111" font-size="10" fill="#e8edf3" font-family="sans-serif">DEFENCE — find · patch · red-team its fix</text>
+  <text x="62" y="125" font-size="10" fill="#cfc9f7" font-family="sans-serif">~5× more verified findings (Google eval)</text>
+  <text x="52" y="143" font-size="10" fill="#e8edf3" font-family="sans-serif">GPT-6.2 Cyber: closed to approved orgs</text>
+  <text x="62" y="157" font-size="10" fill="#cfc9f7" font-family="sans-serif">82.7% ACE vs Chrome (vendor eval)</text>
+  <text x="52" y="175" font-size="10" fill="#e8edf3" font-family="sans-serif">Anthropic cyber model, same week</text>
+  <text x="52" y="199" font-size="10.5" fill="#b9b2f5" font-family="sans-serif" font-style="italic">→ GATED: vetted partners only</text>
+  <text x="52" y="219" font-size="9.5" fill="#c3ccd8" font-family="sans-serif">(CSA: capability CONCENTRATING</text>
+  <text x="62" y="233" font-size="9.5" fill="#c3ccd8" font-family="sans-serif">behind a few vendors' gates)</text>
+
+  <!-- vs -->
+  <text x="340" y="155" font-size="12" font-weight="700" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">vs</text>
+
+  <!-- thief (right) -->
+  <rect x="346" y="54" width="300" height="196" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="364" y="76" font-size="11.5" font-weight="700" fill="#e58fb0" font-family="sans-serif">THE THIEF ALREADY INSIDE</text>
+  <text x="364" y="97" font-size="10" fill="#f0b8ce" font-family="sans-serif">Storm-3429 (~19–20 Dec, Microsoft)</text>
+  <text x="364" y="115" font-size="10" fill="#f0b8ce" font-family="sans-serif">· stolen IVANTI service-principal creds</text>
+  <text x="374" y="129" font-size="10" fill="#f0b8ce" font-family="sans-serif">→ Microsoft 365 / Entra ID tenants</text>
+  <text x="364" y="147" font-size="10" fill="#f0b8ce" font-family="sans-serif">· Graph API → mailbox searches</text>
+  <text x="364" y="165" font-size="10" fill="#f0b8ce" font-family="sans-serif">· AI tooling (ARTEX), machine speed</text>
+  <text x="364" y="183" font-size="10.5" fill="#f6d1df" font-family="sans-serif" font-style="italic">· NO ZERO-DAY — it used KEYS,</text>
+  <text x="374" y="197" font-size="10.5" fill="#f6d1df" font-family="sans-serif" font-style="italic">not a crack in the wall</text>
+  <text x="364" y="221" font-size="9.5" fill="#c3ccd8" font-family="sans-serif">Ivanti suspended cloud ITSM,</text>
+  <text x="374" y="235" font-size="9.5" fill="#c3ccd8" font-family="sans-serif">urged credential rotation</text>
+
+  <!-- arrows down -->
+  <line x1="184" y1="250" x2="184" y2="278" stroke="#b9b2f5" stroke-width="2"/>
+  <polygon points="178,278 184,290 190,278" fill="#b9b2f5"/>
+  <text x="184" y="268" font-size="9" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">the best shield is rationed</text>
+  <line x1="496" y1="250" x2="496" y2="278" stroke="#e58fb0" stroke-width="2"/>
+  <polygon points="490,278 496,290 502,278" fill="#e58fb0"/>
+  <text x="496" y="268" font-size="9" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">the breach is identity</text>
+
+  <!-- the move -->
+  <rect x="34" y="300" width="612" height="236" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="52" y="324" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">THE MOVE — change the locks you lent · get on the roll · assume the sword is loose</text>
+  <text x="52" y="348" font-size="10.5" fill="#a5e5cd" font-family="sans-serif">· rotate / shorten every third-party credential into your identity tenant;</text>
+  <text x="62" y="363" font-size="10.5" fill="#a5e5cd" font-family="sans-serif">least-privilege scopes; certificate-based, not long-lived secrets</text>
+  <text x="52" y="384" font-size="10.5" fill="#a5e5cd" font-family="sans-serif">· watch the Graph: anomalous mailbox searches, abnormal app-principal behaviour</text>
+  <text x="52" y="405" font-size="10.5" fill="#a5e5cd" font-family="sans-serif">· decide how you reach frontier cyber-defence (vetted tier / buy / go without)</text>
+  <text x="52" y="426" font-size="10.5" fill="#a5e5cd" font-family="sans-serif">· red-team as if the offensive model is already loose; don't trust ONE armoury</text>
+  <text x="52" y="452" font-size="10.5" fill="#e8edf3" font-family="sans-serif" font-style="italic">the dull work beats the frontier benchmark: the loss came through a key you lent.</text>
+  <text x="52" y="476" font-size="10" fill="#cfe6f5" font-family="sans-serif">the rail: NY DFS RFI on consumer agentic AI — responses due 16 Feb 2027</text>
+  <text x="52" y="500" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">lock · watch · armoury — re-cut the lent keys, watch who turns them,</text>
+  <text x="62" y="515" font-size="10" fill="#c3ccd8" font-family="sans-serif" font-style="italic">and choose on purpose how you reach the weapon you may not be allowed to draw</text>
+</svg>
+<div class="legend">
+  <span><i class="dot" style="background:#b9b2f5"></i>The rationed shield (gated frontier cyber models)</span>
+  <span><i class="dot" style="background:#a5416a"></i>The thief already inside (borrowed-key breach)</span>
+  <span><i class="dot" style="background:#5dcaa5"></i>The move — lock · watch · armoury</span>
+</div>
+</div>
+
+<h3>The rationed shield vs the borrowed key</h3>
+<table>
+<tr><th>The rationed shield (the frontier)</th><th>The borrowed key (the loss)</th></tr>
+<tr><td>Frontier cyber-defence models: find → patch → red-team the fix</td><td>Stolen third-party credential: authenticate as a trusted app</td></tr>
+<tr><td>Gated to vetted partners / approved orgs (Fairwind Beacon; closed)</td><td>Needs no access, no vetting — only a secret you lent and forgot</td></tr>
+<tr><td>Capability concentrating behind a few vendors (CSA, as reported)</td><td>Attack surface sprawling across every app registration you own</td></tr>
+<tr><td>Benchmarks are vendor-run and directional at best</td><td>Breach is concrete: Graph API, mailbox searches, no zero-day</td></tr>
+<tr><td>The question: how do we <em>reach</em> it (apply / buy / go without)?</td><td>The question: when did we last <em>rotate</em> and <em>scope</em> it?</td></tr>
+<tr><td>A weapon you may not be allowed to draw</td><td>A door you already handed the key to</td></tr>
+</table>
+
+<h3>Why "the armory" is the discipline that matters now</h3>
+<div class="card">
+<p>A frontier defensive model is a genuine advance, and the vendors are probably right to gate it — a model that proves a wall's weaknesses is a model that can breach one, and handing that out freely would arm every thief in the port. <strong>But the gating has a consequence boards must own: the sharpest defensive capability is no longer a thing most houses can buy and put on the shelf.</strong> You reach it by being admitted, or you buy protection from someone admitted, or you go without — and that is a strategic choice, not a procurement detail. Meanwhile the attack that actually lands has not moved upward with the shield; it has stayed exactly where it always was — <strong>in the identity plane, in the long-lived credentials third parties hold on your behalf</strong>. Storm-3429 broke nothing clever. It used a stolen vendor key and an AI that never sleeps. The honest reading is not to chase frontier benchmarks but to <strong>do the dull thing first — change the locks you lent, and watch who turns them — and then decide, deliberately, how you reach the rationed armoury.</strong></p>
+</div>
+
+<h3>How it lands on legacy estates</h3>
+<div class="card">
+<p>Same seam this radar keeps returning to — <strong>know what holds a key to your house, and be able to act when one turns in the night</strong> — now at its sharpest. On a legacy estate the instinct is to buy the newest tool and bolt it to the network perimeter, while the actual exposure sits in a sprawl of <strong>over-permissioned third-party app registrations and decade-old client secrets</strong> in the identity tenant — the exact surface Storm-3429 walked through. The retrofit is <strong>lock, watch, armoury. Lock:</strong> inventory every outside integration with standing access, rotate and shorten its credentials, cut its scopes to least privilege, and prefer certificate-based or short-lived authentication over long-lived secrets. <strong>Watch:</strong> instrument the identity plane — alert on anomalous mailbox searches, token use from new locations, and abnormal app-principal behaviour — because a compromised trusted app looks like the trusted app until you watch it. <strong>Armoury:</strong> decide how you reach frontier cyber-defence capability (vetted tier, managed provider, or a conscious decision to forgo it), and never let a single gated vendor become your whole defence. And keep the refrain: the keyring is which key each agent holds; the locksmith reads your own locks; the surety is why your name is on the bond; the registry is why you take the issued papers; the dismissal is why you must be able to put a bad servant out — and <em>the armory is why the sharpest shield is rationed to the sworn while the loss still comes through a key you lent and never changed.</em></p>
+</div>
+
+<h3>Watch list this fortnight</h3>
+<div class="card"><ul>
+  <li><strong>The shield, forged and rationed.</strong> <strong>Gemini Titanium (16 Dec): frontier cyber-defence — find/patch/red-team; ~5× more findings (Google's evals); vetted "Fairwind Beacon" partners only, no mainstream plan. GPT-6.2 Cyber: closed to approved orgs; 82.7% ACE vs Chrome on ExploitBench PLUS (OpenAI's figures). Anthropic cyber model same week (The Hacker News; as reported).</strong> Benchmarks are vendor-run and directional; the capability class and the gate are the real news.</li>
+  <li><strong>The breach, borrowed-key not broken-wall.</strong> <strong>Microsoft Storm-3429 (~19–20 Dec): stolen Ivanti ITSM service-principal credentials → M365 / Entra ID tenants → Graph API mailbox searches; AI tooling (ARTEX); Ivanti suspended cloud ITSM and urged credential rotation; no zero-day (The Hacker News; SC World; as reported).</strong> The perimeter that failed was the identity tenant's third-party app registrations.</li>
+  <li><strong>The concentration worry.</strong> <strong>CSA research note (20 Dec): frontier cyber capability is concentrating behind a handful of vendors' vetting tiers (as reported).</strong> Gating is prudent and creates a supply-dependency risk at once — govern the dependency, don't assume it.</li>
+  <li><strong>The regulator, arriving on cue.</strong> <strong>NY DFS Request for Information on consumer-facing agentic AI (3 Dec): 26 questions on authorisation, third-party vendor oversight and cybersecurity; voluntary responses due 16 February 2027; Acting Superintendent Kaitlin Asrow (as reported).</strong> The supervisory question is now the same as the engineering one: who holds a key, and who stands behind it.</li>
+  <li><strong>The rails still hold.</strong> <strong>EU AI Act: GPAI enforcement live since 2 Aug 2026; fines up to €35M or 7% of global turnover; the deployer duty of human oversight stays with you. MCP remains the connection layer; Gartner projects 40% of enterprise apps embed task-specific agents by year-end 2026 (as reported).</strong> The duty to know and control who can act in your name does not transfer to the vendor who was breached.</li>
+  <li><strong>The adoption backdrop.</strong> <strong>McKinsey State of AI 2026: ~6% are "AI high performers"; 44% report scaling AI across the enterprise; only 37% report any positive EBIT impact. Gartner 2026: 22% have successfully scaled AI across multiple business units. Deloitte: 74% plan to deploy agentic AI within two years (as reported).</strong> Capability is racing ahead of both returns and controls — the armory fortnight is that gap, in security form.</li>
+</ul></div>
+</section>
+
+<section id="quotes">
+<h2>5 · Quotes That Catch the Eye</h2>
+<blockquote style="border-color:var(--coral)"><div class="q">[Our] strongest model for finding exploits, patching associated bugs, and red-teaming the robustness of its own patches.</div><div class="a">— OpenAI, on GPT-6.2 Cyber (restricted to approved organisations; via The Hacker News, as reported)</div></blockquote>
+<blockquote style="border-color:var(--blue)"><div class="q">Google describes Gemini Titanium as a frontier cyber-defence model built for end-to-end work — from vulnerability discovery to patching to AI red-teaming — and limited to vetted partners.</div><div class="a">— reported characterisation of Google's Gemini Titanium launch (16 December 2026; TechCrunch; Constellation Research; as reported)</div></blockquote>
+<blockquote style="border-color:var(--amber)"><div class="q">[The responses will inform] whether supervisory expectations or future policy measures are warranted.</div><div class="a">— NY Department of Financial Services, on its Request for Information on consumer-facing agentic AI (responses due 16 February 2027; as reported)</div></blockquote>
+<blockquote><div class="q">"The realm forged a shield that finds every flaw in a wall, mends it, and tests its own mend — and then, wisely, rationed it to the sworn. But the thief who emptied the counting-house this fortnight broke no wall. He walked in with a key you lent your tradesman and never changed. Admire the weapon you cannot draw if you like; first re-cut the keys you gave away."</div><div class="a">— the radar, on the rationed shield and the borrowed key</div></blockquote>
+</section>
+
+<section id="numbers">
+<h2>6 · Numbers to Quote in a Meeting</h2>
+<table>
+<tr><th>Metric</th><th>Value</th><th>Source</th></tr>
+<tr><td>A frontier cyber-defence model, gated</td><td><span class="v">Google Gemini Titanium (16 Dec 2026): find → patch → red-team; ~5× more verified findings than nearest competitors on Google's own evals; issued only to vetted "Fairwind Beacon" partners, no mainstream plan</span></td><td>Google; TechCrunch; Constellation Research; CSA, as reported</td></tr>
+<tr><td>Offensive-by-symmetry benchmark</td><td><span class="v">OpenAI GPT-6.2 Cyber (closed to approved orgs): 82.7% arbitrary-code-execution against Chrome on ExploitBench PLUS, vs 63.5% (Titanium) and 36.5% (Claude Mythos 5.2) — OpenAI's own figures; Anthropic shipped a cyber model the same week</span></td><td>The Hacker News, as reported (vendor-run, directional)</td></tr>
+<tr><td>The breach that actually landed</td><td><span class="v">Microsoft Storm-3429 (~19–20 Dec 2026): stolen Ivanti ITSM service-principal credentials → Microsoft 365 / Entra ID tenants → Graph API mailbox searches; AI tooling (ARTEX); Ivanti suspended cloud ITSM, urged rotation; no zero-day</span></td><td>The Hacker News; SC World; Crypto Briefing, as reported</td></tr>
+<tr><td>Capability concentration</td><td><span class="v">CSA research note (20 Dec 2026): frontier cyber capability is concentrating behind a handful of vendors' vetting tiers</span></td><td>Cloud Security Alliance, as reported</td></tr>
+<tr><td>The regulator's deadline</td><td><span class="v">NY DFS Request for Information on consumer-facing agentic AI (3 Dec 2026): 26 questions on authorisation, third-party oversight and cybersecurity; voluntary responses due 16 February 2027</span></td><td>NY Department of Financial Services, as reported</td></tr>
+<tr><td>The adoption backdrop</td><td><span class="v">McKinsey State of AI 2026: ~6% "AI high performers", 44% scaling across the enterprise, only 37% reporting positive EBIT impact. Gartner 2026: 22% successfully scaling AI across multiple business units. Deloitte: 74% plan agentic AI within two years</span></td><td>McKinsey; Gartner; Deloitte (via TechTarget), as reported</td></tr>
+<tr><td>The rail behind the key</td><td><span class="v">EU AI Act: GPAI enforcement live since 2 Aug 2026; fines up to €35M or 7% of global turnover; deployer duty of human oversight stays with the deployer. Gartner: 40% of enterprise apps embed task-specific agents by year-end 2026</span></td><td>European Commission; Gartner, as reported</td></tr>
+</table>
+</section>
+
+<section id="sowhat">
+<h2>7 · So What — Three Moves for the Next 30 Days</h2>
+<div class="card so"><ol class="moves">
+  <li><strong>Change the locks you lent — inventory, rotate, and scope every third-party credential into your identity tenant.</strong> Storm-3429 broke no wall; it used stolen vendor credentials (Ivanti service principals) to act as a trusted app inside Microsoft 365 / Entra ID (as reported). <strong>This month, produce a complete inventory of every external application and integration with standing access to your identity provider; rotate long-lived client secrets, move to certificate-based or short-lived credentials, and cut every scope to least privilege.</strong> Report one number to the board: the share of third-party integrations still authenticating with a long-lived secret, today — and the date each was last rotated.</li>
+  <li><strong>Watch the identity plane — instrument for a borrowed key turning in the night.</strong> A compromised trusted app looks exactly like the trusted app until you are watching it. <strong>This month, stand up monitoring and alerting for anomalous mailbox searches via Graph, token use from unexpected locations, and abnormal app-principal behaviour; run a tabletop on "a supplier's credential into our tenant is stolen" and measure how fast you would detect, revoke and rotate.</strong> Report the measured time-to-detect-and-cut-off, and whether a stolen vendor credential would have tripped any alarm you own.</li>
+  <li><strong>Decide — deliberately — how you reach the rationed armoury, and red-team as if the sword is already loose.</strong> The frontier cyber-defence models (Gemini Titanium, GPT-6.2 Cyber) are gated to vetted partners / approved organisations, and the capability is concentrating behind a few vendors (CSA, as reported); the offensive symmetry is not hypothetical — an AI-assisted campaign just landed. <strong>This month, make an explicit choice about frontier cyber-defence access (apply for a vetted tier, contract a provider who holds it, or consciously forgo it), and red-team your identity and third-party surfaces as if an adversary already holds an automated find-and-exploit model.</strong> Report one answer: can we name who defends us at the frontier, and would our defence survive the failure of any single gated vendor? <strong>The keyring is which key each agent holds; the locksmith reads your own locks; the surety is why your name is on the bond; the registry is why you take the issued papers; the dismissal is why you must be able to put a bad servant out — and the armory is why the sharpest shield is now rationed to the sworn while the loss still comes through a key you lent and never changed: so change the locks you lent, watch who turns them, and decide on purpose how you reach the weapon you may not be allowed to draw.</strong></li>
+</ol></div>
+</section>
+
+<footer>
+<p><strong>Sources:</strong> The shield — Google Gemini Titanium (16 Dec 2026): a frontier cyber-defence model (vulnerability discovery, patching, AI red-teaming), reported ~5× more verified findings than nearest competitors on Google's own evals, issued only to vetted "Fairwind Beacon" partners with no current mainstream plan (Google; TechCrunch; Constellation Research; CSA) · OpenAI GPT-6.2 Cyber: "strongest model for finding exploits, patching associated bugs, and red-teaming the robustness of its own patches," closed to approved organisations, 82.7% arbitrary-code-execution vs Chrome on ExploitBench PLUS vs 63.5% (Titanium) and 36.5% (Claude Mythos 5.2) on OpenAI's own figures; Anthropic shipped a cyber model the same week (The Hacker News) · The concentration worry — CSA research note (20 Dec 2026): frontier cyber capability concentrating behind a few vendors' vetting tiers · The breach — Microsoft Storm-3429 (~19–20 Dec 2026): stolen Ivanti ITSM service-principal credentials → Microsoft 365 / Entra ID tenants → Graph API mailbox searches; AI tooling (ARTEX); Ivanti suspended cloud ITSM, urged immediate credential rotation, and states no zero-day (The Hacker News; SC World; Crypto Briefing) · The regulator — NY DFS Request for Information on consumer-facing agentic AI (3 Dec 2026): 26 questions; voluntary responses due 16 Feb 2027; Acting Superintendent Kaitlin Asrow · The adoption backdrop — McKinsey State of AI 2026 (~6% "AI high performers", 44% scaling, only 37% positive EBIT impact); Gartner 2026 (22% scaling across multiple business units); Deloitte (74% plan agentic AI within two years), via TechTarget · The rails — EU AI Act (GPAI enforcement live since 2 Aug 2026; fines up to €35M or 7% of global turnover; deployer duty of human oversight), Gartner (40% of enterprise apps embed task-specific agents by 2026). The "armory" framing — that the market has rationed the sharpest cyber-defence weapon to the vetted while the loss that lands still comes through a key you lent and never changed, so you change the locks you lent, decide how you reach the rationed armoury, and assume the offensive sword is loose — is the radar's own reading. Figures and model details are relayed from vendor and analyst announcements and secondary coverage by named outlets via web search and marked "as reported"; vendor-run benchmark head-to-heads are directional only, and direct fetches of several source pages were blocked by the compile environment's network egress proxy (thehackernews.com, blog.google, constellationr.com and developers.openai.com did not resolve), so model names, benchmark numbers, tier names and campaign details should be re-verified against the primaries before republishing. Full links in <a href="sources.md">sources.md</a>.</p>
+<p>AI Tech Radar · generated 24 December 2026 · <a href="../index.html">← all editions</a> · <a href="../ask/index.html">Ask the Radar</a> · <a href="../ledger/index.html">Prediction Ledger</a> · <a href="../feed.xml">RSS feed</a></p>
+</footer>
+</div>
+
+<div id="tts" class="tts" hidden>
+  <button id="tts-toggle" class="tts-btn" aria-label="Play / pause">▶</button>
+  <button id="tts-stop" class="tts-btn" aria-label="Stop">■</button>
+  <div class="tts-info"><span class="s" id="tts-status">Listen</span><span class="n" id="tts-now"></span></div>
+  <label class="tts-rate">speed
+    <select id="tts-rate">
+      <option value="0.9">0.9×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.15">1.15×</option>
+      <option value="1.3">1.3×</option>
+      <option value="1.5">1.5×</option>
+    </select>
+  </label>
+</div>
+
+<script>
+(function(){
+  var synth = window.speechSynthesis;
+  var launch = document.getElementById('tts-launch');
+  var bar = document.getElementById('tts');
+  if(!synth || typeof SpeechSynthesisUtterance === 'undefined'){
+    if(launch){ launch.textContent = '🔇 Read-aloud not supported here'; launch.disabled = true; }
+    return;
+  }
+  var toggle = document.getElementById('tts-toggle');
+  var stopBtn = document.getElementById('tts-stop');
+  var rateSel = document.getElementById('tts-rate');
+  var statusEl = document.getElementById('tts-status');
+  var nowEl = document.getElementById('tts-now');
+
+  var queue = [], idx = 0, playing = false, paused = false, keepAlive = null, voice = null;
+
+  function pickVoice(){
+    var vs = synth.getVoices() || [];
+    voice = vs.find(function(v){return /en[-_]US/i.test(v.lang) && /samantha|female|google us english/i.test(v.name);})
+         || vs.find(function(v){return /^en/i.test(v.lang);}) || vs[0] || null;
+  }
+  pickVoice();
+  if(typeof synth.onvoiceschanged !== 'undefined'){ synth.onvoiceschanged = pickVoice; }
+
+  function clean(t){
+    return t.replace(/\s+/g,' ').replace(/[·•]/g,', ').replace(/[—–]/g,', ')
+            .replace(/→/g,' to ').replace(/×/g,' times').replace(/&/g,' and ').trim();
+  }
+  function pushItem(el, text){
+    if(text.length > 220){
+      (text.match(/[^.!?]+[.!?]*/g) || [text]).forEach(function(p){ var s=p.trim(); if(s) queue.push({el:el,text:s}); });
+    } else { queue.push({el:el, text:text}); }
+  }
+  function build(){
+    queue = [];
+    var sel = 'header.top h1, header.top .lede, section > h2, section h3, .card p, .card li, .num > div:nth-child(2), .sector .t, .sector li, blockquote .q, section table';
+    document.querySelectorAll(sel).forEach(function(node){
+      if(node.closest('#tts')) return;
+      if(node.tagName === 'TABLE'){
+        node.querySelectorAll('tr').forEach(function(tr,i){
+          if(i===0) return;
+          var cells = Array.prototype.map.call(tr.children, function(td){return td.textContent.trim();});
+          var t = clean(cells.join(', ')); if(t) pushItem(tr, t);
+        });
+      } else { var t = clean(node.textContent); if(t) pushItem(node, t); }
+    });
+  }
+  function highlight(el){
+    var prev = document.querySelector('.tts-reading'); if(prev) prev.classList.remove('tts-reading');
+    if(el){ el.classList.add('tts-reading');
+      var r = el.getBoundingClientRect();
+      if(r.top < 70 || r.bottom > window.innerHeight - 90){ el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }
+  }
+  function speakCurrent(){
+    if(idx >= queue.length){ stop(); return; }
+    var item = queue[idx];
+    highlight(item.el);
+    nowEl.textContent = item.text.length > 70 ? item.text.slice(0,67)+'…' : item.text;
+    var u = new SpeechSynthesisUtterance(item.text);
+    if(voice) u.voice = voice;
+    u.rate = parseFloat(rateSel.value) || 1;
+    u.onend = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    u.onerror = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    synth.speak(u);
+  }
+  function armKeepAlive(){ if(keepAlive) clearInterval(keepAlive); keepAlive = setInterval(function(){ if(playing && !paused){ synth.resume(); } }, 9000); }
+  function start(){
+    if(!queue.length) build();
+    synth.cancel(); idx = 0; playing = true; paused = false;
+    bar.hidden = false; toggle.textContent = '⏸'; statusEl.textContent = 'Playing';
+    armKeepAlive(); speakCurrent();
+  }
+  function pause(){ paused = true; synth.pause(); toggle.textContent = '▶'; statusEl.textContent = 'Paused'; }
+  function resume(){ paused = false; synth.resume(); toggle.textContent = '⏸'; statusEl.textContent = 'Playing'; }
+  function stop(){ playing = false; paused = false; synth.cancel(); toggle.textContent = '▶'; statusEl.textContent = 'Listen'; nowEl.textContent = ''; highlight(null); idx = 0; if(keepAlive){ clearInterval(keepAlive); keepAlive = null; } }
+
+  launch.addEventListener('click', start);
+  toggle.addEventListener('click', function(){
+    if(paused){ resume(); } else if(playing){ pause(); } else { start(); }
+  });
+  stopBtn.addEventListener('click', stop);
+  window.addEventListener('beforeunload', function(){ synth.cancel(); });
+})();
+</script>
+<script>/*themejs*/(function(){var b=document.getElementById("theme-toggle");if(!b)return;function ic(){b.textContent=document.documentElement.getAttribute("data-theme")==="light"?"☀️":"🌙";}ic();b.addEventListener("click",function(){var light=document.documentElement.getAttribute("data-theme")==="light";if(light){document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("radar-theme","dark");}catch(e){}}else{document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("radar-theme","light");}catch(e){}}ic();});})();</script>
+<!-- analytics: GoatCounter (privacy-friendly, hosted) -->
+<script data-goatcounter="https://ai-radar.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
