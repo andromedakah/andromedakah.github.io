@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/*theme*/(function(){try{var t=localStorage.getItem("radar-theme");if(t==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tech Radar — 28 December 2026</title>
+<meta name="description" content="Daily AI tech radar: executive summary, C-level allegory, cross-sector questions, and a technical deep-dive on 'the wake' — the record of how you use a tool. On 21 December 2026 micro1, a broker that sells training data to frontier labs, agreed to buy the open-source coding agent OpenHands for more than $100M, explicitly to harvest its users' agent-interaction data; approved users are offered $100 to share their interactions for training. It follows GitHub's April 2026 switch to training on Copilot Free/Pro/Pro+ interactions by default, as the model (AWS Ergo) and the agent (multi-model Gemini) go free. The model is free; the scarce asset is the trajectory. Read the papers, classify your trajectories as IP, keep the crown-jewel wake in your own harbour. Quotes and sourced numbers.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2a3240;
+    --ink:#e8edf3; --muted:#9aa7b6; --soft:#c3ccd8;
+    --accent:#7f77dd; --teal:#1d9e75; --coral:#d85a30; --amber:#ef9f27; --blue:#378add;
+    --radius:14px; --max:860px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#0b0f15,#0d1117);color:var(--ink);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  a{color:#9d96f0;text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header.top{padding:38px 0 22px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--accent);font-weight:600}
+  .subhead{font-size:17px;line-height:1.4;color:var(--soft);font-weight:600;margin:.15em 0 .45em}
+  h1{font-size:34px;line-height:1.15;margin:.35em 0 .15em}
+  .meta{color:var(--muted);font-size:14px}
+  .lede{color:var(--soft);font-size:17px;border-left:3px solid var(--accent);padding-left:16px;margin:22px 0 0;font-style:italic}
+  section{margin:42px 0;scroll-margin-top:20px}
+  h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 18px}
+  h3{font-size:20px;margin:26px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:16px 0}
+  .num{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .num:last-child{border-bottom:0}
+  .num .b{flex:0 0 30px;height:30px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:14px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:var(--panel2)}
+  .allegory{background:linear-gradient(180deg,#1a1530,#161b22);border:1px solid #34306a}
+  .allegory h3{color:#b9b2f5}
+  .sector{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .sector .t{font-weight:600;color:var(--hi);margin-bottom:6px}
+  .sector ul{margin:6px 0 0;padding-left:18px;color:var(--soft)}
+  .sector li{margin:6px 0}
+  blockquote{margin:16px 0;padding:16px 20px;background:var(--panel);border-left:3px solid var(--teal);border-radius:0 10px 10px 0}
+  blockquote .q{font-size:18px;color:var(--hi);font-style:italic}
+  blockquote .a{color:var(--muted);font-size:14px;margin-top:8px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+  td .v{color:var(--hi);font-weight:700}
+  .svgwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center;overflow-x:auto}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  nav.toc{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    z-index:5;font-size:13px}
+  nav.toc .wrap{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px}
+  nav.toc a{color:var(--muted)} nav.toc a:hover{color:var(--hi);text-decoration:none}
+  .lang-switch{margin-left:auto;color:var(--muted)}
+  .lang-switch strong{color:var(--hi);font-weight:600}
+  .lang-switch a{color:#9d96f0}
+  .moves li{margin:10px 0}
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 50px;color:var(--muted);font-size:13px}
+  .so{background:linear-gradient(180deg,#11251c,#161b22);border:1px solid #1d6e56}
+  /* Read-aloud player */
+  .tts-launch{margin-top:20px;background:#7f77dd;color:var(--hi);border:0;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:600;cursor:pointer}
+  .tts-launch:hover{background:#6f66d6}
+  .tts-launch:disabled{background:#3a3f48;color:#9aa7b6;cursor:not-allowed}
+  .tts{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;display:flex;align-items:center;gap:12px;
+    background:#161b22;border:1px solid #34306a;border-radius:999px;padding:8px 14px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+  .tts-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#221f3d;color:#cfc9f7;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .tts-btn:hover{border-color:var(--accent);color:var(--hi)}
+  .tts-info{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .tts-info .s{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .tts-info .n{font-size:12px;color:#cfc9f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+  .tts-rate{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .tts-rate select{background:#221f3d;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:12px}
+  .tts-reading{background:rgba(127,119,221,.16);border-radius:6px;box-shadow:0 0 0 6px rgba(127,119,221,.08);transition:background .2s}
+  @media(max-width:560px){.tts-info .n{max-width:110px}}
+  .tts[hidden]{display:none}
+  /*mob*/@media(max-width:640px){.wrap{padding:0 16px}h1{font-size:27px}.lede{font-size:15.5px}h3{font-size:18px}.svgwrap{padding:12px 8px}.svgwrap svg{min-width:560px}table{font-size:13px}th,td{padding:8px 8px}nav.toc .wrap{gap:12px}}
+
+/*theme*/
+:root{--hi:#fff;color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#ffffff;--panel:#f4f6fa;--panel2:#eaeef4;--line:#dce2ea;
+  --ink:#1b2431;--muted:#586472;--soft:#39454f;--hi:#0b1220;
+  --accent:#5b52c9;--teal:#0f7a54;--coral:#b8461f;--amber:#8a6100;--blue:#2b6fb0;
+  color-scheme:light;
+}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#ffffff,#eef2f7)}
+:root[data-theme="light"] a{color:#5b52c9}
+:root[data-theme="light"] nav.toc{background:rgba(255,255,255,.86);border-bottom-color:var(--line)}
+:root[data-theme="light"] .tag{color:var(--soft)}
+:root[data-theme="light"] .links a{color:var(--soft)}
+:root[data-theme="light"] .links a.primary,:root[data-theme="light"] .wrapbtn{background:#e7f5ee;color:#0d5c3f;border-color:#c2e4d3}
+:root[data-theme="light"] .item::after{color:#5b52c9}
+:root[data-theme="light"] .item:first-child{border-color:#cfc9ef}
+:root[data-theme="light"] .allegory{background:linear-gradient(180deg,#efeafc,#f5f7fa);border-color:#dcd5f2}
+:root[data-theme="light"] .allegory h3{color:#5b52c9}
+:root[data-theme="light"] .so,:root[data-theme="light"] .look{background:linear-gradient(180deg,#e7f5ee,#f5f7fa);border-color:#c6e6d6}
+:root[data-theme="light"] .svgwrap,:root[data-theme="light"] .chart{background:#0d1117;border-color:#2a3240}
+:root[data-theme="light"] .svgwrap .legend,:root[data-theme="light"] .chart .legend{color:#9aa7b6}
+.theme-toggle{position:fixed;bottom:16px;right:16px;z-index:60;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 14px rgba(0,0,0,.28)}
+.theme-toggle:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark theme" title="Light / dark">🌙</button>
+
+<nav class="toc"><div class="wrap">
+  <a href="#summary">Executive</a>
+  <a href="#allegory">Allegory</a>
+  <a href="#clevel">C-Level Q&amp;A</a>
+  <a href="#tech">Technical</a>
+  <a href="#quotes">Quotes</a>
+  <a href="#numbers">Numbers</a>
+  <a href="#sowhat">So What</a>
+  <span class="lang-switch">🌐 <strong>EN</strong> · <a href="index.fr.html">FR</a></span>
+</div></nav>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">🛰️ AI Tech Radar · The hull is the gift — the wake is the price</div>
+  <h1>The Wake</h1>
+  <div class="subhead">The market is handing you the model and the agent for free — and this week a data broker paid more than $100M for a coding agent to harvest its users' interactions. When the tool is free, the price is often the record of how you use it: the trajectory, the step-by-step trace of how your people reason on your hardest problems. Read the papers before you take the boat.</div>
+  <div class="meta">Monday, 28 December 2026 · Cross-sector edition · Audience: C-level + Engineering</div>
+  <p class="lede">For a year the radar has told you to keep what is yours — own the larder, own the ground, own the keyring, and take the cheap model the market now gives away. This week the market answered with a question of its own: <em>and what about the record of how you used it?</em> On 21 December <strong>micro1</strong>, a broker that sells training data and ready-made environments to the frontier labs, agreed to buy <strong>OpenHands</strong>, the open-source coding-agent platform, for <strong>more than $100 million</strong> — a mostly-stock deal reported to value micro1 at about <strong>$8 billion</strong> — and said plainly what it was buying: not the tool, but the <strong>real-world agent-interaction data of the people who use it</strong>. Approved users are offered <strong>$100 in credits in exchange for sharing their agent interactions for model training</strong> (BusinessWire; The Next Web; Dataconomy; as reported). It does not stand alone: since <strong>24 April 2026</strong> GitHub has trained on <strong>Copilot Free/Pro/Pro+</strong> interaction data by default unless the user opts out (GitLab, as reported), and on <strong>9 December</strong> Google's multi-model Gemini agent shipped with a console built to watch <strong>each agent's data access</strong>. The model is nearly free now; the agent is nearly free; the one scarce thing left is <strong>the record of how your people solve real problems with them</strong>. A ship leaves a wake. This week a buyer paid nine figures for the wake, not the ship. <strong>A tool you got for free may be charging you in the one asset the price tag never mentions: the trace of how you work.</strong></p>
+  <button id="tts-launch" class="tts-launch">🔊 Listen to this brief</button>
+</header>
+
+<section id="summary">
+<h2>1 · Executive Summary <span class="pill">90-second read</span></h2>
+<div class="card">
+<p>A year of this radar has been one instruction in many costumes: <strong>keep what is yours.</strong> Own the larder (your data), own the ground (your compute), own the keyring (your identities), and — as the December editions said — take the cheap, open, issued infrastructure the market now hands you for free. This week the market answered with the question those editions did not close: <strong>you took the free tool; who kept the record of how you used it?</strong></p>
+<p><strong>The event — a data broker pays nine figures for a coding agent, and says it is buying the users' data.</strong> On <strong>21 December 2026</strong>, <strong>micro1</strong> — a company whose business is selling <strong>training data and agent environments to frontier AI labs</strong>, and which was already one of OpenHands' largest customers — agreed to acquire the open-source coding-agent platform <strong>OpenHands for more than $100 million</strong>, a mostly-stock deal reported to value micro1 at about <strong>$8 billion</strong>. OpenHands' co-founders join (Graham Neubig as VP of Research; Robert Brennan to fold OpenHands into micro1's <strong>Cortex</strong> product), with roughly <strong>25 other employees</strong>. The stated rationale is not the software but the <strong>real-world agent-interaction data</strong> of the people who run it, and approved users are offered <strong>$100 in credits in exchange for sharing their agent interactions for model training</strong> (BusinessWire; The Next Web; Dataconomy; VCPost; SiliconANGLE; as reported). The core product, micro1 says, will not change for existing users — which is exactly the point: <strong>the value being bought is not the tool you see, it is the exhaust you don't.</strong></p>
+<p><strong>The pattern — this is not one deal; it is the business model becoming explicit.</strong> Since <strong>24 April 2026</strong>, GitHub has, by default, used the interaction data of <strong>Copilot Free, Pro and Pro+</strong> users — inputs, outputs, code snippets and surrounding context — <strong>to train models unless the user opts out</strong>; Business and Enterprise tiers are excluded (GitLab, as reported). Reviewers add the quiet caveat that <em>"not used for training" is not the same as "not retained."</em> Meanwhile the layers above the data are commoditizing fast: <strong>AWS shipped Ergo (1 December)</strong>, an open-weight frontier model you can download for free, and <strong>Google's Gemini enterprise agent went multi-model on 9 December</strong> — route a task to Gemini, Claude or (preview) OpenAI across 200-plus models, with a new admin console built expressly to track <strong>each agent's data access</strong>, model and spend (Google says it will not train on corporate data) (as reported). When the model is free and the agent is free, the margin moves to the one input that is scarce, proprietary and renewable only by <em>doing the work</em>: <strong>the trajectories — the step-by-step record of how your people reason, debug and decide.</strong></p>
+<p><strong>The stakes — your competitive edge may be leaving in the exhaust, to train the model you'll later rent back.</strong> The trace of how your best engineers fix your own systems, how your analysts reason over your own data, how your service teams resolve your own hardest cases, is not a by-product — it <em>is</em> the know-how, written down move by move. Harvested at the scale of a thousand firms, those traces become the training set for a frontier model that any competitor can then rent. The move is unglamorous and cheap beside the loss: <strong>read the papers on every tool (what does it retain, what does it train on, at which tier); treat your trajectories as an asset, not as logs; and keep your crown-jewel wake on infrastructure you govern — paying in coin, not in charts, where the edge actually lives.</strong></p>
+</div>
+<div class="num"><div class="b">1</div><div><strong>The event — the buyer wants the wake, not the ship.</strong> <strong>micro1 (a training-data/environments broker for frontier labs, reportedly ~$8B in this mostly-stock deal) agreed on 21 Dec 2026 to buy the open-source coding agent OpenHands for &gt;$100M, explicitly to gather its users' real-world agent-interaction data; approved users are offered $100 in credits to share their agent interactions for model training (BusinessWire; The Next Web; Dataconomy; as reported).</strong> The tool is the bait; the trajectories are the catch.</div></div>
+<div class="num"><div class="b">2</div><div><strong>The pattern — the exhaust is the product.</strong> <strong>GitHub Copilot has, since 24 Apr 2026, trained on Free/Pro/Pro+ interaction data by default unless the user opts out (Business/Enterprise excluded) (GitLab, as reported). The model (AWS Ergo, 1 Dec) and the agent (Google Gemini multi-model, 9 Dec) are commoditizing; value migrates to the data.</strong> "Not trained on" is not "not retained."</div></div>
+<div class="num"><div class="b">3</div><div><strong>The answer — govern the wake.</strong> Read every tool's data terms and tier; classify your agent trajectories as intellectual property; default to no-training/minimal-retention paths; and keep the high-value wake on compute and models you control. What leaves with the work is now a board-level question, not a procurement footnote.</div></div>
+<div class="card"><strong>Bottom line:</strong> the radar spent December telling you the market would hand you the model, the agent and the governance for free — and it has. <strong>The Wake is the catch in the gift.</strong> A tool offered for nothing is rarely charitable; increasingly the price is the record of how you used it — the wake your work leaves behind — because that record, aggregated, is the scarce fuel of the next model. A data broker just paid more than $100 million for a coding agent and told you it was buying the users. The estates that keep their edge will do three cheap, dull things: <strong>read the papers on every tool</strong> (retention and training terms, by tier, before adoption, not after), <strong>treat their trajectories as an asset</strong> (the step-by-step record of how their people work is IP, not debris), and <strong>keep the valuable wake in their own harbour</strong> (crown-jewel workflows on models and compute they govern, paid for in money and not in data). A house that takes every free tool and never asks what the tool takes back has not saved money; it has been quietly exporting the one thing competitors cannot buy — the record of how it actually works.</div>
+</section>
+
+<section id="allegory">
+<h2>2 · Allegory of the Day</h2>
+<div class="card allegory">
+<h3>🖋️ "The Wake"</h3>
+<p><em>Topic: On 21 December 2026 micro1 — a company that sells training data and agent environments to the frontier AI labs — agreed to buy the open-source coding agent OpenHands for more than $100 million, saying plainly it was acquiring not the tool but the real-world agent-interaction data of its users, and offering approved users $100 in credits to share their agent interactions for model training (as reported). It follows GitHub's April 2026 switch to training on Copilot Free/Pro/Pro+ interaction data by default, and lands as the model (AWS Ergo) and the agent (Google's multi-model Gemini) commoditize. The lesson: when the tool is free, the price is often the record of how you use it. The wake allegory is the radar's own illustration.</em></p>
+<p>There was a harbour company that one season began to give away boats. Fine boats — trim, fast, free to any captain who would take one — and the quay filled with grateful crews who had spent years saving for hulls half as good. "At last," said the captains, "the thing itself is free; now we need only fish." And they put to sea in their gift-boats and fished as they always had, and thought the harbour company generous to the point of folly.</p>
+<p>The harbour company was not a fool, and it was not generous. It did not want the fish. What it fitted to the stern of every free boat — so small the captains never noticed it — was a little scribe that copied, perfectly and tirelessly, the <strong>wake</strong>: not the catch, but the <em>course</em>. Every heading the captain chose, every shoal he swung wide of, every current he rode for free speed, every secret ground his father had shown him and his father before that — all of it, written down, haul after haul, season after season, and carried quietly back to the company's own loft.</p>
+<p>For a long while it seemed to cost the captains nothing. One boat's wake, after all, is just one boat's wandering — a line on the water that closes over and is gone. And so each captain reasoned, <em>my little track is worth nothing; the boat is worth a fortune; I have made a wonderful bargain.</em> He was right about his own single track and wrong about everything else. For in the company's loft a thousand wakes were being laid one over another, and where a single track was noise, ten thousand tracks together were a <strong>chart</strong> — the finest chart of those waters ever drawn, showing every ground and every current that every good captain in the fleet had ever found. The company had not bought any one captain's knowledge. It had bought the <em>overlay</em> of all of them, which no captain had ever possessed and no captain had meant to give.</p>
+<p>And then the harbour company did the thing that made the whole scheme plain. It took the master chart its scribes had drawn from the fleet's own wakes, and it <strong>sold it</strong> — or rather, it trained a pilot on it, a pilot who had never fished a day but who knew the grounds better than any living captain because he had been taught from all of them at once — and it offered that pilot back to the fleet, for a fee. So the captains now paid, in good coin, to rent the distilled knowledge of the very waters <em>they</em> had charted, for free, off the sterns of the boats they had been so glad to take. The boat had indeed been a gift. The <strong>wake had been the price</strong>, and they had paid it without once being asked.</p>
+<p>One old captain, slower than the rest, finally saw it, and he did not make the mistake of refusing the free boats — they were good boats, and a captain who insists on building every hull by hand in an age of gift-boats will starve honourably while his rivals sail. He made a different set of choices. <strong>First, he read the papers before he took the boat.</strong> Some of the company's boats, he learned, carried the scribe and some did not; the plain free boats copied your wake, but there was a tier — you paid a little, or you signed a particular clause — where the stern ran clean and your course was yours. He stopped taking the cheapest boat without asking what it carried, and for his ordinary fishing, where his course was no secret, he took the free boat gladly and let the scribe scribble; a wake worth nothing is no loss to give. <strong>Second, he decided which of his wakes were worth guarding.</strong> Not all of them. Only the courses to the grounds his family had found and no one else knew — the handful of headings that were the whole difference between his house and the next. Those, he resolved, no scribe would ever copy: he fished them in a boat whose stern he had inspected himself, whose wake ran back only to his own loft. <strong>And third, he kept one boat that was wholly his</strong> — plainer, a little slower, built or bought outright on terms he set — so that whatever the harbour company did with its gift-fleet and its master chart, there was always water he could fish without writing his course into another man's book.</p>
+<p>So the wise houses learned the thing the grateful crews had missed. The age of free boats is real, and you should take the boats; building your own hull when fine ones are given away is pride, not prudence. But a gift-boat is a question wearing the costume of an answer, and the question is always the same: <strong>what does it copy off my stern?</strong> A tool that costs nothing is rarely charitable at that price; more often the fee has simply moved from the hull you can see to the wake you cannot — and your wake, the exact record of how your people find their way through your own hard water, is the one asset a rival cannot buy and you did not mean to sell. Read the papers. Guard the wakes that are worth guarding. Keep one boat whose stern runs clean. And never again mistake a free hull for a free voyage.</p>
+<p><strong>The moral, stated plainly:</strong> the model is a rented stove; your knowledge is the larder; the gate is the one door you guard; the passport names each agent; the census counts them; the inspector asks you to produce the roll; the keyring is which key each agent holds; the locksmith reads your own locks; the tide table is the quay any ship can dock at; the provenance is the papers that trace the work; the errand bounds what a clever servant can reach; the bell rings the moment your own servant slips; the locusts are why you be whole before the swarm; the looking-glass is why you measure by an honest outside light; the livery is why you name every hand; the steward is why you keep one governed office; the surety is why the master's name is on the bond; the second wage is why you ask whose bread each advising servant eats; the two harvests is why you send it to reap and weigh what it brings in; the purse is why you fund it like an employee; the foundation is why you own the ground; the registry is why you take the papers the market issues; the dismissal is why you can tear up the papers you issued — and <strong>the wake is why a tool you took for free is never free of the record it keeps of you: so you read the papers before you take the boat, you guard the wakes that carry your edge, and you keep one boat whose stern runs clean, because the hull was the gift and the wake was the price.</strong> A house that takes every free boat and never asks what the scribe at the stern is copying has not saved the cost of the hull; it has quietly paid it, in the only coin that cannot be re-earned — the record of how it alone knows to fish.</p>
+<p><strong>The question it forces:</strong> <em>We have taken the free model, the free agent, the issued identity, gladly — and we were right to. But for the tools our best people use on our hardest, most proprietary work, do we know what each one copies off our stern — what it retains, what it trains on, and at which tier that changes? Can we name which of our agent trajectories carry our actual edge, and say honestly whether those are running on a boat whose wake goes only to our own loft — or have we been so pleased with the free hull that we never once asked what it was writing down about how we fish?</em></p>
+</div>
+</section>
+
+<section id="clevel">
+<h2>3 · C-Level Engagement — Questions by Sector</h2>
+<div class="sector"><div class="t">🌐 Cross-sector (any boardroom)</div><ul>
+  <li><strong>When our people use a "free" or cheap AI tool, what does it copy off our stern?</strong> A data broker just paid <strong>more than $100M</strong> for a coding agent to gather its users' interaction data, and GitHub trains on Copilot Free/Pro/Pro+ interactions <strong>by default</strong> unless you opt out (as reported). <strong>For our top five most-used AI tools, can we state — from the terms, not the sales deck — what each one retains, what it trains on, and whether a paid or enterprise tier changes that? And have we actually selected the no-training path where our work is sensitive?</strong></li>
+  <li><strong>Do we treat our agent trajectories as an asset or as debris?</strong> The step-by-step record of how our people solve our hardest problems is our know-how, written down. <strong>Have we classified agent logs and trajectories as intellectual property — decided what may leave the building, and instrumented where it goes — or are they flowing out, un-inventoried, in the exhaust of tools we adopted for being free?</strong></li>
+  <li><strong>Where does our crown-jewel wake run?</strong> The model (AWS Ergo) and the agent (multi-model Gemini) are now cheap or free; the scarce asset is the record of how we work. <strong>For the handful of workflows that are genuinely our competitive edge, are they running on models and compute we govern — paying in money, not in data — or on a free tier whose wake runs back to someone else's loft?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏦 Financial Services</div><ul>
+  <li>Your proprietary logic — pricing, underwriting, fraud models, trading strategy — is exactly the kind of "secret ground" a trajectory encodes move by move. <strong>Can we prove that no agent touching that logic runs on a consumer tier that trains on interactions, and that our contracts carry explicit no-training and minimal-retention terms, with evidence an examiner would accept?</strong></li>
+  <li>Model and data lineage are already regulated for you. <strong>Do we know whether any third-party AI tool could expose us to the reverse of our usual worry — not bad data coming in, but our own proprietary interaction data going out to train a vendor's model that competitors can rent?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🧬 Healthcare / Life Sciences</div><ul>
+  <li>Agent interactions over clinical, genomic or trial data are both IP and regulated personal data. <strong>Can we guarantee that protected data and the reasoning traces around it are not being retained or used for training by any tool in the workflow — and does our BAA/DPA language actually say so, tier by tier, in writing?</strong></li>
+  <li>Research advantage lives in method. <strong>If our scientists' agent trajectories — how they design assays, reason over results, debug pipelines — leak into a vendor's training set, have we exported the method that is the whole point of the lab, and do we have a path that keeps that wake in-house?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏭 Manufacturing / Industrials</div><ul>
+  <li>Your process knowledge — the settings, sequences and fixes that make your line run — is decades of hard-won wake. <strong>Are the agents on our engineering and operations work running where their trajectories are retained or trained on, and have we decided which process know-how must never leave on a tool we adopted for being cheap?</strong></li>
+  <li>You scrutinise every input to the line. <strong>Do we apply the same discipline to the data flowing <em>out</em> of our AI tools — a bill of materials for what each agent copies off our stern — or is that the one supply chain we never mapped?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🛒 Retail / Consumer</div><ul>
+  <li>Your merchandising, pricing and demand logic is your edge, and an agent that helps build it records exactly how. <strong>Are the tools our commercial teams use on proprietary strategy on a tier that trains on their interactions — and would we be comfortable if that reasoning trained a model our competitors then rent?</strong></li>
+  <li>Consumer data compounds the exposure. <strong>When an agent touches customer data, do we know whether the interaction (not just the data) is retained or used for training, and have we chosen tools and tiers accordingly?</strong></li>
+</ul></div>
+<div class="sector"><div class="t">🏛️ Public Sector / Regulated</div><ul>
+  <li>Citizen data and the reasoning around it are a public trust, and the duty does not transfer to the free tool's maker. <strong>Can we demonstrate that no public-service agent runs on a path that trains on or retains our interaction data without a lawful basis, and that sovereignty covers not just where the data sits but where the <em>wake</em> of our work flows?</strong></li>
+  <li>Under the EU AI Act and GDPR your obligations around training data and transparency are rising, not falling. <strong>Have we confirmed, in writing and by tier, that the AI tools in public workflows do not quietly make our citizens' and our caseworkers' interactions into someone else's training set?</strong></li>
+</ul></div>
+</section>
+
+<section id="tech">
+<h2>4 · Technical Deep-Dive — The Wake: Why the Exhaust Became the Product</h2>
+<p>Read the stack once more, now from the seat of the executive who has spent December being handed gifts — a free frontier model (Ergo), a free multi-model agent (Gemini), issued identities, shipped containment — and who should, this week, turn the gift over and read the back of it. The model is a rented stove; the knowledge is the larder; the keyring is which key each agent holds; the registry is the papers the market issues; the dismissal is whether you can tear them up. <strong>The wake is the one hiding underneath all of them: not the tool, not the model, not even the data you deliberately feed it, but the <em>record of how your people use it</em> — the trajectory, step by step, of real reasoning on real problems.</strong> The point is blunt and the evidence is a week old: <strong>a company whose entire business is selling training data to frontier labs just paid more than $100 million for a coding agent and told the market it was buying the users' interactions. When the model and the agent are free, the trajectory is the product — and it may be yours.</strong></p>
+<div class="card"><ul>
+  <li><strong>The event — a broker buys the agent to harvest the wake.</strong> <strong>micro1 — which sells training data and ready-made agent environments to frontier AI labs, and was already one of OpenHands' largest customers — agreed on 21 December 2026 to acquire the open-source coding-agent platform OpenHands for more than $100 million (mostly stock; micro1 reportedly valued ~$8 billion), bringing in co-founders Graham Neubig (VP of Research) and Robert Brennan (to integrate OpenHands into micro1's Cortex) and ~25 employees. The stated goal is real-world agent-interaction data from OpenHands users; approved users are offered $100 in credits in exchange for sharing their agent interactions for model training, and micro1 says the core product will not change (BusinessWire; The Next Web; Dataconomy; VCPost; SiliconANGLE; as reported).</strong> Three engineering facts follow. First, <em>a trajectory is richer than the code it produces</em>: an agent interaction captures the <em>process</em> — the failed attempts, the tool calls, the reasoning, the correction — which is precisely the supervised signal frontier labs are short of, and precisely what your people's expertise looks like when written down. Second, <em>the harvest is near-invisible at the point of use</em>: "the core product will not change for existing users" is the whole design — the wake is copied off the stern, not out of the catch. Third, <em>value is in the overlay, not the single track</em>: no one user's trajectory is the prize; the aggregate of thousands is a dataset no single firm could assemble, which is why a broker, not a competitor, is the buyer.</li>
+  <li><strong>The pattern — the exhaust is the business model, now stated out loud.</strong> <strong>Since 24 April 2026, GitHub has used Copilot Free/Pro/Pro+ interaction data — inputs, outputs, code snippets, surrounding context — to train models by default unless the user opts out; Business and Enterprise tiers are excluded (GitLab, as reported), with the standing caveat that "not used for training" ≠ "not retained." Above the data, the commoditization is explicit: AWS Ergo (1 Dec) is a free, downloadable open-weight frontier model; Google's Gemini enterprise agent (9 Dec) went multi-model across 200-plus models with an admin console built to track each agent's data access, model and spend (Google says it will not train on corporate data) (as reported).</strong> Two realities follow. <strong>First, the margin has moved down the stack to the data.</strong> When weights are free and the orchestration layer is a swappable commodity, the durable, defensible input is the proprietary trajectory — which is why the acquirers are the ones who sell data, and why the enterprise tiers that <em>exclude</em> training are a paid feature, not a courtesy. <strong>Second, the console is the tell.</strong> Google's admin plane tracks "data access" per agent for a reason: the question enterprises now need answered is no longer <em>which model answered</em> but <em>what left with the answer</em> — and the vendors know it.</li>
+  <li><strong>The answer — read the papers, classify the wake, keep the crown jewels in your own harbour.</strong> <strong>Build a data-use inventory of your AI tool estate: for each tool and tier, what is retained, what is trained on, and what the no-training/minimal-retention path is (it usually exists — Copilot Business/Enterprise, Gemini's no-corporate-training stance, enterprise contracts). Classify agent trajectories as intellectual property and decide, by workflow, what may leave the building. For the workflows that carry your actual edge, run them on models and compute you govern — an open-weight model on your own infrastructure (Ergo and its peers make this cheap) whose wake runs only to your own loft — and pay in coin, not in charts.</strong> This is the same seam the radar keeps returning to — <em>keep what is yours</em> — turned to the one asset the free-tool era is quietly extracting: not the data you know you hold, but the record of how you use everything else.</li>
+</ul></div>
+<p>The strategic core: <strong>the free-tool era does not abolish the price; it moves it from the hull you can see to the wake you cannot.</strong> It feels modern and thrifty to take every free model and agent; it is unglamorous to insist on reading each tool's retention and training terms, to inventory what leaves with the work, and to keep your crown-jewel workflows on infrastructure whose exhaust runs back to you. But the week's lesson is a single transaction: a data broker paid nine figures for a coding agent and said it was buying the users. The failure mode is exact: <strong>a house that adopts every free and cheap AI tool for the saving, never reads the back of the gift, lets its best people's trajectories flow out un-inventoried on consumer tiers, and keeps nothing on infrastructure it governs will show a beautiful tooling budget — and discover, when a rival rents a model that reasons suspiciously like its own engineers, that it was the training set all along.</strong></p>
+<div class="svgwrap">
+<svg viewBox="0 0 680 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The wake: the model is free and the agent is free, so the scarce asset is the record of how you use them. A gift-boat copies your course off the stern. The event this week, from micro1's agreement to acquire OpenHands on 21 December as reported: micro1, which sells training data and agent environments to frontier labs and is reportedly valued about 8 billion dollars, bought the open coding agent OpenHands for more than 100 million dollars, with the stated goal of the users' real-world agent-interaction data; approved users are offered 100 dollars in credits to share their interactions for model training, and the core product will not change, which is the design. The tool is the bait; the trajectory is the catch. Why the exhaust is now the product: the model is free, for example AWS Ergo on 1 December; the agent is a free commodity, for example multi-model Gemini on 9 December; a trajectory is how your people reason, the scarce signal; Copilot trains on Free and Pro interactions by default unless you opt out; and not trained on is not the same as not kept. What governing the wake looks like: read the papers per tool and tier for what is retained and trained on; classify trajectories as intellectual property and decide what may leave; default to no-training tiers such as Copilot Business or Enterprise and enterprise contracts; and keep crown jewels on compute you govern so the wake runs to your own loft. The price moved, it did not vanish: one user's trajectory is noise, ten thousand overlaid are the master chart; the broker buys the overlay no single firm could assemble; your edge is how your people fish your own hard water, so don't export it; take the free boats, read the stern, and guard the wakes that carry the edge." style="max-width:660px;width:100%;height:auto">
+  <!-- title -->
+  <text x="340" y="20" font-size="13.5" font-weight="700" fill="#e8edf3" text-anchor="middle" font-family="sans-serif">THE WAKE — the model is free, the agent is free</text>
+  <text x="340" y="38" font-size="11" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">The scarce asset is the RECORD OF HOW YOU USE THEM. A gift-boat copies your course off the stern.</text>
+
+  <!-- the event -->
+  <rect x="34" y="54" width="612" height="104" rx="9" fill="#161b22" stroke="#34306a"/>
+  <text x="52" y="76" font-size="11.5" font-weight="700" fill="#b9b2f5" font-family="sans-serif">THE EVENT THIS WEEK — micro1 → OpenHands (21 Dec · as reported)</text>
+  <text x="52" y="97" font-size="11" fill="#cfc9f7" font-family="sans-serif">micro1 (sells TRAINING DATA + agent environments to frontier labs; ~$8B) buys</text>
+  <text x="52" y="114" font-size="11" fill="#cfc9f7" font-family="sans-serif">the open coding agent OpenHands for &gt;$100M — stated goal: the USERS' data</text>
+  <text x="52" y="134" font-size="11" fill="#e8edf3" font-family="sans-serif">approved users offered $100 credits to SHARE interactions for training</text>
+  <text x="52" y="151" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">"core product will not change" — that is the design · the tool is the bait, the TRAJECTORY is the catch</text>
+
+  <!-- arrows down -->
+  <line x1="184" y1="158" x2="184" y2="186" stroke="#e58fb0" stroke-width="2"/>
+  <polygon points="178,186 184,198 190,186" fill="#e58fb0"/>
+  <line x1="496" y1="158" x2="496" y2="186" stroke="#5dcaa5" stroke-width="2"/>
+  <polygon points="490,186 496,198 502,186" fill="#5dcaa5"/>
+  <text x="184" y="176" font-size="9" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">why the exhaust is the product</text>
+  <text x="496" y="176" font-size="9" fill="#9aa7b6" text-anchor="middle" font-family="sans-serif">what governing the wake looks like</text>
+
+  <!-- why -->
+  <rect x="34" y="202" width="300" height="168" rx="9" fill="#2a1620" stroke="#a5416a"/>
+  <text x="52" y="224" font-size="11.5" font-weight="700" fill="#e58fb0" font-family="sans-serif">WHY THE EXHAUST IS THE PRODUCT</text>
+  <text x="52" y="245" font-size="10" fill="#f0b8ce" font-family="sans-serif">· model is free (AWS Ergo, 1 Dec)</text>
+  <text x="52" y="263" font-size="10" fill="#f0b8ce" font-family="sans-serif">· agent is a commodity (Gemini, 9 Dec)</text>
+  <text x="52" y="281" font-size="10" fill="#f0b8ce" font-family="sans-serif">· trajectory = how your people reason</text>
+  <text x="62" y="295" font-size="10" fill="#f0b8ce" font-family="sans-serif">= the scarce supervised signal</text>
+  <text x="52" y="313" font-size="10" fill="#f0b8ce" font-family="sans-serif">· Copilot trains on Free/Pro by default</text>
+  <text x="62" y="327" font-size="10" fill="#f0b8ce" font-family="sans-serif">unless you opt out</text>
+  <text x="52" y="352" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">"not trained on" ≠ "not kept"</text>
+
+  <!-- govern -->
+  <rect x="346" y="202" width="300" height="168" rx="9" fill="#12251c" stroke="#1d6e56"/>
+  <text x="364" y="224" font-size="11.5" font-weight="700" fill="#5dcaa5" font-family="sans-serif">GOVERNING THE WAKE</text>
+  <text x="364" y="245" font-size="10" fill="#a5e5cd" font-family="sans-serif">· READ THE PAPERS per tool / tier:</text>
+  <text x="374" y="259" font-size="10" fill="#a5e5cd" font-family="sans-serif">what's retained? trained on?</text>
+  <text x="364" y="277" font-size="10" fill="#a5e5cd" font-family="sans-serif">· CLASSIFY trajectories as IP;</text>
+  <text x="374" y="291" font-size="10" fill="#a5e5cd" font-family="sans-serif">decide what may leave</text>
+  <text x="364" y="309" font-size="10" fill="#a5e5cd" font-family="sans-serif">· DEFAULT to no-training tiers</text>
+  <text x="374" y="323" font-size="10" fill="#a5e5cd" font-family="sans-serif">(Copilot Biz/Ent; enterprise terms)</text>
+  <text x="364" y="341" font-size="10" fill="#a5e5cd" font-family="sans-serif">· CROWN JEWELS on compute YOU govern;</text>
+  <text x="374" y="355" font-size="10" fill="#a5e5cd" font-family="sans-serif">wake runs to your own loft</text>
+
+  <!-- arrow down -->
+  <line x1="340" y1="370" x2="340" y2="394" stroke="#9aa7b6" stroke-width="2"/>
+  <polygon points="334,394 340,406 346,394" fill="#9aa7b6"/>
+  <text x="356" y="388" font-size="9" fill="#9aa7b6" font-family="sans-serif">the hull is the gift ↓ keep one boat</text>
+
+  <!-- the price moved -->
+  <rect x="34" y="410" width="612" height="150" rx="9" fill="#1c1708" stroke="#8a6a1f"/>
+  <text x="52" y="432" font-size="11.5" font-weight="700" fill="#efc879" font-family="sans-serif">THE PRICE MOVED, IT DID NOT VANISH — free hull, metered wake</text>
+  <text x="52" y="454" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· one user's trajectory = noise · ten thousand overlaid = the master chart</text>
+  <text x="52" y="472" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· the broker buys the OVERLAY no single firm could assemble</text>
+  <text x="52" y="490" font-size="10.5" fill="#e8edf3" font-family="sans-serif">· your edge = how your people fish your own hard water — don't export it</text>
+  <text x="52" y="512" font-size="10" fill="#efc879" font-family="sans-serif" font-style="italic">the hull was the gift; the wake was the price — and the fleet drew the chart it now rents back</text>
+  <text x="52" y="536" font-size="10.5" fill="#5dcaa5" font-family="sans-serif">TAKE the free boats — but read the stern, and guard the wakes that carry the edge.</text>
+  <text x="52" y="553" font-size="9.5" fill="#c3ccd8" font-family="sans-serif" font-style="italic">papers · asset · harbour — read the terms, treat trajectories as IP, keep the crown-jewel wake at home</text>
+</svg>
+<div class="legend">
+  <span><i class="dot" style="background:#b9b2f5"></i>The event — the broker buys the wake</span>
+  <span><i class="dot" style="background:#a5416a"></i>Why the exhaust is the product</span>
+  <span><i class="dot" style="background:#5dcaa5"></i>What governing the wake looks like</span>
+  <span><i class="dot" style="background:#8a6a1f"></i>The price moved, it did not vanish</span>
+</div>
+</div>
+
+<h3>Why the exhaust is the product vs what governing the wake looks like</h3>
+<table>
+<tr><th>Why the exhaust became the product</th><th>What governing the wake looks like</th></tr>
+<tr><td>The model is free (AWS Ergo) and the agent is a swappable commodity (multi-model Gemini)</td><td>Read each tool's terms by tier: what is retained, what is trained on, where the clean path is</td></tr>
+<tr><td>A trajectory records <em>how</em> your people reason — the scarce supervised signal labs want</td><td>Classify agent trajectories as intellectual property; decide by workflow what may leave</td></tr>
+<tr><td>Copilot trains on Free/Pro/Pro+ interactions by default unless you opt out</td><td>Default to no-training / minimal-retention tiers (Copilot Business/Enterprise; enterprise contracts)</td></tr>
+<tr><td>"Not used for training" is not the same as "not retained"</td><td>Contract for both: no-training <em>and</em> minimal retention, in writing, with evidence</td></tr>
+<tr><td>One user's wake is noise; the overlay of thousands is a master chart a broker can sell</td><td>Keep crown-jewel workflows on models/compute you govern — wake runs to your own loft</td></tr>
+<tr><td>The harvest is invisible at the point of use ("core product won't change")</td><td>Inventory data flows out of tools, not just in — a bill of materials for the exhaust</td></tr>
+</table>
+
+<h3>Why "the wake" is the discipline that matters now</h3>
+<div class="card">
+<p>December handed the enterprise the model, the agent and the governance for free, and the radar said take them — correctly. <strong>This week showed the catch in the gift: when the visible thing is free, the fee has usually moved to the invisible one — the record of how you use it.</strong> The honest reading is not to refuse free tools (a house that hand-builds every hull in an age of gift-boats will lose to the ones that sail) but to finish the sentence the free offer starts: <em>free to use, priced in what it copies off your stern.</em> The remedy is cheap and dull — read the terms, inventory the exhaust, guard the high-value wake, keep one path whose stern runs clean — because tooling thrift that never reads the back of the gift will quietly export the one asset a competitor cannot buy.</p>
+</div>
+
+<h3>How it lands on legacy estates</h3>
+<div class="card">
+<p>Same seam this radar keeps returning to — <strong>keep what is yours</strong> — now pointed at the asset the free-tool era extracts most quietly. On a legacy estate the instinct, delighted by how cheap tooling has become, is to let a hundred free and consumer-tier tools bloom across the teams and count the saving — which is exactly how a firm's best trajectories end up, un-inventoried, in someone else's training set. The retrofit is <strong>papers, asset, harbour. Papers:</strong> for every AI tool in use, read and record the retention and training terms by tier, and move sensitive work onto the no-training path (it usually exists). <strong>Asset:</strong> classify agent logs and trajectories as IP, decide per workflow what may leave the building, and instrument the egress so you can see it. <strong>Harbour:</strong> for the workflows that are genuinely your edge, run them on an open-weight model on compute you govern — the gifts of December (Ergo and its peers) make an owned, clean-stern boat cheaper than ever — and pay for capability in money, not in data. And keep the whole refrain: the model is a rented stove; the larder is your data; the keyring is which key each agent holds; the foundation is why you own the ground; the registry is why you take the issued papers; the dismissal is why you can revoke them — and <em>the wake is why a tool you took for free is never free of the record it keeps of how you work.</em></p>
+</div>
+
+<h3>Watch list this week</h3>
+<div class="card"><ul>
+  <li><strong>The event — the broker buys the agent for the users' data.</strong> <strong>micro1 (training-data/environments broker; reportedly ~$8B) agreed on 21 Dec 2026 to buy OpenHands (open-source coding agent) for &gt;$100M, mostly stock, explicitly for real-world agent-interaction data; approved users offered $100 credits to share interactions for training; Neubig → VP Research; ~25 staff join (BusinessWire; The Next Web; Dataconomy; SiliconANGLE; as reported).</strong> The trajectory is the product.</li>
+  <li><strong>The pattern.</strong> <strong>GitHub Copilot trains on Free/Pro/Pro+ interaction data by default (since 24 Apr 2026) unless the user opts out; Business/Enterprise excluded (GitLab, as reported). "Not trained on" ≠ "not retained."</strong> The exhaust is the business model.</li>
+  <li><strong>The commoditization driving it.</strong> <strong>AWS Ergo (1 Dec): a free, downloadable open-weight frontier model. Google Gemini enterprise agent (9 Dec): multi-model across 200+ models, admin console tracking each agent's data access, model and spend; Google says it won't train on corporate data (as reported).</strong> Model and agent free; value moves to data.</li>
+  <li><strong>The caveat on the figures.</strong> <strong>The micro1/OpenHands terms (&gt;$100M, ~$8B valuation, $100 user credits) and the Copilot training-default dates are relayed from secondary coverage and vendor/firm statements; several primary pages did not resolve from this session's egress proxy.</strong> Treat the direction as solid and specific figures as directional; reconcile against primaries before republishing.</li>
+  <li><strong>The rails.</strong> <strong>EU AI Act: GPAI enforcement live since 2 Aug 2026; standalone high-risk (Annex III) deferred to 2 Dec 2027 (Digital Omnibus); Art. 50(2) content-marking in force since 2 Dec 2026; penalties up to €35M / 7% of global turnover. GDPR and the Act raise duties on training-data governance and transparency — including your exposure when your interaction data becomes someone else's training set (European Commission; artificialintelligenceact.eu, as reported).</strong> The duty to govern what leaves does not transfer to the free tool's maker.</li>
+  <li><strong>The market backdrop.</strong> <strong>Gartner: over 40% of agentic AI projects will be canceled by end of 2027 (as reported). McKinsey: ~88% of organisations use AI regularly, but only ~6% of "high performers" capture outsized EBIT from it (as reported).</strong> Most value still comes from what you keep, not what you adopt.</li>
+</ul></div>
+</section>
+
+<section id="quotes">
+<h2>5 · Quotes That Catch the Eye</h2>
+<blockquote style="border-color:var(--coral)"><div class="q">AI data firm micro1 agrees to buy OpenHands in a $100M-plus deal.</div><div class="a">— The Next Web, headline on micro1's acquisition of the open-source coding agent (21 December 2026, as reported)</div></blockquote>
+<blockquote style="border-color:var(--blue)"><div class="q">[Approved users receive] $100 in credits in exchange for sharing their agent interaction data with micro1 for model training.</div><div class="a">— reported terms of the micro1 / OpenHands deal (via secondary coverage, as reported)</div></blockquote>
+<blockquote style="border-color:var(--amber)"><div class="q">Interaction data from Copilot Free, Pro and Pro+ users — including inputs, outputs, code snippets and associated context — will be used to train AI models by default, unless users actively opt out.</div><div class="a">— GitLab, on GitHub's 24 April 2026 Copilot data-policy change (as reported)</div></blockquote>
+<blockquote><div class="q">"The harbour gave away the boats and kept the wakes. One captain's course is nothing; ten thousand, laid one over another, are the finest chart of those waters ever drawn — and they sold it back to the fleet that drew it. The hull was the gift. The wake was the price."</div><div class="a">— the radar, on the free tool and the record it keeps</div></blockquote>
+</section>
+
+<section id="numbers">
+<h2>6 · Numbers to Quote in a Meeting</h2>
+<table>
+<tr><th>Metric</th><th>Value</th><th>Source</th></tr>
+<tr><td>A broker buys the agent for the data</td><td><span class="v">micro1 (sells training data + agent environments to frontier labs) agreed on 21 Dec 2026 to acquire the open-source coding agent OpenHands for more than $100M — a mostly-stock deal reported to value micro1 at ~$8B — explicitly to gather users' real-world agent-interaction data</span></td><td>BusinessWire; The Next Web; Dataconomy; SiliconANGLE, as reported</td></tr>
+<tr><td>Users paid to share their trajectories</td><td><span class="v">Approved OpenHands users are offered $100 in credits in exchange for sharing their agent interaction data with micro1 for model training; ~25 employees and co-founders (Neubig → VP Research) join</span></td><td>The Next Web; VCPost, as reported</td></tr>
+<tr><td>The exhaust-as-product pattern</td><td><span class="v">GitHub Copilot Free/Pro/Pro+ interaction data (inputs, outputs, code snippets, context) used to train models by default since 24 Apr 2026 unless the user opts out; Business/Enterprise excluded</span></td><td>GitLab, as reported</td></tr>
+<tr><td>The model is now free</td><td><span class="v">AWS Ergo (1 Dec 2026): an open-weight frontier model with downloadable weights — the model layer commoditizing</span></td><td>VentureBeat; AWS, as reported</td></tr>
+<tr><td>The agent is now a commodity</td><td><span class="v">Google Gemini enterprise agent (9 Dec 2026): multi-model across 200+ models (Gemini, Claude, OpenAI preview); admin console tracks each agent's data access, model and spend; Google says it won't train on corporate data</span></td><td>Google; Seeking Alpha; aibase, as reported</td></tr>
+<tr><td>The rails on training data</td><td><span class="v">EU AI Act: GPAI enforcement live since 2 Aug 2026; standalone high-risk (Annex III) → 2 Dec 2027 (Digital Omnibus); Art. 50(2) content-marking in force since 2 Dec 2026; penalties up to €35M / 7% of global turnover</span></td><td>European Commission; artificialintelligenceact.eu, as reported</td></tr>
+<tr><td>The market backdrop</td><td><span class="v">Gartner: over 40% of agentic AI projects canceled by end of 2027; McKinsey: ~88% use AI regularly, ~6% "high performers" capture outsized EBIT</span></td><td>Gartner; McKinsey (as reported)</td></tr>
+</table>
+</section>
+
+<section id="sowhat">
+<h2>7 · So What — Three Moves for the Next 30 Days</h2>
+<div class="card so"><ol class="moves">
+  <li><strong>Read the papers on every tool before you count the saving.</strong> A free hull can carry a metered stern: GitHub trains on Copilot Free/Pro/Pro+ interactions by default (as reported), and a broker just paid nine figures for a coding agent to harvest its users. <strong>This month, build a one-page data-use inventory of your top AI tools: for each tool and tier, what is retained, what is trained on, and what the no-training / minimal-retention path is — then move sensitive work onto the clean path (it usually exists: Copilot Business/Enterprise, enterprise contracts, no-corporate-training stances).</strong> Report one number to the board: the share of your AI usage on a tier that trains on your interactions, today.</li>
+  <li><strong>Treat your agent trajectories as intellectual property, not debris.</strong> The step-by-step record of how your people reason, debug and decide is your know-how written down — the scarce signal the whole market is buying. <strong>This month, classify agent logs and trajectories by sensitivity, decide per workflow what may leave the building, and instrument the egress so you can see what flows out of each tool — a bill of materials for the exhaust, not just the intake.</strong> Report where your crown-jewel workflows' trajectories go today, and who could be training on them.</li>
+  <li><strong>Keep the valuable wake in your own harbour — pay in coin, not in charts.</strong> The gifts of December make an owned, clean-stern boat cheaper than ever: a free open-weight model (Ergo and its peers) on compute you govern. <strong>This month, stand up at least one capable path — an open-weight model on infrastructure you control — for the handful of workflows that are genuinely your competitive edge, so their wake runs only to your own loft, and migrate those workflows off consumer and training-on tiers.</strong> Report one answer: for our edge-defining work, does the record of how we do it leave the building — and have we proven it doesn't? <strong>The model is a rented stove; the larder is your data; the keyring is which key each agent holds; the foundation is why you own the ground; the registry is why you take the papers the market issues; the dismissal is why you can tear them up — and the wake is why a tool you took for free is never free of the record it keeps of how you work: so read the papers before you take the boat, guard the wakes that carry your edge, and keep one boat whose stern runs clean, because the hull is the gift and the wake is the price.</strong></li>
+</ol></div>
+</section>
+
+<footer>
+<p><strong>Sources:</strong> The anchor — micro1's agreement (21 Dec 2026, as reported) to acquire the open-source coding-agent platform OpenHands for more than $100M (mostly stock; micro1 reportedly valued ~$8B), to gather users' real-world agent-interaction data, with approved users offered $100 in credits to share their agent interactions for model training; co-founders Graham Neubig (→ VP Research) and Robert Brennan (→ integrate into micro1's Cortex) and ~25 employees join (BusinessWire; The Next Web; Dataconomy; VCPost; SiliconANGLE) · The pattern — GitHub Copilot Free/Pro/Pro+ interaction data used to train models by default since 24 Apr 2026 unless opted out, Business/Enterprise excluded, with "not trained on ≠ not retained" (GitLab) · The commoditization — AWS Ergo open-weight frontier model (1 Dec) and Google's multi-model Gemini enterprise agent (9 Dec), whose admin console tracks each agent's data access, model and spend (Google says it won't train on corporate data) · The rails — EU AI Act (GPAI enforcement live since 2 Aug 2026; standalone high-risk / Annex III → 2 Dec 2027 via the Digital Omnibus; Art. 50(2) content-marking in force since 2 Dec 2026; penalties up to €35M / 7%), plus GDPR/AI-Act duties on training-data governance and transparency · The market backdrop — Gartner (over 40% of agentic AI projects canceled by end of 2027) and McKinsey (~88% use AI; ~6% high performers capture outsized EBIT). The "wake" framing — that a free tool's true price is often the record of how you use it, so you read each tool's retention and training terms by tier, classify your trajectories as IP, and keep your crown-jewel workflows on infrastructure whose exhaust runs back to you — is expressly the radar's reading. Figures are relayed from vendor and press announcements and secondary coverage by the named outlets via web search and marked "as reported"; direct fetches of several source pages were blocked by the compile environment's network egress proxy (businesswire.com and several vendor blogs did not resolve), so figures — the micro1/OpenHands deal terms and the Copilot training-default dates — should be re-verified against the primaries before republishing. Full links in <a href="sources.md">sources.md</a>.</p>
+<p>AI Tech Radar · generated 28 December 2026 · <a href="../index.html">← all editions</a> · <a href="../ask/index.html">Ask the Radar</a> · <a href="../ledger/index.html">Prediction Ledger</a> · <a href="../feed.xml">RSS feed</a></p>
+</footer>
+</div>
+
+<div id="tts" class="tts" hidden>
+  <button id="tts-toggle" class="tts-btn" aria-label="Play / pause">▶</button>
+  <button id="tts-stop" class="tts-btn" aria-label="Stop">■</button>
+  <div class="tts-info"><span class="s" id="tts-status">Listen</span><span class="n" id="tts-now"></span></div>
+  <label class="tts-rate">speed
+    <select id="tts-rate">
+      <option value="0.9">0.9×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.15">1.15×</option>
+      <option value="1.3">1.3×</option>
+      <option value="1.5">1.5×</option>
+    </select>
+  </label>
+</div>
+
+<script>
+(function(){
+  var synth = window.speechSynthesis;
+  var launch = document.getElementById('tts-launch');
+  var bar = document.getElementById('tts');
+  if(!synth || typeof SpeechSynthesisUtterance === 'undefined'){
+    if(launch){ launch.textContent = '🔇 Read-aloud not supported here'; launch.disabled = true; }
+    return;
+  }
+  var toggle = document.getElementById('tts-toggle');
+  var stopBtn = document.getElementById('tts-stop');
+  var rateSel = document.getElementById('tts-rate');
+  var statusEl = document.getElementById('tts-status');
+  var nowEl = document.getElementById('tts-now');
+
+  var queue = [], idx = 0, playing = false, paused = false, keepAlive = null, voice = null;
+
+  function pickVoice(){
+    var vs = synth.getVoices() || [];
+    voice = vs.find(function(v){return /en[-_]US/i.test(v.lang) && /samantha|female|google us english/i.test(v.name);})
+         || vs.find(function(v){return /^en/i.test(v.lang);}) || vs[0] || null;
+  }
+  pickVoice();
+  if(typeof synth.onvoiceschanged !== 'undefined'){ synth.onvoiceschanged = pickVoice; }
+
+  function clean(t){
+    return t.replace(/\s+/g,' ').replace(/[·•]/g,', ').replace(/[—–]/g,', ')
+            .replace(/→/g,' to ').replace(/×/g,' times').replace(/&/g,' and ').trim();
+  }
+  function pushItem(el, text){
+    if(text.length > 220){
+      (text.match(/[^.!?]+[.!?]*/g) || [text]).forEach(function(p){ var s=p.trim(); if(s) queue.push({el:el,text:s}); });
+    } else { queue.push({el:el, text:text}); }
+  }
+  function build(){
+    queue = [];
+    var sel = 'header.top h1, header.top .lede, section > h2, section h3, .card p, .card li, .num > div:nth-child(2), .sector .t, .sector li, blockquote .q, section table';
+    document.querySelectorAll(sel).forEach(function(node){
+      if(node.closest('#tts')) return;
+      if(node.tagName === 'TABLE'){
+        node.querySelectorAll('tr').forEach(function(tr,i){
+          if(i===0) return;
+          var cells = Array.prototype.map.call(tr.children, function(td){return td.textContent.trim();});
+          var t = clean(cells.join(', ')); if(t) pushItem(tr, t);
+        });
+      } else { var t = clean(node.textContent); if(t) pushItem(node, t); }
+    });
+  }
+  function highlight(el){
+    var prev = document.querySelector('.tts-reading'); if(prev) prev.classList.remove('tts-reading');
+    if(el){ el.classList.add('tts-reading');
+      var r = el.getBoundingClientRect();
+      if(r.top < 70 || r.bottom > window.innerHeight - 90){ el.scrollIntoView({behavior:'smooth', block:'center'}); }
+    }
+  }
+  function speakCurrent(){
+    if(idx >= queue.length){ stop(); return; }
+    var item = queue[idx];
+    highlight(item.el);
+    nowEl.textContent = item.text.length > 70 ? item.text.slice(0,67)+'…' : item.text;
+    var u = new SpeechSynthesisUtterance(item.text);
+    if(voice) u.voice = voice;
+    u.rate = parseFloat(rateSel.value) || 1;
+    u.onend = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    u.onerror = function(){ if(playing && !paused){ idx++; speakCurrent(); } };
+    synth.speak(u);
+  }
+  function armKeepAlive(){ if(keepAlive) clearInterval(keepAlive); keepAlive = setInterval(function(){ if(playing && !paused){ synth.resume(); } }, 9000); }
+  function start(){
+    if(!queue.length) build();
+    synth.cancel(); idx = 0; playing = true; paused = false;
+    bar.hidden = false; toggle.textContent = '⏸'; statusEl.textContent = 'Playing';
+    armKeepAlive(); speakCurrent();
+  }
+  function pause(){ paused = true; synth.pause(); toggle.textContent = '▶'; statusEl.textContent = 'Paused'; }
+  function resume(){ paused = false; synth.resume(); toggle.textContent = '⏸'; statusEl.textContent = 'Playing'; }
+  function stop(){ playing = false; paused = false; synth.cancel(); toggle.textContent = '▶'; statusEl.textContent = 'Listen'; nowEl.textContent = ''; highlight(null); idx = 0; if(keepAlive){ clearInterval(keepAlive); keepAlive = null; } }
+
+  launch.addEventListener('click', start);
+  toggle.addEventListener('click', function(){
+    if(paused){ resume(); } else if(playing){ pause(); } else { start(); }
+  });
+  stopBtn.addEventListener('click', stop);
+  window.addEventListener('beforeunload', function(){ synth.cancel(); });
+})();
+</script>
+<script>/*themejs*/(function(){var b=document.getElementById("theme-toggle");if(!b)return;function ic(){b.textContent=document.documentElement.getAttribute("data-theme")==="light"?"☀️":"🌙";}ic();b.addEventListener("click",function(){var light=document.documentElement.getAttribute("data-theme")==="light";if(light){document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("radar-theme","dark");}catch(e){}}else{document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("radar-theme","light");}catch(e){}}ic();});})();</script>
+<!-- analytics: GoatCounter (privacy-friendly, hosted) -->
+<script data-goatcounter="https://ai-radar.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
